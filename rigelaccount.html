@@ -1,1233 +1,1468 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<link rel="stylesheet" href="rigel.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title> Rigel Enterprises </title>
-	<link rel="icon" type="image.jpg" href="Images/Rigellogoicon.jpg">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-	crossorigin="anonymous" referrerpolicy="no-referrer"/> <!--Link For icons -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Create your Rigel Dropshipping account or verify your email if you are already registered.">
+  <title>Rigel Account | Rigel Enterprises</title>
 
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --content-width: 1160px;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #ffffff;
+      --text: #263238;
+      --muted: #667085;
+      --border: #e5e7eb;
+      --blue: #1769e8;
+      --success: #16834a;
+      --shadow: 0 18px 55px rgba(23,43,77,.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+
+    /* PAGE */
+
+    .account-page {
+      min-height: calc(100vh - 76px);
+      padding: 60px 20px 78px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(229,57,53,.07), transparent 28%),
+        radial-gradient(circle at 90% 70%, rgba(23,105,232,.06), transparent 27%),
+        var(--background);
+    }
+
+    .account-wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .account-hero {
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #f3d6d5;
+      border-radius: 50px;
+      background: white;
+      color: var(--red-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+    }
+
+    .account-hero h1 {
+      margin: 17px 0 12px;
+      color: var(--navy);
+      font-size: clamp(34px, 5vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .account-hero h1 span { color: var(--red); }
+
+    .account-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .account-card {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 40px 32px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    /* SELECTED PLAN */
+
+    .selected-plan {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      padding: 13px 16px;
+      border: 1px solid #dce5f1;
+      border-radius: 11px;
+      background: #f7f9fc;
+    }
+
+    .selected-plan i {
+      color: var(--red);
+      font-size: 18px;
+    }
+
+    .selected-plan small {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .selected-plan strong {
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    /* PROGRESS */
+
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 32px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #98a2b3;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress-step.active { color: var(--navy); }
+
+    .progress-dot {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf0f4;
+      color: #667085;
+      font-size: 13px;
+    }
+
+    .progress-step.active .progress-dot {
+      background: var(--navy);
+      color: white;
+    }
+
+    .progress-line {
+      width: 55px;
+      height: 2px;
+      margin: 0 12px;
+      background: #e5e7eb;
+    }
+
+    /* FORM HEADING */
+
+    .form-title { margin-bottom: 22px; }
+
+    .form-title h2 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 24px;
+      letter-spacing: -.02em;
+    }
+
+    .form-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* CUSTOMER MODE SWITCH */
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 27px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f7f8fa;
+    }
+
+    .mode-btn {
+      min-height: 45px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .mode-btn.active {
+      background: white;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(23,43,77,.09);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 3px solid rgba(229,57,53,.3);
+      outline-offset: 3px;
+    }
+
+    /* FORM FIELDS */
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      height: 51px;
+      padding: 0 15px;
+      border: 1px solid #d9e0e9;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field input::placeholder { color: #a0a8b5; }
+
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23,105,232,.11);
+    }
+
+    .field input[readonly] {
+      background: #f3f5f8;
+      color: #667085;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 7px;
+      color: #8993a3;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* OTP */
+
+    .otp-box {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #e3e8ef;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .otp-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .otp-icon {
+      display: grid;
+      flex: 0 0 39px;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .otp-title strong {
+      display: block;
+      margin: 1px 0 5px;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .otp-title span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .otp-input {
+      text-align: center;
+      letter-spacing: .45em;
+      font-size: 21px !important;
+      font-weight: 800;
+    }
+
+    .otp-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .expiry-note {
+      color: #8993a3;
+      font-size: 11px;
+    }
+
+    .resend {
+      padding: 5px 0;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .resend:disabled {
+      color: #a0a8b5;
+      cursor: not-allowed;
+    }
+
+    /* BUTTON */
+
+    .submit-btn {
+      display: flex;
+      width: 100%;
+      min-height: 53px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(23,43,77,.16);
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--navy-light);
+    }
+
+    .submit-btn.verify { background: var(--red); }
+    .submit-btn.verify:hover:not(:disabled) { background: var(--red-dark); }
+
+    .submit-btn:disabled {
+      opacity: .72;
+      cursor: wait;
+    }
+
+    .note {
+      margin-top: 17px;
+      color: #8993a3;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .note i {
+      margin-right: 4px;
+      color: var(--success);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+
+      .account-page { padding: 43px 15px 58px; }
+      .account-card { padding: 29px 25px 25px; }
+    }
+
+    @media (max-width: 520px) {
+      .account-page { padding: 34px 12px 48px; }
+      .account-hero h1 { font-size: 34px; }
+      .account-hero p { font-size: 13px; }
+      .account-card { padding: 23px 17px 21px; }
+
+      .progress-step { gap: 6px; font-size: 10px; }
+      .progress-dot { width: 28px; height: 28px; font-size: 11px; }
+      .progress-line { flex: 1; width: auto; max-width: 38px; margin: 0 7px; }
+
+      .form-title h2 { font-size: 22px; }
+      .form-grid { display: block; }
+      .field { margin-bottom: 17px; }
+      .field input { height: 50px; }
+
+      .mode-switch { gap: 5px; }
+      .mode-btn { padding: 9px 5px; font-size: 11px; }
+
+      .otp-box { padding: 17px 13px; }
+      .otp-input { letter-spacing: .3em; font-size: 19px !important; }
+      .otp-actions { align-items: flex-start; }
+      .expiry-note { max-width: 145px; line-height: 1.45; }
+      .resend { white-space: nowrap; }
+    }
+
+    @media (max-width: 360px) {
+      .otp-actions { flex-direction: column; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+    /* TERMS CHECKBOX */
+    .terms-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; color: #344054; font-size: 13px; line-height: 1.55; cursor: pointer; }
+    .terms-check input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--navy); }
+    .terms-check a { color: var(--blue); font-weight: 800; text-decoration: underline; }
+
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
+
+    /*-------------------- Back to top ----------------- */
+
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
+
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
+
+/*-------------------- Footer ----------------- */
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
+  </style>
 </head>
 
 <body>
-<!---------------------------------------Header Starts From Here------------------------------------------------>
-<header class="header">
-  <nav class="navbar">
 
-    <a href="rigelhome.html" class="logo">
-      <img src="Images/Rigellogowhite3.jpg" alt="Rigel Logo">
-    </a>
-
-    <!-- Hamburger Button -->
-    <button class="hamburger" id="hamburger">
-      ☲
-    </button>
-
-    <!-- Navigation Links -->
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="rigelhome.html">Rigel</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="dropshipping.html">Dropshipping</a></li>
-      <li><a href="aboutus.html">About Us</a></li>
-      <li><a href="contactus.html">Contact Us</a></li>
-    </ul>
-
-  </nav>
-</header>
-
-
-<script>
-  const hamburger = document.getElementById("hamburger");
-  const navMenu = document.getElementById("nav-menu");
-
-  hamburger.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
-</script>
-
-
-
-<!---------------------------------------Header Ends Here------------------------------------------------>
-
-
-<main>
-
-<style>
-:root{
-  --r:#e31b23;
-  --n:#101d35;
-  --b:#1769e8;
-  --t:#17213a;
-  --m:#667085;
-}
-
-.account-page{
-  min-height:calc(100vh - 120px);
-  padding:70px 20px 90px;
-  background:linear-gradient(135deg,#f5f7fb,#eef3fa);
-  font-family:inherit;
-}
-
-.account-wrap{
-  width:100%;
-  max-width:1050px;
-  margin:auto;
-}
-
-/* HERO */
-
-.account-hero{
-  text-align:center;
-  margin-bottom:42px;
-}
-
-.account-badge{
-  display:inline-flex;
-  padding:9px 18px;
-  border-radius:50px;
-  background:#fff;
-  color:var(--r);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.08em;
-  box-shadow:0 8px 25px #101d3510;
-}
-
-.account-hero h1{
-  margin:20px 0 12px;
-  font-size:clamp(34px,5vw,56px);
-  line-height:1.05;
-  color:var(--n);
-  letter-spacing:-.035em;
-}
-
-.account-hero h1 span{
-  color:var(--r);
-}
-
-.account-hero p{
-  max-width:650px;
-  margin:auto;
-  color:var(--m);
-  font-size:17px;
-  line-height:1.7;
-}
-
-/* CARD */
-
-.account-card{
-  width:100%;
-  max-width:760px;
-  margin:auto;
-  padding:46px;
-  box-sizing:border-box;
-  background:#ffffffd9;
-  border:1px solid #fff;
-  border-radius:34px;
-  box-shadow:0 25px 70px #101d3515;
-  backdrop-filter:blur(18px);
-}
-
-/* PROGRESS */
-
-.progress{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:38px;
-}
-
-.progress-step{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#98a2b3;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.progress-step.active{
-  color:var(--n);
-}
-
-.progress-dot{
-  width:34px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#e9edf4;
-}
-
-.progress-step.active .progress-dot{
-  background:var(--n);
-  color:#fff;
-}
-
-.progress-line{
-  width:55px;
-  height:2px;
-  margin:0 12px;
-  background:#e1e6ee;
-}
-
-/* FORM */
-
-.form-title{
-  margin-bottom:28px;
-}
-
-.form-title h2{
-  margin:0 0 8px;
-  color:var(--n);
-  font-size:28px;
-}
-
-.form-title p{
-  margin:0;
-  color:var(--m);
-  line-height:1.6;
-}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
-}
-
-.field.full{
-  grid-column:1/-1;
-}
-
-.field label{
-  display:block;
-  margin-bottom:9px;
-  color:var(--t);
-  font-size:14px;
-  font-weight:700;
-}
-
-.field input{
-  width:100%;
-  height:54px;
-  box-sizing:border-box;
-  padding:0 17px;
-  border:1px solid #dce2eb;
-  border-radius:15px;
-  background:#fff;
-  color:var(--t);
-  font:inherit;
-  outline:none;
-  transition:.2s;
-}
-
-.field input:focus{
-  border-color:var(--b);
-  box-shadow:0 0 0 4px #1769e812;
-}
-
-.field small{
-  display:block;
-  margin-top:7px;
-  color:#98a2b3;
-  font-size:12px;
-  line-height:1.4;
-}
-
-/* OTP */
-
-.otp-box{
-  display:none;
-  margin-top:28px;
-  padding:24px;
-  border-radius:22px;
-  background:#f7f9fc;
-  border:1px solid #e5e9f0;
-}
-
-.otp-box.show{
-  display:block;
-}
-
-.otp-title{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  margin-bottom:18px;
-}
-
-.otp-icon{
-  width:42px;
-  height:42px;
-  flex:none;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:var(--n);
-  color:#fff;
-  font-size:18px;
-}
-
-.otp-title strong{
-  display:block;
-  color:var(--n);
-  margin-bottom:4px;
-}
-
-.otp-title span{
-  color:var(--m);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.otp-input{
-  text-align:center;
-  letter-spacing:.35em;
-  font-size:21px!important;
-  font-weight:700;
-}
-
-.otp-actions{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-top:14px;
-}
-
-.resend{
-  border:0;
-  background:none;
-  color:var(--b);
-  font:inherit;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.resend:disabled{
-  color:#98a2b3;
-  cursor:not-allowed;
-}
-
-/* BUTTON */
-
-.submit-btn{
-  width:100%;
-  min-height:56px;
-  margin-top:28px;
-  padding:15px 22px;
-  border:0;
-  border-radius:16px;
-  background:var(--n);
-  color:#fff;
-  font:inherit;
-  font-weight:700;
-  font-size:15px;
-  cursor:pointer;
-  transition:.2s;
-  box-shadow:0 12px 25px #101d3525;
-}
-
-.submit-btn:hover{
-  transform:translateY(-2px);
-  background:#182b4d;
-}
-
-.submit-btn.verify{
-  background:var(--r);
-}
-
-.note{
-  margin-top:20px;
-  text-align:center;
-  color:#98a2b3;
-  font-size:12px;
-  line-height:1.6;
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media(max-width:700px){
-
-  .account-page{
-    min-height:0;
-    padding:35px 12px 55px;
-  }
-
-  .account-wrap{
-    width:100%;
-  }
-
-  /* HERO */
-
-  .account-hero{
-    margin-bottom:25px;
-    padding:0 8px;
-  }
-
-  .account-badge{
-    padding:8px 15px;
-    font-size:11px;
-  }
-
-  .account-hero h1{
-    margin:16px 0 10px;
-    font-size:34px;
-    line-height:1.08;
-    letter-spacing:-.025em;
-  }
-
-  .account-hero p{
-    font-size:14px;
-    line-height:1.6;
-  }
-
-  /* CARD */
-
-  .account-card{
-    padding:25px 18px 24px;
-    border-radius:25px;
-    box-shadow:0 18px 45px #101d3515;
-  }
-
-  /* PROGRESS */
-
-  .progress{
-    margin-bottom:28px;
-    width:100%;
-  }
-
-  .progress-step{
-    gap:6px;
-    font-size:10px;
-  }
-
-  .progress-dot{
-    width:29px;
-    height:29px;
-    font-size:11px;
-  }
-
-  .progress-line{
-    flex:1;
-    width:auto;
-    max-width:42px;
-    margin:0 6px;
-  }
-
-  /* FORM TITLE */
-
-  .form-title{
-    margin-bottom:22px;
-  }
-
-  .form-title h2{
-    font-size:23px;
-    line-height:1.2;
-  }
-
-  .form-title p{
-    font-size:14px;
-    line-height:1.55;
-  }
-
-  /* FORM */
-
-  .form-grid{
-    display:block;
-  }
-
-  .field{
-    margin-bottom:18px;
-  }
-
-  .field.full{
-    grid-column:auto;
-  }
-
-  .field label{
-    margin-bottom:8px;
-    font-size:13px;
-  }
-
-  .field input{
-    height:53px;
-    padding:0 15px;
-    border-radius:14px;
-    font-size:15px;
-  }
-
-  .field small{
-    font-size:11px;
-    margin-top:6px;
-  }
-
-  /* OTP */
-
-  .otp-box{
-    margin-top:5px;
-    padding:18px 15px;
-    border-radius:18px;
-  }
-
-  .otp-title{
-    gap:10px;
-    margin-bottom:15px;
-  }
-
-  .otp-icon{
-    width:38px;
-    height:38px;
-    border-radius:11px;
-    font-size:16px;
-  }
-
-  .otp-title strong{
-    font-size:14px;
-  }
-
-  .otp-title span{
-    font-size:12px;
-    line-height:1.5;
-  }
-
-  .otp-input{
-    height:55px!important;
-    font-size:20px!important;
-    letter-spacing:.28em;
-  }
-
-  .otp-actions{
-    margin-top:12px;
-    align-items:flex-start;
-  }
-
-  .otp-actions span{
-    font-size:11px!important;
-    line-height:1.4;
-  }
-
-  .resend{
-    font-size:12px;
-    white-space:nowrap;
-  }
-
-  /* BUTTON */
-
-  .submit-btn{
-    min-height:55px;
-    margin-top:20px;
-    border-radius:14px;
-    font-size:14px;
-  }
-
-  .note{
-    margin-top:16px;
-    font-size:11px;
-    line-height:1.55;
-  }
-}
-
-
-/* VERY SMALL PHONES */
-
-@media(max-width:380px){
-
-  .account-page{
-    padding-left:9px;
-    padding-right:9px;
-  }
-
-  .account-card{
-    padding:22px 15px;
-  }
-
-  .account-hero h1{
-    font-size:30px;
-  }
-
-  .progress-step{
-    font-size:9px;
-  }
-
-  .progress-line{
-    max-width:30px;
-    margin:0 4px;
-  }
-
-  .otp-actions{
-    flex-direction:column;
-    gap:7px;
-  }
-
-  .resend{
-    padding:0;
-  }
-}
-</style>
-
-
-<section class="account-page">
-
-  <div class="account-wrap">
-
-    <!-- HERO -->
-
-    <div class="account-hero">
-
-      <div class="account-badge">
-        RIGEL ACCOUNT
-      </div>
-
-      <h1>
-        Create Your <span>Rigel Account.</span>
-      </h1>
-
-      <p>
-        Start your journey with Rigel Dropshipping.
-        Enter your basic details to create your account and continue to the next step.
-      </p>
-
-    </div>
-
-
-    <!-- CARD -->
-
-    <div class="account-card">
-
-      <!-- PROGRESS -->
-
-      <div class="progress">
-
-        <div class="progress-step active">
-          <div class="progress-dot">1</div>
-          Details
-        </div>
-
-        <div class="progress-line"></div>
-
-        <div class="progress-step">
-          <div class="progress-dot">2</div>
-          Profile
-        </div>
-
-        <div class="progress-line"></div>
-
-        <div class="progress-step">
-          <div class="progress-dot">3</div>
-          Plan
-        </div>
-
-      </div>
-
-
-      <!-- TITLE -->
-
-      <div class="form-title">
-
-        <h2>Tell us about yourself</h2>
-
-        <p>
-          Enter your details below. We'll use your email to verify your account.
-        </p>
-
-      </div>
-
-
-      <!-- FORM -->
-
-      <form id="accountForm">
-
-        <div class="form-grid">
-
-          <div class="field full">
-
-            <label for="name">
-              Full Name
-            </label>
-
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            >
-
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html" aria-current="page">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="account-page">
+      <div class="account-wrap">
+
+        <div class="account-hero">
+          <div class="account-badge">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            RIGEL ACCOUNT
           </div>
 
+          <h1 id="heroTitle">Create Your <span>Rigel Account.</span></h1>
 
-          <div class="field">
-
-            <label for="phone">
-              Mobile Number
-            </label>
-
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="10-digit mobile number"
-              inputmode="numeric"
-              maxlength="10"
-              pattern="[0-9]{10}"
-              autocomplete="tel"
-              required
-            >
-
-            <small>
-              Enter the mobile number you'll use for your Rigel account.
-            </small>
-
-          </div>
-
-
-          <div class="field">
-
-            <label for="email">
-              Email Address
-            </label>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            >
-
-            <small>
-              A verification code will be sent to this email.
-            </small>
-
-          </div>
-
+          <p id="heroDescription">
+            New to Rigel? Create your account to continue with your profile
+            details and selected dropshipping membership.
+          </p>
         </div>
 
+        <div class="account-card">
 
-        <!-- OTP -->
-
-        <div class="otp-box" id="otpBox">
-
-          <div class="otp-title">
-
-            <div class="otp-icon">✓</div>
-
+          <!-- SELECTED PLAN -->
+          <div class="selected-plan" id="selectedPlanBox" hidden>
+            <i class="fa-solid fa-crown" aria-hidden="true"></i>
             <div>
+              <small>Your selected membership</small>
+              <strong id="selectedPlanName"></strong>
+            </div>
+          </div>
 
-              <strong>
-                Verify your details
-              </strong>
+          <!-- REGISTRATION PROGRESS -->
+          <div class="progress" id="registrationProgress"
+               aria-label="Registration progress">
+            <div class="progress-step active" aria-current="step">
+              <span class="progress-dot">1</span>
+              Details
+            </div>
 
-              <span>
-                Enter the OTP sent to your email and confirm your mobile number.
-              </span>
+            <div class="progress-line" aria-hidden="true"></div>
+
+            <div class="progress-step">
+              <span class="progress-dot">2</span>
+              Profile
+            </div>
+
+            <div class="progress-line" aria-hidden="true"></div>
+
+            <div class="progress-step">
+              <span class="progress-dot">3</span>
+              Plan
+            </div>
+          </div>
+
+          <!-- CUSTOMER TYPE -->
+          <div class="mode-switch" aria-label="Choose account option">
+            <button type="button" class="mode-btn active"
+                    id="newCustomerBtn" aria-pressed="true">
+              <i class="fa-solid fa-user-plus"></i>
+              New Customer
+            </button>
+
+            <button type="button" class="mode-btn"
+                    id="returningCustomerBtn" aria-pressed="false">
+              <i class="fa-solid fa-user-check"></i>
+              Already Registered?
+            </button>
+          </div>
+
+          <div class="form-title">
+            <h2 id="formHeading">Create your account</h2>
+            <p id="formDescription">
+              Enter your name, mobile number and email address. We will
+              verify your email before saving your registration.
+            </p>
+          </div>
+
+          <form id="accountForm" novalidate>
+
+            <!-- NEW CUSTOMER DETAILS -->
+            <div id="newCustomerFields">
+              <div class="form-grid">
+
+                <div class="field full">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" name="name"
+                         placeholder="Enter your full name"
+                         autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Mobile Number</label>
+                  <input type="tel" id="phone" name="phone"
+                         placeholder="10-digit mobile number"
+                         inputmode="numeric" maxlength="10"
+                         pattern="[0-9]{10}" autocomplete="tel" required>
+                  <small>Enter the mobile number you will use for your Rigel account.</small>
+                </div>
+
+                <div class="field">
+                  <label for="newEmail">Email Address</label>
+                  <input type="email" id="newEmail" name="email"
+                         placeholder="you@example.com"
+                         autocomplete="email" required>
+                  <small>Your verification code will be sent to this email.</small>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- RETURNING CUSTOMER EMAIL -->
+            <div id="returningCustomerFields" hidden>
+              <div class="field">
+                <label for="returningEmail">Registered Email Address</label>
+                <input type="email" id="returningEmail" name="returningEmail"
+                       placeholder="Enter the email used for your Rigel account"
+                       autocomplete="email">
+                <small>
+                  Enter the same email address you used when registering
+                  with Rigel.
+                </small>
+              </div>
+            </div>
+
+            <!-- SHARED OTP AREA -->
+            <div class="otp-box" id="otpBox" hidden>
+
+              <div class="otp-title">
+                <div class="otp-icon">
+                  <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                  <strong>Verify your email address</strong>
+                  <span id="otpDescription">
+                    Enter the six-digit verification code sent to your email.
+                  </span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="otp">Email verification code</label>
+                <input class="otp-input" type="text" id="otp" name="otp"
+                       placeholder="Enter 6-digit OTP"
+                       inputmode="numeric" maxlength="6"
+                       autocomplete="one-time-code">
+              </div>
+
+              <div class="otp-actions">
+                <span class="expiry-note">Your code expires in 10 minutes.</span>
+
+                <button type="button" class="resend" id="resendBtn" disabled>
+                  Resend OTP
+                </button>
+              </div>
 
             </div>
 
-          </div>
+            <label class="terms-check">
+              <input type="checkbox" id="agreeTerms" checked>
+              <span>You agree to our <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+            </label>
 
-
-          <input
-            class="field input otp-input"
-            type="text"
-            id="otp"
-            name="otp"
-            placeholder="Enter 6-digit OTP"
-            inputmode="numeric"
-            maxlength="6"
-            autocomplete="one-time-code"
-          >
-
-
-          <div class="otp-actions">
-
-            <span style="color:#98a2b3;">
-              Code expires in 10 minutes
-            </span>
-
-            <button
-              type="button"
-              class="resend"
-              id="resendBtn"
-              disabled
-            >
-              Resend OTP
+            <button type="button" class="submit-btn" id="mainBtn">
+              <span id="mainBtnText">Send Verification Code</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
 
+            <div class="note" id="formNote">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              Your email is verified before your registration details are submitted.
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
           </div>
-
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="gst.html">GST Registration</a></li>
+              <li><a href="msme.html">MSME Registration</a></li>
+              <li><a href="fssai.html">FSSAI License</a></li>
+              <li><a href="seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="listing.html">Product Listing</a></li>
+              <li><a href="pan.html">PAN Card Updation</a></li>
+              <li><a href="logo.html">Logo Designing</a></li>
+              <li><a href="smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
         </div>
-
-
-        <!-- BUTTON -->
-
-        <button
-          type="button"
-          class="submit-btn"
-          id="mainBtn"
-        >
-          Send Verification Code
-        </button>
-
-
-        <div class="note">
-          By continuing, you agree to provide accurate information
-          for your Rigel account registration.
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
         </div>
+      </div>
+    </footer>
 
-      </form>
+  <script>
+    /* =========================================
+       CONFIGURATION
+    ========================================= */
 
-    </div>
+    const API_BASE = "https://rigel-otp.enterprisesrigel.workers.dev";
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xoevbojd";
 
-  </div>
-
-</section>
-
-
-<script>
-const API_BASE = "https://rigel-otp.enterprisesrigel.workers.dev";
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xoevbojd";
-
-const form = document.getElementById("accountForm");
-const otpBox = document.getElementById("otpBox");
-const mainBtn = document.getElementById("mainBtn");
-const resendBtn = document.getElementById("resendBtn");
-const otpInput = document.getElementById("otp");
-
-const nameInput = document.getElementById("name");
-const phoneInput = document.getElementById("phone");
-const emailInput = document.getElementById("email");
-
-let otpSent = false;
-let timer = null;
-let requestInProgress = false;
+    // Change this filename if your second plans page uses another name.
+    const SECOND_PLANS_PAGE = "dropshippingplansl.html";
 
 
-/* ---------------------------------------
-   API RESPONSE HANDLER
---------------------------------------- */
+    /* =========================================
+       SELECTED PLAN
+    ========================================= */
 
-async function getResponseData(response) {
+    const urlParams = new URLSearchParams(window.location.search);
 
-  let data;
+    let selectedPlan = urlParams.get("plan") || "";
 
-  try {
-    data = await response.json();
-  } catch (error) {
-    throw new Error("The server returned an invalid response.");
-  }
-
-  if (!response.ok || data.success === false) {
-    throw new Error(
-      data.error || "Something went wrong. Please try again."
-    );
-  }
-
-  return data;
-}
-
-
-/* ---------------------------------------
-   SEND OTP
---------------------------------------- */
-
-async function sendOTP() {
-
-  const email = emailInput.value.trim().toLowerCase();
-
-  if (!email) {
-    throw new Error("Please enter your email address.");
-  }
-
-  const response = await fetch(`${API_BASE}/send-otp`, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-      email: email
-    })
-  });
-
-  return await getResponseData(response);
-}
-
-
-/* ---------------------------------------
-   VERIFY OTP
---------------------------------------- */
-
-async function verifyOTP() {
-
-  const email = emailInput.value.trim().toLowerCase();
-  const code = otpInput.value.trim();
-
-  if (!email) {
-    throw new Error("Email address is missing.");
-  }
-
-  if (!/^\d{6}$/.test(code)) {
-    throw new Error("Please enter the 6-digit verification code.");
-  }
-
-  const response = await fetch(`${API_BASE}/verify-otp`, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-      email: email,
-      otp: code
-    })
-  });
-
-  return await getResponseData(response);
-}
-
-
-/* ---------------------------------------
-   SUBMIT VERIFIED ACCOUNT TO FORMSPREE
---------------------------------------- */
-
-async function submitToFormspree() {
-
-  const formData = new FormData();
-
-  formData.append("name", nameInput.value.trim());
-  formData.append("phone", phoneInput.value.trim());
-  formData.append("email", emailInput.value.trim().toLowerCase());
-
-  /*
-   * These fields make the Formspree submission
-   * easier to identify in your inbox/dashboard.
-   */
-  formData.append("_subject", "New Rigel Account Registration");
-  formData.append("email_verified", "Yes");
-  formData.append("source", "Rigel Account Registration Page");
-
-  const response = await fetch(FORMSPREE_ENDPOINT, {
-    method: "POST",
-
-    headers: {
-      "Accept": "application/json"
-    },
-
-    body: formData
-  });
-
-  let data = {};
-
-  try {
-    data = await response.json();
-  } catch (error) {
-    /*
-     * Some successful Formspree responses may not
-     * contain JSON, so don't automatically treat
-     * that as a failure.
-     */
-  }
-
-  if (!response.ok) {
-
-    if (data && data.errors && data.errors.length) {
-      throw new Error(
-        data.errors.map(error => error.message).join(", ")
-      );
+    if (!selectedPlan) {
+      try {
+        selectedPlan = localStorage.getItem("rigelPlan") || "";
+      } catch (error) {
+        selectedPlan = "";
+      }
     }
 
-    throw new Error(
-      "Your account was verified, but we could not save your registration details. Please try again."
-    );
-  }
+    const selectedPlanBox = document.getElementById("selectedPlanBox");
+    const selectedPlanName = document.getElementById("selectedPlanName");
 
-  return data;
-}
+    if (selectedPlan) {
+      selectedPlanName.textContent = selectedPlan;
+      selectedPlanBox.hidden = false;
+    }
+
+    function addPlanToUrl(destination) {
+      if (!selectedPlan) return destination;
+
+      return destination + "?plan=" + encodeURIComponent(selectedPlan);
+    }
 
 
-/* ---------------------------------------
-   START OTP TIMER
---------------------------------------- */
+    /* =========================================
+       FORM ELEMENTS
+    ========================================= */
 
-function startTimer() {
+    const form = document.getElementById("accountForm");
 
-  let seconds = 60;
+    const newCustomerBtn = document.getElementById("newCustomerBtn");
+    const returningCustomerBtn = document.getElementById("returningCustomerBtn");
 
-  resendBtn.disabled = true;
-  resendBtn.textContent = `Resend OTP (${seconds}s)`;
+    const newCustomerFields = document.getElementById("newCustomerFields");
+    const returningCustomerFields = document.getElementById("returningCustomerFields");
 
-  clearInterval(timer);
+    const registrationProgress = document.getElementById("registrationProgress");
 
-  timer = setInterval(() => {
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDescription = document.getElementById("heroDescription");
 
-    seconds--;
+    const formHeading = document.getElementById("formHeading");
+    const formDescription = document.getElementById("formDescription");
+    const formNote = document.getElementById("formNote");
 
-    if (seconds <= 0) {
+    const newEmailInput = document.getElementById("newEmail");
+    const returningEmailInput = document.getElementById("returningEmail");
+
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+
+    const otpBox = document.getElementById("otpBox");
+    const otpDescription = document.getElementById("otpDescription");
+    const otpInput = document.getElementById("otp");
+
+    const mainBtn = document.getElementById("mainBtn");
+    const mainBtnText = document.getElementById("mainBtnText");
+    const resendBtn = document.getElementById("resendBtn");
+
+    let customerMode = "new";
+    let otpSent = false;
+    let timer = null;
+    let requestInProgress = false;
+
+
+    /* =========================================
+       MODE SWITCHING
+    ========================================= */
+
+    function getActiveEmail() {
+      return customerMode === "new"
+        ? newEmailInput.value.trim().toLowerCase()
+        : returningEmailInput.value.trim().toLowerCase();
+    }
+
+    function resetOtpState() {
+      otpSent = false;
 
       clearInterval(timer);
 
-      resendBtn.disabled = false;
+      otpBox.hidden = true;
+      otpInput.value = "";
+      otpInput.required = false;
+
+      newEmailInput.readOnly = false;
+      returningEmailInput.readOnly = false;
+
+      resendBtn.disabled = true;
       resendBtn.textContent = "Resend OTP";
 
-      return;
-    }
-
-    resendBtn.textContent = `Resend OTP (${seconds}s)`;
-
-  }, 1000);
-}
-
-
-/* ---------------------------------------
-   BUTTON LOADING STATE
---------------------------------------- */
-
-function setLoading(button, loading, loadingText) {
-
-  if (loading) {
-
-    button.disabled = true;
-    button.dataset.originalText = button.textContent;
-    button.textContent = loadingText;
-
-  } else {
-
-    button.disabled = false;
-
-    if (button.dataset.originalText) {
-      button.textContent = button.dataset.originalText;
-    }
-  }
-}
-
-
-/* ---------------------------------------
-   MAIN BUTTON
---------------------------------------- */
-
-mainBtn.addEventListener("click", async () => {
-
-  if (requestInProgress) {
-    return;
-  }
-
-
-  /* =======================================
-     STEP 1 — SEND OTP
-  ======================================= */
-
-  if (!otpSent) {
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    requestInProgress = true;
-
-    setLoading(
-      mainBtn,
-      true,
-      "Sending verification code..."
-    );
-
-    try {
-
-      await sendOTP();
-
-      otpSent = true;
-
-      otpBox.classList.add("show");
-
-      mainBtn.textContent = "Verify & Continue";
-      mainBtn.classList.add("verify");
       mainBtn.disabled = false;
-
-      /*
-       * Prevent changing the email after the OTP
-       * has been sent.
-       */
-      emailInput.readOnly = true;
-
-      startTimer();
-
-      otpInput.focus();
-
-    } catch (error) {
-
-      alert(error.message);
-
-      mainBtn.disabled = false;
-
-    } finally {
-
-      requestInProgress = false;
-
+      mainBtn.classList.remove("verify");
+      mainBtnText.textContent = "Send Verification Code";
     }
 
-    return;
-  }
+    function switchMode(mode) {
+      if (requestInProgress) return;
+
+      customerMode = mode;
+      resetOtpState();
+
+      const isNew = mode === "new";
+
+      newCustomerFields.hidden = !isNew;
+      returningCustomerFields.hidden = isNew;
+      registrationProgress.hidden = !isNew;
+
+      newCustomerBtn.classList.toggle("active", isNew);
+      returningCustomerBtn.classList.toggle("active", !isNew);
+
+      newCustomerBtn.setAttribute("aria-pressed", String(isNew));
+      returningCustomerBtn.setAttribute("aria-pressed", String(!isNew));
+
+      nameInput.required = isNew;
+      phoneInput.required = isNew;
+      newEmailInput.required = isNew;
+      returningEmailInput.required = !isNew;
+
+      if (isNew) {
+        heroTitle.innerHTML = 'Create Your <span>Rigel Account.</span>';
+        heroDescription.textContent =
+          "New to Rigel? Create your account to continue with your profile details and selected dropshipping membership.";
+
+        formHeading.textContent = "Create your account";
+        formDescription.textContent =
+          "Enter your name, mobile number and email address. We will verify your email before saving your registration.";
+
+        formNote.innerHTML =
+          '<i class="fa-solid fa-lock" aria-hidden="true"></i> Your email is verified before your registration details are submitted.';
+      } else {
+        heroTitle.innerHTML = 'Welcome <span>Back.</span>';
+        heroDescription.textContent =
+          "Already registered with Rigel? Verify your registered email to continue directly to the membership plans.";
+
+        formHeading.textContent = "Already registered with Rigel?";
+        formDescription.textContent =
+          "Enter your registered email address. We will send you a six-digit verification code.";
+
+        formNote.innerHTML =
+          '<i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No need to enter your name, mobile number or profile details again.';
+      }
+    }
+
+    newCustomerBtn.addEventListener("click", () => switchMode("new"));
+    returningCustomerBtn.addEventListener("click", () => switchMode("returning"));
 
 
-  /* =======================================
-     STEP 2 — VERIFY OTP
-  ======================================= */
+    /* =========================================
+       API RESPONSE HANDLER
+    ========================================= */
 
-  const code = otpInput.value.trim();
+    async function getResponseData(response) {
+      let data;
 
-  if (!/^\d{6}$/.test(code)) {
+      try {
+        data = await response.json();
+      } catch (error) {
+        throw new Error("The server returned an invalid response.");
+      }
 
-    alert("Please enter the 6-digit verification code.");
+      if (!response.ok || data.success === false) {
+        throw new Error(
+          data.error || "Something went wrong. Please try again."
+        );
+      }
 
-    otpInput.focus();
-
-    return;
-  }
-
-  requestInProgress = true;
-
-  setLoading(
-    mainBtn,
-    true,
-    "Verifying..."
-  );
-
-  try {
-
-    /*
-     * First verify the OTP with Cloudflare Worker.
-     */
-    await verifyOTP();
+      return data;
+    }
 
 
-    /*
-     * OTP is valid.
-     *
-     * Now submit the registration details
-     * to Formspree.
-     */
-    mainBtn.textContent = "Creating account...";
+    /* =========================================
+       SEND OTP
+    ========================================= */
 
-    await submitToFormspree();
+    async function sendOTP() {
+      const email = getActiveEmail();
 
+      if (!email) {
+        throw new Error("Please enter your email address.");
+      }
 
-    /*
-     * Both steps succeeded.
-     *
-     * Now continue to the next page.
-     */
-    window.location.href = "startingwithrigel.html";
+      const response = await fetch(`${API_BASE}/send-otp`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email })
+      });
 
-  } catch (error) {
-
-    alert(error.message);
-
-    mainBtn.disabled = false;
-    mainBtn.textContent = "Verify & Continue";
-
-    otpInput.focus();
-
-  } finally {
-
-    requestInProgress = false;
-
-  }
-
-});
+      return await getResponseData(response);
+    }
 
 
-/* ---------------------------------------
-   RESEND OTP
---------------------------------------- */
+    /* =========================================
+       VERIFY OTP
+    ========================================= */
 
-resendBtn.addEventListener("click", async () => {
+    async function verifyOTP() {
+      const email = getActiveEmail();
+      const code = otpInput.value.trim();
 
-  if (resendBtn.disabled || requestInProgress) {
-    return;
-  }
+      if (!email) {
+        throw new Error("Email address is missing.");
+      }
 
-  requestInProgress = true;
+      if (!/^\d{6}$/.test(code)) {
+        throw new Error("Please enter the six-digit verification code.");
+      }
 
-  setLoading(
-    resendBtn,
-    true,
-    "Sending..."
-  );
+      const response = await fetch(`${API_BASE}/verify-otp`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          otp: code
+        })
+      });
 
-  try {
-
-    await sendOTP();
-
-    startTimer();
-
-    otpInput.value = "";
-    otpInput.focus();
-
-  } catch (error) {
-
-    alert(error.message);
-
-    resendBtn.disabled = false;
-    resendBtn.textContent = "Resend OTP";
-
-  } finally {
-
-    requestInProgress = false;
-
-  }
-
-});
+      return await getResponseData(response);
+    }
 
 
-/* ---------------------------------------
-   OTP INPUT
---------------------------------------- */
+    /* =========================================
+       SAVE NEW CUSTOMER REGISTRATION
+    ========================================= */
 
-otpInput.addEventListener("input", () => {
+    async function submitToFormspree() {
+      const formData = new FormData();
 
-  otpInput.value = otpInput.value
-    .replace(/\D/g, "")
-    .slice(0, 6);
+      formData.append("name", nameInput.value.trim());
+      formData.append("phone", phoneInput.value.trim());
+      formData.append("email", getActiveEmail());
 
-});
+      formData.append("_subject", "New Rigel Account Registration");
+      formData.append("email_verified", "Yes");
+      formData.append("terms_accepted", "Yes");
+      formData.append("selected_plan", selectedPlan || "Not selected");
+      formData.append("source", "Rigel Account Registration Page");
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Accept": "application/json"
+        },
+        body: formData
+      });
+
+      let data = {};
+
+      try {
+        data = await response.json();
+      } catch (error) {
+        // Ignore a non-JSON response if the request itself succeeded.
+      }
+
+      if (!response.ok) {
+        if (data && data.errors && data.errors.length) {
+          throw new Error(
+            data.errors.map(error => error.message).join(", ")
+          );
+        }
+
+        throw new Error(
+          "Your email was verified, but we could not save your registration details. Please try again."
+        );
+      }
+
+      return data;
+    }
 
 
-/* ---------------------------------------
-   PHONE INPUT
---------------------------------------- */
+    /* =========================================
+       OTP COUNTDOWN AND BUTTON STATE
+    ========================================= */
 
-phoneInput.addEventListener("input", () => {
+    function startTimer() {
+      let seconds = 60;
 
-  phoneInput.value = phoneInput.value
-    .replace(/\D/g, "")
-    .slice(0, 10);
+      resendBtn.disabled = true;
+      resendBtn.textContent = `Resend OTP (${seconds}s)`;
 
-});
-</script>
-</main>
+      clearInterval(timer);
 
-<!---------------------------------------Footer Starts From Here------------------------------------------------>
-<footer>
-<br><br><br>
-<a id="f1" href="rigelhome.html">Rigel Enterprises</a><br><br><br>
-	<a id="f2"  href="mailto:enterprisesrigel@gmail.com">enterprisesrigel@gmail.com</a><br><br>
-	&copy;2020-2026 by Drall Industries
-<br><br><br>
-</footer>
+      timer = setInterval(() => {
+        seconds--;
+
+        if (seconds <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.textContent = "Resend OTP";
+          return;
+        }
+
+        resendBtn.textContent = `Resend OTP (${seconds}s)`;
+      }, 1000);
+    }
+
+    function setButtonLoading(loading, text) {
+      mainBtn.disabled = loading;
+
+      if (loading) {
+        mainBtnText.textContent = text;
+      } else {
+        mainBtnText.textContent = otpSent
+          ? (customerMode === "new" ? "Verify & Continue" : "Verify & Continue")
+          : "Send Verification Code";
+      }
+    }
+
+
+    /* =========================================
+       MAIN BUTTON
+       1. Send OTP
+       2. Verify OTP
+       3. Continue according to customer type
+    ========================================= */
+
+    mainBtn.addEventListener("click", async () => {
+      if (requestInProgress) return;
+
+      const agreeTerms = document.getElementById("agreeTerms");
+
+      if (!agreeTerms.checked) {
+        alert("Please accept the Terms and Conditions to continue.");
+        agreeTerms.focus();
+        return;
+      }
+
+      /* SEND OTP */
+      if (!otpSent) {
+        if (customerMode === "new") {
+          if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+            form.reportValidity();
+            return;
+          }
+
+          if (!/^[0-9]{10}$/.test(phoneInput.value.trim())) {
+            alert("Please enter a valid 10-digit mobile number.");
+            phoneInput.focus();
+            return;
+          }
+
+          if (!newEmailInput.checkValidity()) {
+            newEmailInput.reportValidity();
+            return;
+          }
+        } else {
+          if (!returningEmailInput.checkValidity() ||
+              !returningEmailInput.value.trim()) {
+            returningEmailInput.reportValidity();
+            return;
+          }
+        }
+
+        requestInProgress = true;
+        setButtonLoading(true, "Sending verification code...");
+
+        try {
+          await sendOTP();
+
+          otpSent = true;
+          otpBox.hidden = false;
+          otpInput.required = true;
+
+          if (customerMode === "new") {
+            newEmailInput.readOnly = true;
+          } else {
+            returningEmailInput.readOnly = true;
+          }
+
+          otpDescription.textContent =
+            `Enter the six-digit verification code sent to ${getActiveEmail()}.`;
+
+          mainBtn.classList.add("verify");
+          mainBtnText.textContent = "Verify & Continue";
+          mainBtn.disabled = false;
+
+          startTimer();
+          otpInput.focus();
+
+        } catch (error) {
+          alert(error.message);
+          mainBtn.disabled = false;
+          mainBtnText.textContent = "Send Verification Code";
+
+        } finally {
+          requestInProgress = false;
+        }
+
+        return;
+      }
+
+
+      /* VERIFY OTP */
+      if (!/^\d{6}$/.test(otpInput.value.trim())) {
+        alert("Please enter the six-digit verification code.");
+        otpInput.focus();
+        return;
+      }
+
+      requestInProgress = true;
+      setButtonLoading(true, "Verifying...");
+
+      try {
+        await verifyOTP();
+
+        clearInterval(timer);
+
+        if (customerMode === "new") {
+
+          /* NEW CUSTOMER: SAVE REGISTRATION DETAILS */
+          mainBtnText.textContent = "Saving your details...";
+
+          await submitToFormspree();
+
+          /* Continue to profile details page. */
+          window.location.href = addPlanToUrl("startingwithrigel.html");
+
+        } else {
+
+          /*
+            RETURNING CUSTOMER:
+            OTP verified. Skip the profile form and continue
+            directly to the second plans page.
+          */
+
+          window.location.href = addPlanToUrl(SECOND_PLANS_PAGE);
+        }
+
+      } catch (error) {
+        alert(error.message);
+
+        mainBtn.disabled = false;
+        mainBtn.classList.add("verify");
+        mainBtnText.textContent = "Verify & Continue";
+
+        otpInput.focus();
+
+      } finally {
+        requestInProgress = false;
+      }
+    });
+
+
+    /* =========================================
+       RESEND OTP
+    ========================================= */
+
+    resendBtn.addEventListener("click", async () => {
+      if (resendBtn.disabled || requestInProgress) return;
+
+      requestInProgress = true;
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Sending...";
+
+      try {
+        await sendOTP();
+
+        otpInput.value = "";
+        startTimer();
+        otpInput.focus();
+
+      } catch (error) {
+        alert(error.message);
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Resend OTP";
+
+      } finally {
+        requestInProgress = false;
+      }
+    });
+
+
+    /* =========================================
+       INPUT VALIDATION
+    ========================================= */
+
+    otpInput.addEventListener("input", () => {
+      otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+    });
+
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+  </script>
+
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
 </body>
 </html>
-	
 

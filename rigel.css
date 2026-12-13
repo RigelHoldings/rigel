@@ -4,7 +4,7 @@
 }
 
 @font-face{
-	src: url (fonts/Merienda-VariableFont_wght.ttf);
+	src: url(fonts/Merienda-VariableFont_wght.ttf);
 	font-family: merienda;
 }
 @font-face{
@@ -344,6 +344,16 @@
 	padding:3px;
 
 }
+/*.container{
+    width:clamp(13px, 90vw, 2001px);
+    margin:11%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(12px, 5.2vw, 300px);
+    margin-top:31px;
+    margin-bottom:31px;
+}*/
+
 .container {
     width: min(90%, 1050px);
     margin: 31px auto;
@@ -352,7 +362,6 @@
     justify-content: center;
     gap: clamp(20px, 4vw, 70px);
 }
-
 
 .box{
     font-size:clamp(13px, 1vw, 21px);
@@ -407,6 +416,7 @@
 
 /*---------------------------Box 4 Ends Here ------------------*/
 /*---------------------------Box 5 Starts Here contact us ------------------*/
+
 .contact-wrap{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));
@@ -555,7 +565,6 @@
     background:#c00!important;
 }
 
-
 /*-----------------------------------------------------------------------Rigel Home Ends Here ---------------------------------------------------------------------*/
 /*-----------------------------------------------------------------------Services Page Here ---------------------------------------------------------------------*/
 .si1b{ /* same for dropshipping plans page */
@@ -579,25 +588,21 @@
 
 /*-----------------------------------box 2 Ends Here------------------------------------------------------*/
 /*-----------------------------------box 3 Starts Here------------------------------------------------------*/
-.box{ /* Same Layout on Services and Rigel Home  */
-	background-image: url(Images/services.jpg);
-	padding:3px;
 
+.scontainer{
+    width:clamp(13px, 90vw, 2001px);
+    margin:8%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(12px, 5.2vw, 300px);
+    margin-top:31px;
+    margin-bottom:31px;
 }
-.scontainer {
-    width: min(90%, 1050px);
-    margin: 31px auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(20px, 4vw, 70px);
-}
-
 
 .sbox{
     font-size:clamp(13px, 1vw, 21px);
-    width:clamp(1px, 29vw, 290px);
-    height:clamp(1px, 27vw, 270px);
+    width:clamp(1px, 33vw, 360px);
+    height:clamp(1px, 36vw, 350px);
     padding:clamp(12px, 3.3vw, 23px);
     background-color:#edebe4;
     border-radius:15px;
@@ -611,7 +616,6 @@
 	color:red;
 	text-decoration:none;
 }
-
 #sbox1{
    font-size:clamp(11px, 1vw, 17px);
 }
@@ -729,35 +733,6 @@
     text-align:center;
 }
 
-.dpplcontainers{
-    width:clamp(13px, 90vw, 2001px);
-    margin:5%;
-    display:flex;
-    flex-wrap:wrap;
-    gap:clamp(12px, 1vw, 300px);
-    margin-top:31px;
-    margin-bottom:31px;
-    justify-content: center;
-}
-
-
-.dpplboxs{
- 	width:clamp(1px, 80vw, 360px);
- 	height:auto;
- 	padding:clamp(12px, 3.3vw, 23px);
- 	background-color:#edebe4;
- 	border-radius:15px;
- 	display:flex;	
-	justify-content:center;
-    	align-items:center;
-	text-align:center;
-	color:red;
-	font-size: clamp(10px, 4.5vw, 15px) ;
-	text-decoration:none;
-}
-
-
-
 /*-----------------------------------box 4 Ends Here------------------------------------------------------*/
 /*-----------------------------------box 5 Starts Here------------------------------------------------------*/
 .dpq1{
@@ -820,6 +795,32 @@
 }
 
 
+.dpplcontainers{
+    width:clamp(13px, 90vw, 2001px);
+    margin:4%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(12px, 1vw, 300px);
+    margin-top:31px;
+    margin-bottom:31px;
+    justify-content: center;
+}
+
+
+.dpplboxs{
+ 	width:clamp(1px, 80vw, 360px);
+ 	height:auto;
+ 	padding:clamp(12px, 3.3vw, 23px);
+ 	background-color:#edebe4;
+ 	border-radius:15px;
+ 	display:flex;	
+	justify-content:center;
+    	align-items:center;
+	text-align:center;
+	color:red;
+	font-size: clamp(10px, 4.5vw, 15px) ;
+	text-decoration:none;
+}
 /*-----------------------------------box 5 Starts Here------------------------------------------------------*/
 .b5dp{
 	background-color:#f4f6f6;
@@ -831,7 +832,7 @@
 }
 /*-----------------------------------box 5 Ends Here------------------------------------------------------*/
 /*-----------------------------------------------------------------------Dropshipping Plans Ends Here ---------------------------------------------------------------------*/
-/*-----------------------------------------------------------------------Dropshipping Plans Page Config Starts Ends Here ---------------------------------------------------------------------*/
+/*-----------------------------------------------------------------------Dropshipping Plans Page Config Starts Here ---------------------------------------------------------------------*/
 
 #dpplp1{/* same config for all dropshipping plans page */
         height:auto;
@@ -840,9 +841,6 @@
 }
 
 /*-----------------------------------------------------------------------Dropshipping Plans Page Config Ends Here ---------------------------------------------------------------------*/
-
-
-/*-------------------------------------------------------------------------------Page Specific Config Ends Here ---------------------------------------------------------------------------------------*/
 /*-----------------------------------------------------------------------Service Pages Config Starts Here ---------------------------------------------------------------------*/
 .srbox1{
 	background:#f8f4f4;
@@ -865,6 +863,7 @@
 	padding:30px;
 }
 /*-----------------------------------------------------------------------Service Pages Config Ends Here ---------------------------------------------------------------------*/
+/*-------------------------------------------------------------------------------Page Specific Config Ends Here ---------------------------------------------------------------------------------------*/
 /*---------------------------Back To Top Button Starts From Here ------------------*/
 #backToTop {
   position: fixed;
@@ -905,7 +904,6 @@ footer{
 	text-align:center;
 	font-family:system-ui;
 	background:linear-gradient(180deg,#ede1e2,#e8a0a7)
-
 }
 
 #f1{
@@ -926,4 +924,6 @@ footer{
 
 
 /* ---------------- Footer Ends Here ------------------ */
+
+
 

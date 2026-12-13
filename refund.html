@@ -1,182 +1,805 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<link rel="stylesheet" href="rigel.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title> Rigel Enterprises </title>
-	<link rel="icon" type="image.jpg" href="Images/Rigellogoicon.jpg">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-	crossorigin="anonymous" referrerpolicy="no-referrer"/> <!--Link For icons -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <title>Dropshipping Refund Policy | Rigel Enterprises</title>
+  <meta name="description" content="Read the refund policy of Rigel Enterprises, including refund eligibility, deductions, non-refundable services and refund processing timelines.">
+  <meta name="theme-color" content="#172b4d">
+
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --content-width: 1160px;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --white: #ffffff;
+      --text: #303846;
+      --muted: #687386;
+      --border: #e5e9ef;
+      --shadow: 0 8px 28px rgba(23, 43, 77, 0.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* Hero */
+
+    .policy-hero {
+      background: linear-gradient(125deg, var(--navy), var(--navy-light));
+      color: var(--white);
+      padding: 65px 0 60px;
+      text-align: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: #ffd5d3;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .policy-hero h1 {
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .policy-hero p {
+      color: #e0e7f1;
+      font-size: 15px;
+    }
+
+    /* Main content */
+
+    .policy-wrapper {
+      padding: 48px 0 70px;
+    }
+
+    .policy-intro {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 22px 25px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-intro p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .policy-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 27px 30px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-card h2 {
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .policy-card p {
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      padding-left: 22px;
+      margin: 10px 0 14px;
+    }
+
+    .policy-card li {
+      color: var(--text);
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    .policy-card li::marker {
+      color: var(--red);
+    }
+
+    .subheading {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 20px 0 8px;
+    }
+
+    .contact-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: #e0e7f1;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--red);
+      color: var(--white);
+      padding: 11px 22px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .contact-email:hover {
+      background: var(--red-dark);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+
+      .policy-hero {
+        padding: 48px 0 42px;
+      }
+
+      .policy-wrapper {
+        padding: 28px 0 45px;
+      }
+
+      .policy-card {
+        padding: 21px 19px;
+      }
+
+      .policy-card h2 {
+        font-size: 18px;
+      }
+
+      .policy-intro {
+        padding: 19px;
+      }
+
+      .contact-card {
+        padding: 25px 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: 91%;
+      }
+
+      .policy-card p,
+      .policy-card li,
+      .policy-intro p {
+        font-size: 13px;
+      }
+
+      .section-number {
+        width: 29px;
+        height: 29px;
+      }
+    }
+
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
+
+    /*-------------------- Back to top ----------------- */
+
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
+
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
+
+/*-------------------- Footer ----------------- */
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
+  </style>
 </head>
 
 <body>
-<!---------------------------------------Header Starts From Here------------------------------------------------>
-<header class="header">
-  <nav class="navbar">
 
-    <a href="rigelhome.html" class="logo">
-      <img src="Images/Rigellogowhite3.jpg" alt="Rigel Logo">
-    </a>
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
 
-    <!-- Hamburger Button -->
-    <button class="hamburger" id="hamburger">
-      ☲
-    </button>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
 
-    <!-- Navigation Links -->
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="rigelhome.html">Rigel</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="aboutus.html">About Us</a></li>
-      <li><a href="contactus.html">Contact Us</a></li>
-    </ul>
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  </nav>
-</header>
+  <!-- Hero -->
+  <section class="policy-hero">
+    <div class="container">
+      <span class="hero-label">Customer Information</span>
+      <h1>Dropshipping Refund Policy</h1>
+      <p>Understand our refund eligibility, applicable deductions and processing timelines.</p>
+    </div>
+  </section>
 
+  <!-- Policy Content -->
+  <main class="policy-wrapper">
+    <div class="container">
 
-<script>
-  const hamburger = document.getElementById("hamburger");
-  const navMenu = document.getElementById("nav-menu");
+      <div class="policy-intro">
+        <p>
+          <strong>Last updated: May 5, 2026</strong>
+        </p>
+        <p>
+          This Refund Policy explains the conditions under which refund requests
+          may be considered for services provided by Rigel Enterprises.
+          Please read this policy carefully before purchasing a service or plan.
+        </p>
+      </div>
 
-  hamburger.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
-</script>
+      <!-- 1 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">01</span>
+          Introduction
+        </h2>
 
+        <p>
+          Welcome to Rigel Enterprises ("Company", "we", "our" or "us").
+          This Refund Policy applies to services and plans offered through
+          our website at
+          <a href="https://www.rigelenterprises.in" target="_blank" rel="noopener">
+            www.rigelenterprises.in
+          </a>.
+        </p>
 
+        <p>
+          By purchasing or using our services, you acknowledge that you have
+          read and understood this Refund Policy.
+        </p>
 
-<!---------------------------------------Header Ends Here------------------------------------------------>
-<h1 id="h1"> Dropshipping Refund Policy</h1>
-<p id="p2">Last updated: May 5, 2026</p>
-<p id="p2l">
-<br>1. Introduction
-<br><br>
-Welcome to Rigel Enterprises (“Company”, “we”, “our”, “us”)!<br>
+        <p>
+          If you do not agree with this policy, please contact us at
+          support@rigelenterprises.in before purchasing or using our services.
+        </p>
+      </section>
 
-These Terms of Service (“Terms”, “Terms of Service”) govern your use of our website located at Rigel Enterprises https://www.rigelenterprises.com (together or individually “Service”) operated by Rigel Enterp    rises.<br>
+      <!-- 2 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">02</span>
+          Refund Eligibility
+        </h2>
 
-Our Privacy Policy also governs your use of our Service and explains how we collect, safeguard and disclose information that results from your use of our web pages.<br>
+        <p>Refunds may be considered under the following conditions:</p>
 
-Your agreement with us includes these Terms and our Privacy Policy (“Agreements”). You acknowledge that you have read and understood Agreements, and agree to be bound of them.<br>
+        <ul>
+          <li>The client has requested cancellation in writing within 30 days of payment.</li>
+          <li>Services have not been fully rendered or completed.</li>
+	  <!--  <li>The request is not related to dissatisfaction arising from outcomes beyond our control, such as government rejections or market response to marketing activities.</li>-->
+        </ul>
+      </section>
 
-If you do not agree with (or cannot comply with) Agreements, then you may not use the Service, but please let us know by emailing at enterprisesrigel@gmail.com so we can try to find a solution. These Term    s apply to all visitors, users and others who wish to access or use Service.<br>
+      <!-- 3 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">03</span>
+          Deductions Prior to Refund
+        </h2>
 
+        <p>
+          If a refund is approved, applicable costs incurred before cancellation
+          may be deducted from the refund amount as described below.
+        </p>
 
-<br><br><br>
-2. Refund Eligibility<br><br>
-Refunds may be considered under the following conditions:<br>
-The client has requested cancellation in writing within 30 days of payment.<br>
-Services have not been fully rendered or completed.<br>
-The request is not related to dissatisfaction arising from outcomes beyond our control (e.g., government rejections, market response to marketing, etc.).<br>
+        <h3 class="subheading">3.1 File Storage and Documentation Fees</h3>
+        <p>
+          Charges related to the storage, preparation or submission of client
+          files or documents.
+        </p>
+        <p>
+          Typical deduction: ₹250 or actual incurred cost, whichever is higher.
+        </p>
 
-<br><br><br>
-3. Deductions Prior to Refund<br><br>
-If a refund is approved, the following costs will be deducted from the refund amount:<br>
-3.1 File Storage and Documentation Fees<br>
-Charges related to the storage, preparation, or submission of client files or documents.<br>
-Typical deduction: ₹250 or actual incurred cost, whichever is higher.
-<br><br>
-3.2 Marketing or Advertising Expenses<br>
-Any marketing services rendered or ads placed on behalf of the client.<br>
-This includes, but is not limited to, graphic design, digital ad spend, content creation, or distribution fees.<br>
-<br>
-3.3 Statutory or Government Fees<br>
-Fees already paid to third-party agencies or government bodies for services such as:<br>
-GST Registration<br>
-Trademark applications<br>
-Business registrations<br>
-<br><br>
-These are non-recoverable costs and will be deducted in full as per invoices.
+        <h3 class="subheading">3.2 Marketing or Advertising Expenses</h3>
+        <p>
+          Any marketing services rendered or advertisements placed on behalf
+          of the client.
+        </p>
+        <p>
+          This includes, but is not limited to, graphic design, digital
+          advertising spend, content creation or distribution fees.
+        </p>
 
-<br><br><br><br>
+        <h3 class="subheading">3.3 Statutory or Government Fees</h3>
+        <p>
+          Fees already paid to third-party agencies or government bodies for
+          services such as:
+        </p>
+        <ul>
+          <li>GST Registration</li>
+          <li>Trademark applications</li>
+          <li>Business registrations</li>
+        </ul>
+        <p>
+          These are non-recoverable costs and will be deducted in full
+          as per applicable invoices.
+        </p>
+      </section>
 
-4. Non-Refundable Services<br><br>
-No refunds will be issued for:<br>
-Services that have been fully rendered<br>
-Packages purchased under promotional offers or at discounted rates<br>
-Delays caused by client in providing required documentation<br>
+      <!-- 4 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">04</span>
+          Non-Refundable Services
+        </h2>
 
-<br><br><br>
+        <p>No refunds will be issued for:</p>
 
-5. Refund Processing Time<br><br>
-Approved refunds will be processed within 7–14 business days from the date of approval.<br>
-Refunds will be made to the original mode of payment unless otherwise requested and agreed.<br>
+        <ul>
+          <li>Services that have been fully rendered.</li>
+          <li>Packages purchased under promotional offers or at discounted rates.</li>
+          <!--li>Delays caused by the client in providing required documentation.</li-->
+        </ul>
+      </section>
 
-<br><br><br>
-6. Limitation of Liability<br><br>
-The maximum liability of Rigel Enterprises is limited to the amount paid by the client minus the non-refundable charges outlined above. Under no circumstances shall the company be held liable for:<br>
-Indirect losses<br>
-Business interruption<br>
-Reputational damage<br>
-Any consequential damages<br>
+      <!-- 5 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">05</span>
+          Refund Processing Time
+        </h2>
 
-<br><br><br>
-7. Amendments<br><br>
-This policy may be updated from time to time. Clients will be notified of any significant changes via email or website notification at least 7 days prior to implementation.
+        <ul>
+          <li>Approved refunds will be processed within 7 business days from the date of approval.</li>
+          <li>Refunds will be made to the original mode of payment unless otherwise requested and agreed.</li>
+        </ul>
+      </section>
 
-<br><br><br><br>
-8. Acknowledgement
-<br><br>
+      <!-- 6 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">06</span>
+          Limitation of Liability
+        </h2>
 
-BY USING SERVICE OR OTHER SERVICES PROVIDED BY US, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS OF SERVICE AND AGREE TO BE BOUND BY THEM.<br>
+        <p>
+          The maximum liability of Rigel Enterprises is limited to the amount
+          paid by the client, minus the non-refundable charges outlined above.
+        </p>
 
-<br><br><br>
-9. Contact Us
-<br><br>
+        <p>Under no circumstances shall the company be held liable for:</p>
 
+        <ul>
+          <li>Indirect losses.</li>
+          <li>Business interruption.</li>
+          <li>Reputational damage.</li>
+          <li>Any consequential damages.</li>
+        </ul>
+      </section>
 
-Please send your feedback, comments, and requests for technical support by email: enterprisesrigel@gmail.com.
-<br>
+      <!-- 7 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">07</span>
+          Amendments
+        </h2>
 
-</p>
-<!---------------------------------------Back To Top Button Starts Here------------------------------------------------>
-<button id="backToTop">⇧</button>
+        <p>
+          This policy may be updated from time to time. Clients will be notified
+          of significant changes via email or website notification at least
+          7 days prior to implementation.
+        </p>
+      </section>
 
-<script>
-  const backToTop = document.getElementById("backToTop");
+      <!-- 8 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">08</span>
+          Acknowledgement
+        </h2>
 
-  window.addEventListener("scroll", () => {
+        <p>
+          By using the services provided by Rigel Enterprises, you acknowledge
+          that you have read this Refund Policy and agree to be bound by its
+          applicable terms.
+        </p>
+      </section>
 
-    // total scrollable height
-    const scrollHeight =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
+      <!-- 9 -->
+      <section class="policy-card">
+        <h2>
+          <span class="section-number">09</span>
+          Contact Us
+        </h2>
 
-    // current scroll %
-    const scrollPercent =
-      (window.scrollY / scrollHeight) * 100;
+        <p>
+          For feedback, comments, refund requests or technical support,
+          please contact us using the email address below.
+        </p>
 
-    // show button after 30%
-    if (scrollPercent > 30 && window.innerWidth <= 768) {
-      backToTop.style.display = "block";
-    } else {
-      backToTop.style.display = "none";
+        <p>
+          <strong>Email:</strong> support@rigelenterprises.in
+        </p>
+      </section>
+
+      <!-- Contact CTA -->
+      <div class="contact-card">
+        <h2>Need Help With a Refund Request?</h2>
+        <p>
+          Contact our team for assistance with your refund-related questions
+          or service concerns.
+        </p>
+        <a class="contact-email" href="mailto:support@rigelenterprises.in">
+          <i class="fa-solid fa-envelope"></i>
+          Email Rigel Enterprises
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
+          </div>
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="gst.html">GST Registration</a></li>
+              <li><a href="msme.html">MSME Registration</a></li>
+              <li><a href="fssai.html">FSSAI License</a></li>
+              <li><a href="seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="listing.html">Product Listing</a></li>
+              <li><a href="pan.html">PAN Card Updation</a></li>
+              <li><a href="logo.html">Logo Designing</a></li>
+              <li><a href="smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
+        </div>
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
     }
-  });
 
-  // smooth scroll to top
-  backToTop.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
-  });
-</script>
 
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
-<!---------------------------------------Back To Top Button Ends Here------------------------------------------------>
-<!---------------------------------------Footer Starts From Here------------------------------------------------>
-<footer>
-<br><br><br>
-<a id="f1" href="rigelhome.html">Rigel Enterprises</a><br><br><br>
-	<a id="f2"  href="mailto:enterprisesrigel@gmail.com">enterprisesrigel@gmail.com</a><br><br>
-	&copy;2020-2026 by Drall Industries
-<br><br><br>
-</footer>
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
 </body>
 </html>
-	
 

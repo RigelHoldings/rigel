@@ -1,243 +1,427 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<link rel="stylesheet" href="rigel.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title> Rigel Enterprises </title>
-	<link rel="icon" type="image.jpg" href="Images/Rigellogoicon.jpg">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-	crossorigin="anonymous" referrerpolicy="no-referrer"/> <!--Link For icons -->
-
-</head>
-
-<body>
-<!---------------------------------------Header Starts From Here------------------------------------------------>
-<header class="header">
-  <nav class="navbar">
-
-    <a href="rigelhome.html" class="logo">
-      <img src="Images/Rigellogowhite3.jpg" alt="Rigel Logo">
-    </a>
-
-    <!-- Hamburger Button -->
-    <button class="hamburger" id="hamburger">
-      ☲
-    </button>
-
-    <!-- Navigation Links -->
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="rigelhome.html">Rigel</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="dropshipping.html">Dropshipping</a></li>
-      <li><a href="aboutus.html">About Us</a></li>
-      <li><a href="contactus.html">Contact Us</a></li>
-    </ul>
-
-  </nav>
-</header>
-
-
-<script>
-  const hamburger = document.getElementById("hamburger");
-  const navMenu = document.getElementById("nav-menu");
-
-  hamburger.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
-</script>
-
-
-
-<!---------------------------------------Header Ends Here------------------------------------------------>
-
-
-<main>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigel Dropshipping | Start Your Online Business</title>
+<meta name="description" content="Start selling online with Rigel Enterprises. Explore product supply, dropshipping support and membership plans.">
+<meta name="theme-color" content="#172b4d">
+<link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--r:#e31b23;--n:#fa2a43;--b:#1769e8;--t:#17213a;--m:#667085}
-e{box-sizing:border-box}
-main{font-family:Arial,sans-serif;color:var(--t);background:repeating-linear-gradient(135deg,#ede1e2,#e8a0a7);padding:55px 4%}
-.wrap{max-width:1180px;margin:auto}
-.hero{text-align:center;padding:45px 10px 65px}
-.pill{display:inline-block;padding:8px 20px;border-radius:50px;background:#fff;color:var(--r);font-size:13px;font-weight:bold;box-shadow:0 8px 25px #17213a12}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:20px 0 18px}
-.hero h1 span{color:var(--r)}
-.hero p{max-width:780px;margin:auto;color:var(--m);font-size:18px;line-height:1.7}
+:root{--navy:#172b4d;--navy2:#263e63;--red:#e53935;--red2:#c62828;--bg:#f5f7fb;--text:#263238;--muted:#667085;--border:#e5e7eb;--soft:#fff0ef;--shadow:0 8px 28px rgba(23,43,77,.08);--width:1160px;--content-width:1160px;--navy-light:#263e63;--red-dark:#c62828}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}.container{width:min(100% - 40px,var(--width));margin:auto}
 
-.cards{display:grid;gap:28px}
-.card,.box{background:#ffffffb5;border:1px solid #fff;border-radius:34px;backdrop-filter:blur(20px);box-shadow:0 25px 60px #17213a13}
-.card{padding:42px 48px}
-.head{display:flex;gap:20px;align-items:center;margin-bottom:28px}
-.icon{min-width:58px;height:58px;border-radius:18px;background:var(--n);color:#fff;display:grid;place-items:center;font-weight:bold;font-size:17px}
-.head h2{font-size:30px;margin-bottom:4px}.head p{color:var(--m);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 23px;border:1px solid transparent;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--red);color:#fff}.primary:hover{background:var(--red2)}.outline{border-color:var(--navy);color:var(--navy)}.outline:hover{background:var(--navy);color:#fff}
+.section{padding:76px 0}.muted-bg{background:var(--bg)}.heading{max-width:760px;margin:0 auto 40px;text-align:center}.eyebrow{display:inline-block;margin-bottom:10px;color:var(--red);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.heading h2{margin:0 0 13px;color:var(--navy);font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.8px}.heading p{margin:0;color:var(--muted);font-size:16px;line-height:1.8}
+.hero{padding:82px 0 88px;background:radial-gradient(circle at 85% 15%,rgba(229,57,53,.09),transparent 30%),linear-gradient(135deg,#f7f8fa,#fff);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:55px}.hero-copy{max-width:660px}.tag{display:inline-flex;gap:9px;align-items:center;padding:8px 14px;border:1px solid #f3d5d3;border-radius:50px;background:#fff;color:var(--red);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.hero h1{margin:20px 0;color:var(--navy);font-size:clamp(38px,5.3vw,64px);line-height:1.08;letter-spacing:-2px}.hero h1 span{color:var(--red)}.hero-copy>p{max-width:620px;color:var(--muted);font-size:17px;line-height:1.85}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.note{margin-top:16px;color:var(--muted);font-size:13px}.note i{color:#16834a;margin-right:6px}
+.visual{min-height:350px;display:grid;place-items:center}.visual-card{position:relative;width:min(100%,440px);aspect-ratio:1/.88;display:grid;place-items:center;overflow:hidden;border:1px solid #e9edf3;border-radius:30px;background:linear-gradient(145deg,#fff,#f0f3f8);box-shadow:0 24px 65px rgba(23,43,77,.11)}.visual-card:before,.visual-card:after{content:"";position:absolute;border-radius:50%;background:rgba(229,57,53,.08)}.visual-card:before{width:230px;height:230px;right:-65px;top:-85px}.visual-card:after{width:180px;height:180px;left:-55px;bottom:-75px}.big-icon{position:relative;z-index:1;width:145px;height:145px;display:grid;place-items:center;border-radius:35px;background:var(--navy);color:white;font-size:64px;box-shadow:0 18px 35px rgba(23,43,77,.2)}.float{position:absolute;z-index:2;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;box-shadow:var(--shadow);color:var(--navy);font-size:12px;font-weight:700}.float i{margin-right:7px;color:var(--red)}.f1{top:45px;left:10px}.f2{top:145px;right:8px}.f3{bottom:40px;left:30px}
+.process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.process article,.model article,.benefit article,.plan{border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(23,43,77,.035)}.process article{padding:22px 18px}.number{width:38px;height:38px;display:grid;place-items:center;margin-bottom:16px;border-radius:11px;background:var(--soft);color:var(--red);font-weight:800}.process h3,.model h3,.benefit h3{margin:0 0 7px;color:var(--navy);font-size:15px}.process p,.model p,.benefit p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.dark{background:var(--navy);color:#fff}.dark .heading h2{color:#fff}.dark .heading p{color:rgba(255,255,255,.72)}.dark .eyebrow{color:#ffaaa7}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px}.node{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 12px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.08);text-align:center}.node i{color:#ffaaa7;font-size:27px}.node strong{font-size:14px}.node span{color:rgba(255,255,255,.7);font-size:12px}.arrow{color:#ffaaa7}.footnote{max-width:800px;margin:25px auto 0;color:rgba(255,255,255,.7);font-size:12px;text-align:center}
+.model{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.model article{padding:23px 20px}.model article>i,.benefit-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:15px;border-radius:12px;background:var(--soft);color:var(--red);font-size:18px}
+.benefit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.benefit article{display:flex;gap:14px;padding:21px}.benefit-icon{flex:0 0 43px;margin:0}.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.fact{padding:21px 10px;border:1px solid #f2dedd;border-radius:14px;background:#fff8f7;text-align:center}.fact strong{display:block;color:var(--red);font-size:26px}.fact span{color:var(--muted);font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.plan{display:flex;flex-direction:column;padding:21px 16px}.plan.featured{border:2px solid var(--red);box-shadow:0 10px 28px rgba(229,57,53,.09)}.plan-label{align-self:flex-start;margin-bottom:10px;padding:4px 8px;border-radius:30px;background:var(--soft);color:var(--red);font-size:10px;font-weight:800;text-transform:uppercase}.plan h3{margin:0 0 7px;color:var(--navy);font-size:16px}.price{margin-bottom:9px;color:var(--navy);font-size:26px;font-weight:800}.plan p{flex:1;margin:0;color:var(--muted);font-size:12px;line-height:1.65}.small-note{margin:18px auto 0;color:var(--muted);font-size:12px;text-align:center}.center-actions{justify-content:center}
+.faq{max-width:900px;display:grid;gap:10px;margin:auto}.faq details{padding:18px 21px;border:1px solid var(--border);border-radius:13px;background:#fff}.faq summary{color:var(--navy);font-size:15px;font-weight:700;cursor:pointer}.faq details p{margin:11px 0 0;color:var(--muted);font-size:14px;line-height:1.75}
+.final-cta{padding:68px 0;background:var(--navy);color:white;text-align:center}.final-cta h2{max-width:760px;margin:0 auto 13px;font-size:clamp(29px,4vw,43px);line-height:1.2}.final-cta p{max-width:680px;margin:auto;color:rgba(255,255,255,.75);line-height:1.8}.final-cta .actions{justify-content:center}.final-cta .outline{border-color:#fff;color:#fff}.final-cta .outline:hover{background:#fff;color:var(--navy)}
 
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.step{display:flex;gap:13px;padding:19px;border-radius:19px;background:#fff8;border:1px solid #fff}
-.n{min-width:31px;height:31px;border-radius:50%;background:#fff0f0;color:var(--r);display:grid;place-items:center;font-size:12px;font-weight:bold}
-.step b{font-size:14px}.step span{display:block;color:var(--m);font-size:12px;line-height:1.5;margin-top:4px}
+@media(max-width:1000px){.process{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(3,1fr)}.model{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){html{scroll-padding-top:75px}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{text-align:center;margin:auto}.hero-copy>p{margin-inline:auto}.hero .actions,.note{justify-content:center}.visual{min-height:300px}.section{padding:58px 0}.flow{grid-template-columns:1fr;max-width:440px;margin:auto}.node{min-height:105px}.arrow{text-align:center;transform:rotate(90deg)}.benefit{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.container{width:min(100% - 32px,var(--width))}.hero h1{letter-spacing:-1px}.hero-copy>p{font-size:15px}.hero .actions .btn{flex:1 1 145px}.visual{min-height:260px}.big-icon{width:112px;height:112px;font-size:48px}.float{padding:9px 10px;font-size:10px}.f1{top:25px;left:3px}.f2{right:2px;top:110px}.f3{bottom:20px;left:10px}.process{grid-template-columns:repeat(2,1fr);gap:11px}.process article{padding:18px 14px}.model,.benefit{grid-template-columns:1fr}.plans{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}.btn{min-height:46px;padding:11px 17px}.heading{margin-bottom:30px}}
+@media(max-width:360px){.plans,.process{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-.flow{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:14px;margin-bottom:25px}
-.node{text-align:center;padding:25px;border-radius:22px;background:#fff8;border:1px solid #fff;font-weight:bold}
-.arrow{text-align:center;font-size:27px;color:var(--r)}
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
 
-.model{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.role{padding:22px;border-radius:20px;background:#fff8;border:1px solid #fff}
-.role b{display:block;font-size:15px;margin-bottom:5px}.role span{color:var(--m);font-size:12px;line-height:1.5}
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
 
-.section{padding-top:75px;text-align:center}
-.section h2{font-size:35px;margin-bottom:10px}.section>p{max-width:720px;margin:0 auto 30px;color:#000000;line-height:1.7}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.benefit{padding:25px;text-align:left;border-radius:21px;background:#ffffffb5;border:1px solid #fff;box-shadow:0 15px 35px #17213a09}
-.benefit strong{display:block;margin-bottom:6px}.benefit span{font-size:13px;color:var(--m);line-height:1.5}
+    /*-------------------- Back to top ----------------- */
 
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.stat{padding:25px 10px;border-radius:20px;background:#f9e9ea;color:#fa2a43}.stat b{display:block;font-size:27px}.stat span{font-size:11px;opacity:.75}
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
 
-.faq{display:grid;gap:10px;text-align:left}
-details{background:#ffffffb5;border:1px solid #fff;border-radius:18px;padding:19px 22px}
-summary{font-weight:bold;cursor:pointer}details p{color:var(--m);font-size:13px;line-height:1.6;padding-top:10px}
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
 
-.cta{margin-top:75px;padding:48px 25px;text-align:center;border-radius:34px;background:linear-gradient(120deg,#f9e9ea,#edebe4);color:var(--m);box-shadow:0 30px 65px #101d3530}
-.cta h2{font-size:34px;margin-bottom:8px}.cta p{opacity:.8;margin-bottom:24px}
-.btn{display:inline-block;background:var(--r);color:#fff;text-decoration:none;padding:15px 30px;border-radius:50px;font-weight:bold}
+/*-------------------- Footer ----------------- */
 
-@media(max-width:800px){
- .steps,.model,.benefits{grid-template-columns:1fr}
- .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}
- .stats{grid-template-columns:repeat(2,1fr)}
- .card{padding:32px 25px}
-}
-@media(max-width:500px){
- main{padding:30px 4%}.hero{padding:30px 5px 45px}
- .hero h1{letter-spacing:-1px}.card{padding:27px 20px}
- .head h2{font-size:25px}.section h2{font-size:29px}
- .stats{grid-template-columns:1fr 1fr}
-}
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
 </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
 
-<div class="wrap">
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
 
-<section class="hero">
- <div class="pill">RIGEL DROPSHIPPING</div>
- <h1>Build Your Online Business.<br><span>We Handle the Supply.</span></h1>
- <p>Sell products on marketplaces like amazon and flipkart without purchasing inventory in bulk. Rigel provides the products, supply and fulfilment.</p>
-</section>
-
-<section class="cards">
-
-<!-- 01 -->
-<article class="card">
- <div class="head">
-  <div class="icon">01</div>
-  <div><h2>How It Works</h2><p>From customer's order to their doorstep — we handle the supply and fulfilment.</p></div>
- </div>
-
- <div class="steps">
-  <div class="step"><i class="n">1</i><div><b>Customer Orders</b><span>You receive an order through marketplace.</span></div></div>
-  <div class="step"><i class="n">2</i><div><b>Order comes to Rigel</b><span>The order details are sent to us.</span></div></div>
-  <div class="step"><i class="n">3</i><div><b>You Pay Wholesale</b><span>Pay us when the customer actually orders.</span></div></div>
-  <div class="step"><i class="n">4</i><div><b>We Pack & Dispatch</b><span>Rigel supplies and fulfils the order.</span></div></div>
-  <div class="step"><i class="n">5</i><div><b>You keep your Margin</b><span>You decide your retail selling price.</span></div></div>
- </div>
-</article>
-
-<!-- 02 -->
-<article class="card">
- <div class="head">
-  <div class="icon">02</div>
-  <div><h2>Order Flow</h2><p>A simple supply chain connecting customer, you and Rigel.</p></div>
- </div>
-
- <div class="flow">
- <div class="node">CUSTOMER<br>ORDERS </div>
-  <div class="arrow">→</div>
-  <div class="node">YOU<br>THE SELLER</div>
- </div>
- <div class="arrow">→</div>
- <div class="flow">
-	 <div class="node">SUBMIT ORDER<br>TO RIGEL</div>
-  <div class="arrow">→</div>
-  <div class="node">RIGEL<br>SHIPS</div>
- </div>
-
- <div class="role">
-  <b>Rigel → Customer</b>
-  <span>We pack and dispatch the product directly to the customer.</span>
- </div>
-</article>
-
-<!-- 03 -->
-<article class="card">
- <div class="head">
-  <div class="icon">03</div>
-  <div><h2>Our Business Model</h2><p>Multiple players. One goal — successful online selling.</p></div>
- </div>
-
- <div class="model">
-  <div class="role"><b>🏢 Rigel — Supplier</b><span>Provides products, manages supply and handles fulfilment.</span></div>
-  <div class="role"><b>🛍️ You — Online Seller</b><span>Lists products, gets orders and earns the selling margin.</span></div>
-  <div class="role"><b>👤 Customer — End Buyer</b><span>Purchases the product at the retail price you set.</span></div>
-  <div class="role"><b>📢 Rigel Marketing</b><span>Brings traffic, visibility and sales opportunities.</span></div>
- </div>
-</article>
-
-</section>
-
-<section class="section">
- <h2>Why Sell With Rigel?</h2>
- <p>You don't need to fill your home or office with stock. Access our product range and pay the wholesale price when an actual order is generated.</p>
-
- <div class="benefits">
-  <div class="benefit"><strong>📦 No Bulk Inventory</strong><span>Purchase from us when customer places an order.</span></div>
-  <div class="benefit"><strong>🛍️ 1,500+ Products*</strong><span>A broad product base across multiple categories.</span></div>
-  <div class="benefit"><strong>🏷️ Wholesale Pricing</strong><span>Your purchase price is based on our wholesale rate.</span></div>
-  <div class="benefit"><strong>🗂️ 9+ Categories</strong><span>Clothing, home décor, accessories and more.</span></div>
-  <div class="benefit"><strong>🚚 Daily Dispatch</strong><span>A large fulfilment operation supporting regular orders.</span></div>
-  <div class="benefit"><strong>🛡️ Product Support</strong><span>Selected products include manufacturer replacement warranty.</span></div>
- </div>
-</section>
-
-<section class="section">
- <div class="stats">
-  <div class="stat"><b>9+</b><span>Categories</span></div>
-  <div class="stat"><b>1500+</b><span>Products*</span></div>
-  <div class="stat"><b>₹</b><span>Pay at Order</span></div>
-  <div class="stat"><b>24×7</b><span>Online Access</span></div>
-  <div class="stat"><b>✓</b><span>Product Support</span></div>
-  <div class="stat"><b>🛡️</b><span>Trusted Service</span></div>
- </div>
-</section>
-
-<section class="section">
- <h2>Frequently Asked Questions</h2>
-
- <div class="faq">
-  <details><summary>What kind of products can I sell?</summary><p>We offers products across multiple categories including clothing, home décor, desktop accessories and mobile accessories. The product catalogue is managed by Rigel.</p></details>
-  <details><summary>Do I have to purchase products in bulk?</summary><p>No. You pay the wholesale price when a customer order is generated rather than purchasing large quantities in advance.</p></details>
-  <details><summary>How long does the initial paperwork take?</summary><p>Where GST registration and seller-account setup are required, the process can take up to around 15 to 20 days depending on registration and verification.</p></details>
-  <details><summary>What happens if customer returns a product?</summary><p>In case a product gets returned the price you've paid will be settled in your bank account in 3 days.</p></details>
- </div>
-</section>
-
-<section class="cta">
- <h2>Ready to start selling online?</h2>
- <p>Create your Free Rigel account and take the first step toward your online selling journey.</p>
- <a class="btn" href="rigelaccount.html">Create your Rigel account →</a> <br><br>
- <a class="btn" href="contactus.html"> I want to ask something →</a>
-</section>
-
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html" aria-current="page">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+<main>
+<section class="hero"><div class="container hero-grid">
+<div class="hero-copy">
+<span class="tag"><i class="fa-solid fa-boxes-stacked"></i> Rigel Dropshipping</span>
+<h1>Build Your Online Business.<br><span>We Handle the Supply.</span></h1>
+<p>Start selling on online marketplaces without purchasing inventory in bulk. Rigel supports you with product access, wholesale supply and order fulfilment, so you can focus on building your store and reaching customers.</p>
+<div class="actions"><a class="btn primary" href="rigelaccount.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="#plans"><i class="fa-solid fa-tags"></i> View Membership Plans</a></div>
+<div class="note"><i class="fa-solid fa-circle-check"></i> Free membership available. You don't need to choose a paid plan to get started.</div>
 </div>
-</main>
+<div class="visual" aria-label="Illustration of product supply and fulfilment"><div class="visual-card"><div class="big-icon"><i class="fa-solid fa-box-open"></i></div><div class="float f1"><i class="fa-solid fa-store"></i>Your Online Store</div><div class="float f2"><i class="fa-solid fa-box"></i>Product Supply</div><div class="float f3"><i class="fa-solid fa-truck-fast"></i>Order Fulfilment</div></div></div>
+</div></section>
 
-<!---------------------------------------Footer Starts From Here------------------------------------------------>
-<footer>
-<br><br><br>
-<a id="f1" href="rigelhome.html">Rigel Enterprises</a><br><br><br>
-	<a id="f2"  href="mailto:enterprisesrigel@gmail.com">enterprisesrigel@gmail.com</a><br><br>
-	&copy;2020-2026 by Drall Industries
-<br><br><br>
-</footer>
+<section class="section" id="how-it-works"><div class="container">
+<div class="heading"><span class="eyebrow">Simple Selling Process</span><h2>How Rigel Dropshipping Works</h2><p>From a customer's order to dispatch, here's how you and Rigel work together to fulfil an order.</p></div>
+<div class="process">
+<article><div class="number">01</div><h3>Customer Places an Order</h3><p>A customer buys a product from your online marketplace or store.</p></article>
+<article><div class="number">02</div><h3>Share Order Details</h3><p>You submit the order information to Rigel using the applicable process.</p></article>
+<article><div class="number">03</div><h3>Pay the Wholesale Price</h3><p>You pay the applicable product wholesale price and other relevant charges.</p></article>
+<article><div class="number">04</div><h3>Rigel Packs & Dispatches</h3><p>Rigel arranges product supply, packing and dispatch as per the service terms.</p></article>
+<article><div class="number">05</div><h3>Earn Your Selling Margin</h3><p>Your margin depends on your selling price, product cost and applicable expenses.</p></article>
+</div></div></section>
+
+<section class="section dark"><div class="container">
+<div class="heading"><span class="eyebrow">Order Journey</span><h2>From Your Store to Your Customer</h2><p>You manage the customer-facing store. Rigel supports the product supply and fulfilment side.</p></div>
+<div class="flow">
+<div class="node"><i class="fa-solid fa-user"></i><strong>Customer Orders</strong><span>Customer places an order on your store.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-store"></i><strong>You Receive the Order</strong><span>You manage the listing and customer order.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-boxes-stacked"></i><strong>Submit to Rigel</strong><span>You share the order and arrange payment.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-truck-fast"></i><strong>Rigel Dispatches</strong><span>The product is packed and sent to the customer.</span></div>
+</div>
+<p class="footnote">Order processing, shipping, returns, payment settlement and other operational terms are subject to the applicable Rigel policies and the selected membership or service arrangement.</p>
+</div></section>
+
+<section class="section muted-bg"><div class="container">
+<div class="heading"><span class="eyebrow">How We Work Together</span><h2>Our Dropshipping Business Model</h2><p>Each participant has a clear role in helping an online order move from purchase to fulfilment.</p></div>
+<div class="model">
+<article><i class="fa-solid fa-warehouse"></i><h3>Rigel Enterprises</h3><p>Supports product access, wholesale supply and fulfilment according to the applicable service terms.</p></article>
+<article><i class="fa-solid fa-laptop"></i><h3>You — The Seller</h3><p>Creates and manages product listings, sets retail prices, receives orders and handles marketplace responsibilities.</p></article>
+<article><i class="fa-solid fa-users"></i><h3>Your Customer</h3><p>Browses your store and purchases products at the retail price you have listed.</p></article>
+<article><i class="fa-solid fa-bullhorn"></i><h3>Marketing & Growth</h3><p>You can promote your listings and build your customer base using the channels that suit your business.</p></article>
+</div></div></section>
+
+<section class="section"><div class="container">
+<div class="heading"><span class="eyebrow">Why Choose Rigel</span><h2>Support for Your Online Selling Journey</h2><p>Get access to product and fulfilment support without having to build a large inventory operation yourself.</p></div>
+<div class="benefit">
+<article><div class="benefit-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div><h3>No Bulk Inventory Purchase</h3><p>Access products without buying large quantities upfront. Product availability and terms apply.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-cubes"></i></div><div><h3>1,500+ Products*</h3><p>Explore a broad product catalogue across multiple categories.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-tags"></i></div><div><h3>Wholesale Pricing</h3><p>Review product costs and decide your retail selling price and target margin.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-layer-group"></i></div><div><h3>Multiple Categories</h3><p>Explore categories such as clothing, home décor, accessories and more.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-truck-fast"></i></div><div><h3>Dispatch Support</h3><p>Rigel supports packing and dispatch for eligible orders under the applicable process.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div><div><h3>Product Support</h3><p>Selected products may include manufacturer warranty or replacement support, as specified for the product.</p></div></article>
+</div><p class="small-note">*Catalogue size, category availability, dispatch schedules, warranty and service features may change. Confirm current details with Rigel before placing orders.</p>
+</div></section>
+
+<section class="section muted-bg"><div class="container"><div class="facts">
+<div class="fact"><strong>9+</strong><span>Product Categories*</span></div><div class="fact"><strong>1,500+</strong><span>Products*</span></div><div class="fact"><strong>₹</strong><span>Wholesale Pricing</span></div><div class="fact"><strong>24×7</strong><span>Online Account Access*</span></div><div class="fact"><strong><i class="fa-solid fa-box"></i></strong><span>Supply & Fulfilment Support</span></div>
+</div></div></section>
+
+<section class="section muted-bg" id="plans"><div class="container">
+<div class="heading"><span class="eyebrow">Choose Your Starting Point</span><h2>Rigel Membership Plans</h2><p>Start with a free Rigel account or explore paid memberships for additional services. Review the complete features before choosing.</p></div>
+<div class="plans">
+<article class="plan featured"><span class="plan-label">Start here</span><h3>Free</h3><div class="price">₹0</div><p>Create your Rigel account and get started. Review available access and features on the plans page.</p></article>
+<article class="plan"><h3>Silver</h3><div class="price">₹1,299</div><p>Entry-level paid membership with product and fulfilment-related benefits.</p></article>
+<article class="plan"><h3>Gold</h3><div class="price">₹2,599</div><p>Includes Silver-level benefits plus seller account registration support.</p></article>
+<article class="plan"><h3>Platinum</h3><div class="price">₹3,599</div><p>Includes Gold-level benefits plus GST registration support.</p></article>
+<article class="plan"><h3>Platinum Prime</h3><div class="price">₹9,599</div><p>Includes Platinum-level benefits plus a GST address provided by Rigel, subject to terms.</p></article>
+</div>
+<p class="small-note">Review full inclusions, eligibility, terms and conditions on the membership plans page before selecting a plan.</p>
+<div class="actions center-actions"><a class="btn primary" href="rigelaccount.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="dropshippingplans.html"><i class="fa-solid fa-list-check"></i> Compare All Plans</a></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="heading"><span class="eyebrow">Need More Information?</span><h2>Frequently Asked Questions</h2><p>Some useful details to understand before starting your dropshipping journey.</p></div>
+<div class="faq">
+<details><summary>What kind of products can I sell?</summary><p>Rigel's catalogue includes products across multiple categories, which may include clothing, home décor, desktop accessories and mobile accessories. Product availability can change, so check the current catalogue before listing an item.</p></details>
+<details><summary>Do I have to purchase products in bulk?</summary><p>The dropshipping model is designed to let you access products without purchasing large quantities in advance. You pay the applicable wholesale price when you submit an eligible customer order, in accordance with Rigel's process.</p></details>
+<details><summary>How long does the initial paperwork take?</summary><p>Where GST registration or seller-account setup is required, the timeline depends on the relevant authorities, marketplace verification and completeness of your documents. The process may take around 15–20 days in some cases, but this is not guaranteed.</p></details>
+<details><summary>What happens if a customer returns a product?</summary><p>Returns and refunds are handled according to the applicable marketplace, courier and Rigel policies. Review the current return and settlement terms before processing orders; settlement timelines can depend on the return and verification process.</p></details>
+<details><summary>Do I need GST registration to start?</summary><p>GST requirements depend on your business model, product category, marketplace and applicable regulations. Some membership options include GST registration support. Contact Rigel to understand which requirements apply to your situation.</p></details>
+<details><summary>Can I start with the free membership?</summary><p>Yes. Create a free Rigel account first. Verify your email and complete the required profile details, then review the available membership options.</p></details>
+</div></div></section>
+
+<section class="final-cta"><div class="container">
+<span class="eyebrow">Your Online Selling Journey Starts Here</span><h2>Ready to Take the First Step?</h2>
+<p>Create your free Rigel account, verify your email and complete your seller profile. You can review the membership options before making a plan selection.</p>
+<div class="actions"><a class="btn primary" href="rigelaccount.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="contactus.html"><i class="fa-regular fa-comments"></i> Ask Our Team</a></div>
+</div></section>
+</main>
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
+          </div>
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="gst.html">GST Registration</a></li>
+              <li><a href="msme.html">MSME Registration</a></li>
+              <li><a href="fssai.html">FSSAI License</a></li>
+              <li><a href="seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="listing.html">Product Listing</a></li>
+              <li><a href="pan.html">PAN Card Updation</a></li>
+              <li><a href="logo.html">Logo Designing</a></li>
+              <li><a href="smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
+        </div>
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
 </body>
 </html>
-	
-

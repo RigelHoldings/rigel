@@ -1,976 +1,1305 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<link rel="stylesheet" href="rigel.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title> Rigel Enterprises </title>
-	<link rel="icon" type="image.jpg" href="Images/Rigellogoicon.jpg">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-	crossorigin="anonymous" referrerpolicy="no-referrer"/> <!--Link For icons -->
-
-</head>
-
-<body>
-<!---------------------------------------Header Starts From Here------------------------------------------------>
-<header class="header">
-  <nav class="navbar">
-
-    <a href="rigelhome.html" class="logo">
-      <img src="Images/Rigellogowhite3.jpg" alt="Rigel Logo">
-    </a>
-
-    <!-- Hamburger Button -->
-    <button class="hamburger" id="hamburger">
-      ☲
-    </button>
-
-    <!-- Navigation Links -->
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="rigelhome.html">Rigel</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="dropshipping.html">Dropshipping</a></li>
-      <li><a href="aboutus.html">About Us</a></li>
-      <li><a href="contactus.html">Contact Us</a></li>
-    </ul>
-
-  </nav>
-</header>
-
-
-<script>
-  const hamburger = document.getElementById("hamburger");
-  const navMenu = document.getElementById("nav-menu");
-
-  hamburger.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
-</script>
-
-
-
-<!---------------------------------------Header Ends Here------------------------------------------------>
-
-<main>
-
-<style>
-:root{
-  --r:#e31b23;
-  --n:#101d35;
-  --b:#1769e8;
-  --t:#17213a;
-  --m:#667085;
-}
-
-.plans-page{
-  min-height:calc(100vh - 120px);
-  padding:70px 20px 90px;
-  background:linear-gradient(135deg,#f5f7fb,#eef3fa);
-  font-family:inherit;
-}
-
-.plans-wrap{
-  width:100%;
-  max-width:1180px;
-  margin:auto;
-}
-
-/* HERO */
-
-.plans-hero{
-  text-align:center;
-  margin-bottom:45px;
-}
-
-.plans-badge{
-  display:inline-flex;
-  padding:9px 18px;
-  border-radius:50px;
-  background:#fff;
-  color:var(--r);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.08em;
-  box-shadow:0 8px 25px #101d3510;
-}
-
-.plans-hero h1{
-  margin:20px 0 12px;
-  font-size:clamp(36px,5vw,58px);
-  line-height:1.05;
-  color:var(--n);
-  letter-spacing:-.04em;
-}
-
-.plans-hero h1 span{
-  color:var(--r);
-}
-
-.plans-hero p{
-  max-width:700px;
-  margin:auto;
-  color:var(--m);
-  font-size:17px;
-  line-height:1.7;
-}
-
-
-/* PROGRESS */
-
-.progress{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:42px;
-}
-
-.progress-step{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#98a2b3;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.progress-step.active{
-  color:var(--n);
-}
-
-.progress-dot{
-  width:34px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#e9edf4;
-}
-
-.progress-step.active .progress-dot{
-  background:var(--n);
-  color:#fff;
-}
-
-.progress-step.done .progress-dot{
-  background:#e9edf4;
-  color:var(--n);
-}
-
-.progress-line{
-  width:55px;
-  height:2px;
-  margin:0 12px;
-  background:#e1e6ee;
-}
-
-
-/* PLAN GRID */
-
-.plans-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:16px;
-  align-items:stretch;
-}
-
-
-/* PLAN */
-
-.plan{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  padding:28px 22px 24px;
-  box-sizing:border-box;
-  background:#ffffffd9;
-  border:1px solid #fff;
-  border-radius:27px;
-  box-shadow:0 20px 55px #101d3512;
-  backdrop-filter:blur(18px);
-  transition:.25s;
-}
-
-.plan:hover{
-  transform:translateY(-6px);
-  box-shadow:0 28px 65px #101d3520;
-}
-
-
-/* FREE */
-
-.plan.free{
-  background:#f9fafc;
-}
-
-
-/* FEATURED */
-
-.plan.featured{
-  border:2px solid var(--r);
-  padding:27px 21px 23px;
-}
-
-.featured-badge{
-  position:absolute;
-  top:-13px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:6px 15px;
-  border-radius:30px;
-  background:var(--r);
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.08em;
-  white-space:nowrap;
-}
-
-
-/* PLAN CONTENT */
-
-.plan-name{
-  color:var(--n);
-  font-size:20px;
-  font-weight:800;
-}
-
-.plan-desc{
-  min-height:42px;
-  margin-top:7px;
-  color:var(--m);
-  font-size:12px;
-  line-height:1.45;
-}
-
-.price{
-  margin:22px 0 20px;
-  color:var(--n);
-  font-size:32px;
-  font-weight:800;
-  letter-spacing:-.04em;
-}
-
-.price span{
-  color:var(--m);
-  font-size:11px;
-  font-weight:500;
-  letter-spacing:0;
-}
-
-.price sup{
-  font-size:14px;
-  vertical-align:top;
-  position:relative;
-  top:3px;
-}
-
-.plan-divider{
-  height:1px;
-  margin-bottom:20px;
-  background:#e9edf3;
-}
-
-
-/* FEATURES */
-
-.feature-title{
-  margin-bottom:14px;
-  color:var(--n);
-  font-size:12px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-}
-
-.features{
-  flex:1;
-  margin:0;
-  padding:0;
-  list-style:none;
-}
-
-.features li{
-  position:relative;
-  padding-left:22px;
-  margin-bottom:14px;
-  color:var(--t);
-  font-size:12px;
-  line-height:1.45;
-}
-
-.features li::before{
-  content:"✓";
-  position:absolute;
-  left:0;
-  top:0;
-  color:var(--r);
-  font-weight:900;
-  font-size:13px;
-}
-
-
-/* GUARANTEE */
-
-.guarantee{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  margin-top:5px;
-  padding:9px 10px;
-  border-radius:10px;
-  background:#f7f9fc;
-  color:var(--m);
-  font-size:10px;
-  line-height:1.3;
-}
-
-.guarantee strong{
-  color:var(--n);
-}
-
-
-/* BUTTON */
-
-.plan-btn{
-  width:100%;
-  min-height:48px;
-  margin-top:20px;
-  border:1px solid #dce2eb;
-  border-radius:13px;
-  background:#fff;
-  color:var(--n);
-  font:inherit;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.plan-btn:hover{
-  background:var(--n);
-  border-color:var(--n);
-  color:#fff;
-}
-
-.featured .plan-btn{
-  background:var(--r);
-  border-color:var(--r);
-  color:#fff;
-}
-
-.featured .plan-btn:hover{
-  background:#c9161d;
-}
-
-
-/* BOTTOM NOTE */
-
-.plan-note{
-  max-width:750px;
-  margin:30px auto 0;
-  text-align:center;
-  color:#98a2b3;
-  font-size:12px;
-  line-height:1.6;
-}
-
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media(max-width:1050px){
-
-  .plans-grid{
-    grid-template-columns:repeat(2,1fr);
-    max-width:780px;
-    margin:auto;
-  }
-
-  .plan:last-child{
-    grid-column:1/-1;
-    max-width:380px;
-    width:100%;
-    margin:auto;
-  }
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media(max-width:700px){
-
-  .plans-page{
-    min-height:0;
-    padding:35px 12px 55px;
-  }
-
-  .plans-hero{
-    margin-bottom:25px;
-    padding:0 8px;
-  }
-
-  .plans-badge{
-    padding:8px 15px;
-    font-size:11px;
-  }
-
-  .plans-hero h1{
-    margin:16px 0 10px;
-    font-size:34px;
-    line-height:1.08;
-  }
-
-  .plans-hero p{
-    font-size:14px;
-    line-height:1.6;
-  }
-
-
-  /* PROGRESS */
-
-  .progress{
-    margin-bottom:30px;
-  }
-
-  .progress-step{
-    gap:6px;
-    font-size:10px;
-  }
-
-  .progress-dot{
-    width:29px;
-    height:29px;
-    font-size:11px;
-  }
-
-  .progress-line{
-    flex:1;
-    width:auto;
-    max-width:42px;
-    margin:0 6px;
-  }
-
-
-  /* PLANS */
-
-  .plans-grid{
-    display:flex;
-    flex-direction:column;
-    gap:17px;
-    max-width:500px;
-  }
-
-  .plan,
-  .plan.featured{
-    width:100%;
-    max-width:none;
-    padding:25px 22px 22px;
-    border-radius:24px;
-  }
-
-  .plan.featured{
-    padding:24px 21px 21px;
-  }
-
-  .plan:last-child{
-    width:100%;
-    max-width:none;
-  }
-
-  .plan-name{
-    font-size:21px;
-  }
-
-  .plan-desc{
-    min-height:auto;
-    max-width:290px;
-  }
-
-  .price{
-    margin:18px 0;
-    font-size:34px;
-  }
-
-  .features li{
-    font-size:13px;
-    margin-bottom:12px;
-  }
-
-  .guarantee{
-    font-size:11px;
-  }
-
-  .plan-btn{
-    min-height:52px;
-    font-size:14px;
-  }
-
-  .plan-note{
-    margin-top:22px;
-    padding:0 8px;
-    font-size:11px;
-  }
-}
-
-
-/* =========================================
-   VERY SMALL PHONES
-========================================= */
-
-@media(max-width:380px){
-
-  .plans-page{
-    padding-left:9px;
-    padding-right:9px;
-  }
-
-  .plans-hero h1{
-    font-size:30px;
-  }
-
-  .progress-step{
-    font-size:9px;
-  }
-
-  .progress-line{
-    max-width:30px;
-    margin:0 4px;
-  }
-
-  .plan,
-  .plan.featured{
-    padding-left:18px;
-    padding-right:18px;
-  }
-}
-</style>
-
-
-<section class="plans-page">
-
-  <div class="plans-wrap">
-
-
-    <!-- HERO -->
-
-    <div class="plans-hero">
-
-      <div class="plans-badge">
-        RIGEL DROPSHIPPING
-      </div>
-
-      <h1>
-        Choose Your <span>Plan.</span>
-      </h1>
-
-      <p>
-        Choose the Rigel membership that matches the level of
-        support you need to start and grow your online business.
-      </p>
-
-    </div>
-
-
-    <!-- PROGRESS -->
-
-    <div class="progress">
-
-      <div class="progress-step done">
-        <div class="progress-dot">✓</div>
-        Details
-      </div>
-
-      <div class="progress-line"></div>
-
-      <div class="progress-step done">
-        <div class="progress-dot">✓</div>
-        Profile
-      </div>
-
-      <div class="progress-line"></div>
-
-      <div class="progress-step active">
-        <div class="progress-dot">3</div>
-        Plan
-      </div>
-
-    </div>
-
-
-    <!-- PLANS -->
-
-    <div class="plans-grid">
-
-
-      <!-- FREE -->
-
-      <div class="plan free">
-
-        <div class="plan-name">
-          Free
-        </div>
-
-        <div class="plan-desc">
-          Get started with Rigel and explore the dropshipping model.
-        </div>
-
-        <div class="price">
-          ₹0
-          <span>/ forever</span>
-        </div>
-
-        <div class="plan-divider"></div>
-
-        <div class="feature-title">
-          Included
-        </div>
-
-        <ul class="features">
-
-          <li>
-            Create your Rigel account
-          </li>
-
-          <li>
-            Explore the Rigel platform
-          </li>
-
-          <li>
-            Learn about the dropshipping model
-          </li>
-
-        </ul>
-
-<!-- FREE -->
-<button
-  type="button"
-  class="plan-btn"
-  data-plan="Free"
-  data-payment-link="https://www.rigelenterprises.in/starter.html"
->
-  Choose Free
-</button>
-	
-      </div>
-
-
-      <!-- SILVER -->
-
-      <div class="plan">
-
-        <div class="plan-name">
-          Silver
-        </div>
-
-        <div class="plan-desc">
-          A complete starting package for selling Rigel products online.
-        </div>
-
-        <div class="price">
-          ₹1,299<sup>*</sup>
-        </div>
-
-        <div class="plan-divider"></div>
-
-        <div class="feature-title">
-          Main Benefits
-        </div>
-
-        <ul class="features">
-
-          <li>
-          Full Inventory Access
-	  </li>
-
-          <li>
-          Products Listed
-	  </li>
-
-          <li>
-          Products Promoted
-	  </li>
-
-          <li>
-          Packaging Included
-	  </li>
-
-        </ul>
-
-        <div class="guarantee">
-          ✓ <strong>30 Days</strong> Money Back Guarantee
-        </div>
-
-<!-- SILVER -->
-<button
-  type="button"
-  class="plan-btn"
-  data-plan="Silver"
-  data-payment-link="https://www.rigelenterprises.in/silver.html"
->
-  Choose Silver
-</button>
-      </div>
-
-
-      <!-- GOLD -->
-
-      <div class="plan featured">
-
-        <div class="featured-badge">
-          GOLD MEMBERSHIP
-        </div>
-
-        <div class="plan-name">
-          Gold
-        </div>
-
-        <div class="plan-desc">
-          Includes seller account registration in addition to the Silver benefits.
-        </div>
-
-        <div class="price">
-          ₹2,599<sup>*</sup>
-        </div>
-
-        <div class="plan-divider"></div>
-
-        <div class="feature-title">
-          Main Benefits
-        </div>
-
-        <ul class="features">
-
-          <li>
-          Full Inventory Access
-	  </li>
-
-          <li>
-          Seller Account Registered
-	  </li>
-
-          <li>
-          Products Listed
-	  </li>
-
-          <li>
-          Products Promoted
-	  </li>
-
-          <li>
-          Packaging Included
-	  </li>
-
-        </ul>
-
-        <div class="guarantee">
-          ✓ <strong>30 Days</strong> Money Back Guarantee
-        </div>
-
-<!-- GOLD -->
-<button
-  type="button"
-  class="plan-btn"
-  data-plan="Gold"
-  data-payment-link="https://www.rigelenterprises.in/gold.html"
->
-  Choose Gold
-</button>
-      </div>
-
-
-      <!-- PLATINUM -->
-
-      <div class="plan">
-
-        <div class="plan-name">
-          Platinum
-        </div>
-
-        <div class="plan-desc">
-          A complete setup including GST and seller account registration.
-        </div>
-
-        <div class="price">
-          ₹3,599<sup>*</sup>
-        </div>
-
-        <div class="plan-divider"></div>
-
-        <div class="feature-title">
-          Main Benefits
-        </div>
-
-        <ul class="features">
-
-          <li>
-          Full Inventory Access
-	  </li>
-
-          <li>
-          GST Registration Completed
-	  </li>
-
-          <li>
-          Seller Account Registered
-	  </li>
-
-          <li>
-          Products Listed
-	  </li>
-
-          <li>
-          Products Promoted
-	  </li>
-
-          <li>
-          Packaging Included
-	  </li>
-
-
-        </ul>
-
-        <div class="guarantee">
-          ✓ <strong>30 Days</strong> Money Back Guarantee
-        </div>
-
-<!-- PLATINUM -->
-<button
-  type="button"
-  class="plan-btn"
-  data-plan="Platinum"
-  data-payment-link="https://www.rigelenterprises.in/platinum.html"
->
-  Choose Platinum
-</button>
-      </div>
-
-
-      <!-- PLATINUM PRIME -->
-
-      <div class="plan">
-
-        <div class="plan-name">
-          Platinum Prime
-        </div>
-
-        <div class="plan-desc">
-          The most comprehensive setup, including a GST address provided by Rigel.
-        </div>
-
-        <div class="price">
-          ₹9,599<sup>*</sup>
-        </div>
-
-        <div class="plan-divider"></div>
-
-        <div class="feature-title">
-          Main Benefits
-        </div>
-
-        <ul class="features">
-
-          <li>
-          Full Inventory Access
-	  </li>
-
-          <li>
-          GST Address Provided
-	  </li>
-
-          <li>
-          GST Registration Completed
-	  </li>
-
-          <li>
-          Seller Account Registered
-	  </li>
-
-          <li>
-          Products Listed
-	  </li>
-
-          <li>
-          Products Promoted
-	  </li>
-
-          <li>
-          Packaging Included
-	  </li>
-
-        </ul>
-
-        <div class="guarantee">
-          ✓ <strong>30 Days</strong> Money Back Guarantee
-        </div>
-
-<!-- PLATINUM PRIME -->
-<button
-  type="button"
-  class="plan-btn"
-  data-plan="Platinum Prime"
-  data-payment-link="https://www.rigelenterprises.in/prime.html"
->
-  Choose Platinum Prime
-</button>
-      </div>
-
-
-    </div>
-
-
-    <div class="plan-note">
-      * Membership benefits, pricing, eligibility and applicable terms
-      are subject to Rigel Enterprises' current policies.
-    </div>
-
-  </div>
-
-</section>
-
-
-<script>
-
-document.querySelectorAll(".plan-btn").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const plan = button.dataset.plan;
-    const paymentLink = button.dataset.paymentLink;
-
-    // Save selected plan
-    localStorage.setItem("rigelPlan", plan);
-
-    // Make sure a payment link exists
-    if (!paymentLink) {
-      alert("Payment page is not available for this plan.");
-      return;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Rigel Dropshipping Plans | Memberships & Pricing</title>
+  <meta name="description" content="Compare Rigel Enterprises dropshipping memberships, benefits, initial membership prices, monthly operational charges and important terms before registering.">
+  <meta name="theme-color" content="#172b4d">
+
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #ffffff;
+      --text: #263238;
+      --muted: #667085;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23,43,77,.08);
+      --content-width: 1160px;
     }
 
-    // Go to the selected plan page
-    window.location.href = paymentLink;
+    *, *::before, *::after { box-sizing: border-box; }
 
-  });
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-});
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-</script>
-	
+    a { color: inherit; }
+    button { font: inherit; }
 
-</main>
-<!---------------------------------------Footer Starts From Here------------------------------------------------>
-<footer>
-<br><br><br>
-<a id="f1" href="rigelhome.html">Rigel Enterprises</a><br><br><br>
-	<a id="f2"  href="mailto:enterprisesrigel@gmail.com">enterprisesrigel@gmail.com</a><br><br>
-	&copy;2020-2026 by Drall Industries
-<br><br><br>
-</footer>
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      color: white;
+    }
+
+    .btn-outline {
+      border-color: var(--navy);
+      background: white;
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* PAGE */
+
+    .plans-page {
+      padding: 68px 0 80px;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(229,57,53,.07), transparent 30%),
+        linear-gradient(135deg, #f7f8fa, #ffffff);
+    }
+
+    .plans-hero {
+      max-width: 790px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .plans-hero h1 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+    }
+
+    .plans-hero h1 span { color: var(--red); }
+
+    .plans-hero p {
+      max-width: 710px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* INTRO BANNER */
+
+    .intro-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 38px;
+      padding: 20px 23px;
+      border: 1px solid #dce5f1;
+      border-radius: 15px;
+      background: white;
+    }
+
+    .intro-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: #edf2f8;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .intro-banner h2 {
+      margin: 0 0 3px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .intro-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PLAN GRID */
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 15px;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 4px 18px rgba(23,43,77,.045);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card-free { background: #f9fafc; }
+
+    .plan-card-featured {
+      border: 2px solid var(--red);
+      padding: 23px 17px 19px;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 30px;
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+
+    .plan-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 17px;
+    }
+
+    .plan-card-free .plan-icon {
+      background: #edf2f8;
+      color: var(--navy);
+    }
+
+    .plan-name {
+      margin: 0;
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .plan-desc {
+      min-height: 65px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .plan-price {
+      margin: 17px 0 4px;
+      color: var(--navy);
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.7px;
+    }
+
+    .price-label {
+      min-height: 21px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .plan-divider {
+      height: 1px;
+      margin-bottom: 16px;
+      background: var(--border);
+    }
+
+    .feature-title {
+      margin-bottom: 12px;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .features {
+      flex: 1;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .features li {
+      position: relative;
+      margin-bottom: 11px;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .features li::before {
+      content: "\f00c";
+      position: absolute;
+      top: 1px;
+      left: 0;
+      color: var(--red);
+      font-family: "Font Awesome 6 Free";
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .guarantee {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 9px;
+      background: #f5f7fb;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .guarantee i {
+      margin-top: 2px;
+      color: var(--red);
+    }
+
+    .guarantee strong { color: var(--navy); }
+
+    .plan-btn {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 18px;
+      padding: 10px 11px;
+      border: 1px solid var(--navy);
+      border-radius: 9px;
+      background: white;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .plan-btn:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .plan-card-featured .plan-btn {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+
+    .plan-card-featured .plan-btn:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .plan-btn:focus-visible {
+      outline: 3px solid rgba(229,57,53,.3);
+      outline-offset: 3px;
+    }
+
+    /* INFORMATION SECTIONS */
+
+    .details-section {
+      margin-top: 65px;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.25;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .info-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .info-card h3 i { color: var(--red); }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .info-card p { margin: 0 0 10px; }
+
+    .info-card ul {
+      margin: 8px 0 0;
+      padding-left: 19px;
+    }
+
+    .info-card li { margin-bottom: 7px; }
+
+    .wide-card { grid-column: 1 / -1; }
+
+    .fee-highlight {
+      margin-top: 12px;
+      padding: 15px;
+      border-left: 4px solid var(--red);
+      border-radius: 8px;
+      background: #fff6f5;
+    }
+
+    .fee-highlight strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .fee-highlight p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .important-note {
+      margin-top: 18px;
+      padding: 17px 19px;
+      border: 1px solid #ead9b4;
+      border-radius: 11px;
+      background: #fffaf0;
+      color: #66552e;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .important-note strong { color: #4d3c17; }
+
+    /* GUARANTEE AND TERMS */
+
+    .terms-panel {
+      margin-top: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .terms-panel h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .terms-panel p,
+    .terms-panel li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .terms-panel ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+
+    .terms-panel li { margin-bottom: 7px; }
+
+    .terms-panel a {
+      color: var(--red-dark);
+      font-weight: 700;
+    }
+
+    /* BOTTOM CTA */
+
+    .plans-bottom {
+      margin-top: 60px;
+      padding: 36px 25px;
+      border-radius: 18px;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .plans-bottom h2 {
+      margin: 0 0 10px;
+      color: white;
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.3;
+    }
+
+    .plans-bottom p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: rgba(255,255,255,.82);
+      font-size: 14px;
+    }
+
+    .plans-bottom .btn {
+      margin-top: 22px;
+      background: var(--red);
+      color: white;
+    }
+
+    .plans-bottom .btn:hover { background: var(--red-dark); }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .plans-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 850px;
+        margin-inline: auto;
+        row-gap: 24px;
+      }
+
+      .plan-card:last-child { grid-column: 2; }
+    }
+
+    @media (max-width: 768px) {
+
+      .plans-page { padding: 48px 0 60px; }
+
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 620px;
+        gap: 18px;
+      }
+
+      .plan-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 9px);
+        justify-self: center;
+      }
+
+      .info-grid { grid-template-columns: 1fr; }
+      .wide-card { grid-column: auto; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, var(--content-width)); }
+      .plans-page { padding: 38px 0 50px; }
+
+      .plans-hero { margin-bottom: 28px; }
+      .plans-hero h1 { font-size: 36px; letter-spacing: -1px; }
+      .plans-hero p { font-size: 14px; }
+
+      .intro-banner { align-items: flex-start; padding: 17px; }
+      .intro-icon { width: 42px; height: 42px; font-size: 17px; }
+      .intro-banner h2 { font-size: 15px; }
+      .intro-banner p { font-size: 12px; }
+
+      .plans-grid {
+        display: flex;
+        flex-direction: column;
+        max-width: 440px;
+        gap: 17px;
+      }
+
+      .plan-card,
+      .plan-card-featured,
+      .plan-card:last-child {
+        width: 100%;
+        padding: 23px 21px 21px;
+      }
+
+      .plan-desc { min-height: auto; max-width: 330px; }
+      .plan-price { font-size: 32px; }
+      .features li { font-size: 13px; }
+      .guarantee { font-size: 11px; }
+      .plan-btn { min-height: 50px; font-size: 13px; }
+
+      .details-section { margin-top: 48px; }
+      .info-card { padding: 19px; }
+      .terms-panel { padding: 19px; }
+      .plans-bottom { margin-top: 45px; padding: 28px 19px; }
+    }
+
+    @media (max-width: 360px) {
+      .plans-hero h1 { font-size: 31px; }
+      .plan-card,
+      .plan-card-featured,
+      .plan-card:last-child { padding-inline: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
+
+    /*-------------------- Back to top ----------------- */
+
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
+
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
+
+/*-------------------- Footer ----------------- */
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html" aria-current="page">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="plans-page">
+      <div class="container">
+
+        <div class="plans-hero">
+          <span class="eyebrow">Rigel Dropshipping Memberships</span>
+          <h1>Choose Your <span>Plan.</span></h1>
+          <p>
+            Compare the membership options, included services and applicable
+            charges before creating your Rigel account. Review the information
+            below so you know what your selected membership includes and what
+            may be charged separately.
+          </p>
+        </div>
+
+        <div class="intro-banner">
+          <div class="intro-icon" aria-hidden="true">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div>
+            <h2>Review first. Register when you're ready.</h2>
+            <p>
+              Selecting a plan on this page does not take payment or activate
+              a paid membership. It records your preferred plan and takes
+              you to the account registration process.
+            </p>
+          </div>
+        </div>
+
+        <!-- MEMBERSHIP PLANS -->
+
+        <div class="plans-grid">
+
+          <!-- FREE -->
+          <article class="plan-card plan-card-free">
+            <div class="plan-icon"><i class="fa-solid fa-gift"></i></div>
+            <h2 class="plan-name">Free</h2>
+            <p class="plan-desc">
+              Get started with Rigel and explore the dropshipping model.
+            </p>
+            <div class="plan-price">₹0</div>
+            <div class="price-label">No initial membership fee</div>
+            <div class="plan-divider"></div>
+            <div class="feature-title">Included</div>
+            <ul class="features">
+              <li>Create a Rigel account</li>
+              <li>Explore the Rigel platform</li>
+              <li>Learn about the dropshipping model</li>
+            </ul>
+            <button type="button" class="plan-btn" data-plan="Free">
+              Choose Free <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- SILVER -->
+          <article class="plan-card">
+            <div class="plan-icon"><i class="fa-solid fa-box"></i></div>
+            <h2 class="plan-name">Silver</h2>
+            <p class="plan-desc">
+              Start selling products from Rigel's full inventory.
+            </p>
+            <div class="plan-price">₹1,299</div>
+            <div class="price-label">Initial membership fee</div>
+            <div class="plan-divider"></div>
+            <div class="feature-title">Included</div>
+            <ul class="features">
+              <li>Full inventory access</li>
+              <li>Products listed</li>
+              <li>Products promoted</li>
+              <li>Packaging included</li>
+            </ul>
+            <div class="guarantee">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span><strong>30-day money-back guarantee</strong> on the eligible initial membership payment. Conditions apply.</span>
+            </div>
+            <button type="button" class="plan-btn" data-plan="Silver">
+              Choose Silver <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- GOLD -->
+          <article class="plan-card plan-card-featured">
+            <span class="featured-badge">FEATURED MEMBERSHIP</span>
+            <div class="plan-icon"><i class="fa-solid fa-crown"></i></div>
+            <h2 class="plan-name">Gold</h2>
+            <p class="plan-desc">
+              Silver benefits with seller account registration support.
+            </p>
+            <div class="plan-price">₹2,599</div>
+            <div class="price-label">Initial membership fee</div>
+            <div class="plan-divider"></div>
+            <div class="feature-title">Included</div>
+            <ul class="features">
+              <li>Full inventory access</li>
+              <li>Seller account registration</li>
+              <li>Products listed</li>
+              <li>Products promoted</li>
+              <li>Packaging included</li>
+            </ul>
+            <div class="guarantee">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span><strong>30-day money-back guarantee</strong> on the eligible initial membership payment. Conditions apply.</span>
+            </div>
+            <button type="button" class="plan-btn" data-plan="Gold">
+              Choose Gold <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- PLATINUM -->
+          <article class="plan-card">
+            <div class="plan-icon"><i class="fa-solid fa-gem"></i></div>
+            <h2 class="plan-name">Platinum</h2>
+            <p class="plan-desc">
+              Seller account registration and GST registration support.
+            </p>
+            <div class="plan-price">₹3,599</div>
+            <div class="price-label">Initial membership fee</div>
+            <div class="plan-divider"></div>
+            <div class="feature-title">Included</div>
+            <ul class="features">
+              <li>Full inventory access</li>
+              <li>GST registration</li>
+              <li>Seller account registration</li>
+              <li>Products listed</li>
+              <li>Products promoted</li>
+              <li>Packaging included</li>
+            </ul>
+            <div class="guarantee">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span><strong>30-day money-back guarantee</strong> on the eligible initial membership payment. Conditions apply.</span>
+            </div>
+            <button type="button" class="plan-btn" data-plan="Platinum">
+              Choose Platinum <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- PLATINUM PRIME -->
+          <article class="plan-card">
+            <div class="plan-icon"><i class="fa-solid fa-star"></i></div>
+            <h2 class="plan-name">Platinum Prime</h2>
+            <p class="plan-desc">
+              Platinum benefits with a GST address provided by Rigel.
+            </p>
+            <div class="plan-price">₹9,599</div>
+            <div class="price-label">Initial membership fee; property rent included</div>
+            <div class="plan-divider"></div>
+            <div class="feature-title">Included</div>
+            <ul class="features">
+              <li>Full inventory access</li>
+              <li>GST address provided by Rigel</li>
+              <li>GST registration</li>
+              <li>Seller account registration</li>
+              <li>Products listed</li>
+              <li>Products promoted</li>
+              <li>Packaging included</li>
+            </ul>
+            <div class="guarantee">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span><strong>30-day money-back guarantee</strong> on the eligible initial membership payment. Property rent is separate.</span>
+            </div>
+            <button type="button" class="plan-btn" data-plan="Platinum Prime">
+              Choose Platinum Prime <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+        </div>
+
+        <!-- OPERATIONAL CHARGES -->
+
+        <section class="details-section" id="charges">
+          <div class="section-heading">
+            <span class="eyebrow">Understand the charges</span>
+            <h2>Membership Fees & Operational Charges</h2>
+            <p>
+              The initial membership fee and monthly operational charges
+              are separate. Please read how the operational fee is calculated.
+            </p>
+          </div>
+
+          <div class="info-grid">
+
+            <article class="info-card">
+              <h3><i class="fa-solid fa-receipt"></i> Initial membership fee</h3>
+              <p>
+                The amount displayed on each paid plan is its initial
+                membership fee. It is paid when you proceed through the
+                registration and membership process.
+              </p>
+              <p>
+                The Free plan has no initial membership fee. The monthly
+                operational fee, where applicable, is separate from the
+                initial membership fee.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <h3><i class="fa-solid fa-boxes-stacked"></i> Monthly operational fee</h3>
+              <p>
+                A monthly operational fee of <strong>₹1,000</strong> applies
+                in a calendar month when your eligible net completed order
+                value reaches ₹15,000.
+              </p>
+              <p>
+                This fee covers packing labour and storage facilities.
+                It is not an additional membership fee and is not charged
+                in a month when the threshold is not reached.
+              </p>
+            </article>
+
+            <article class="info-card wide-card">
+              <h3><i class="fa-solid fa-calculator"></i> How the ₹15,000 threshold is calculated</h3>
+              <ul>
+                <li>The calculation period is each calendar month, from the 1st to the last day of that month.</li>
+                <li>The value is calculated using Rigel's wholesale invoice amount charged to you for completed orders.</li>
+                <li>Your own selling price or resale price to your customer is not used for this calculation.</li>
+                <li>Returned orders are credited back and their corresponding wholesale invoice value is deducted from the calculation.</li>
+                <li>If the eligible net invoice value does not reach ₹15,000 during that month, the ₹1,000 operational fee does not apply for that month.</li>
+              </ul>
+
+              <div class="fee-highlight">
+                <strong>₹1,000 operational fee</strong>
+                <p>
+                  Payable for a qualifying calendar month when the applicable
+                  ₹15,000 threshold is reached. This charge is separate from
+                  your initial membership payment.
+                </p>
+              </div>
+            </article>
+
+            <article class="info-card">
+              <h3><i class="fa-solid fa-house"></i> Platinum Prime property rent</h3>
+              <p>
+                Platinum Prime includes a GST address provided by Rigel.
+                The property rent is variable and is included in the
+                ₹9,599 initial membership fee.
+              </p>
+              <p>
+                The applicable property, rent amount and payment arrangement
+                will be discussed with you. You will be informed of the
+                amount and must agree to it before Rigel accepts your
+                membership payment.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <h3><i class="fa-solid fa-circle-exclamation"></i> Other possible costs</h3>
+              <p>
+                The plan prices describe the membership packages and the
+                benefits listed above. They should not be understood as
+                automatically covering every possible third-party or
+                government charge.
+              </p>
+              <p>
+                Any applicable government/statutory fees, marketplace or
+                platform charges, shipping/courier costs, paid advertising
+                budgets, taxes or other third-party costs that are not
+                expressly included in your selected plan will be explained
+                separately before you are asked to pay or approve them.
+              </p>
+            </article>
+
+          </div>
+
+          <div class="important-note">
+            <strong>Important:</strong> The ₹1,000 operational fee is based
+            on Rigel's wholesale invoice value, not your retail sales value.
+            Keep this distinction in mind when estimating your operating costs.
+          </div>
+        </section>
+
+        <!-- REFUND TERMS -->
+
+        <section class="details-section">
+          <div class="section-heading">
+            <span class="eyebrow">Before you register</span>
+            <h2>Refund Guarantee & Important Conditions</h2>
+            <p>
+              Please understand what the 30-day guarantee covers and
+              what it does not cover.
+            </p>
+          </div>
+
+          <div class="terms-panel">
+            <h3>30-day money-back guarantee</h3>
+            <ul>
+              <li>The 30-day money-back guarantee applies to the initial membership payment for Silver, Gold, Platinum and Platinum Prime.</li>
+              <li>The guarantee period is 30 days from the initial membership payment date.</li>
+              <li>The guarantee applies only to the eligible initial membership amount, subject to the applicable refund policy.</li>
+              <li>Monthly operational fees are not covered by this guarantee.</li>
+              <li>Platinum Prime property rent and any separately agreed third-party, government or statutory charges are not covered by the membership guarantee.</li>
+            </ul>
+
+            <p>
+              Refund requests and applicable conditions are governed by
+              Rigel Enterprises' <a href="refund.html">Refund Policy</a>.
+              Please read that policy before making a payment.
+            </p>
+
+            <h3>Membership benefits and service delivery</h3>
+            <ul>
+              <li>Registration, seller account creation and GST registration are subject to the information and documents required from you.</li>
+              <li>You are responsible for providing accurate information and the required documents in a timely manner.</li>
+              <li>Government approvals, marketplace approvals and other third-party decisions are outside Rigel's direct control.</li>
+              <li>Product availability and service delivery may depend on inventory, platform requirements and the information supplied by you.</li>
+              <li>Any separately chargeable work or expense will be communicated before you are asked to approve or pay for it.</li>
+            </ul>
+
+            <p>
+              Selecting a plan on this page records your preference only.
+              It does not itself complete registration, confirm payment
+              or activate membership.
+            </p>
+          </div>
+        </section>
+
+        <!-- BOTTOM CTA -->
+
+        <section class="plans-bottom">
+          <h2>Ready to Get Started?</h2>
+          <p>
+            Select the membership that suits your requirements. You will
+            first create your Rigel account and provide your profile details.
+            You can review your selected plan again before proceeding to payment.
+          </p>
+          <a class="btn" href="rigelaccount.html">
+            Create Your Rigel Account
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
+          </div>
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="gst.html">GST Registration</a></li>
+              <li><a href="msme.html">MSME Registration</a></li>
+              <li><a href="fssai.html">FSSAI License</a></li>
+              <li><a href="seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="listing.html">Product Listing</a></li>
+              <li><a href="pan.html">PAN Card Updation</a></li>
+              <li><a href="logo.html">Logo Designing</a></li>
+              <li><a href="smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
+        </div>
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // FIRST-STAGE PLAN SELECTION
+    // The selected plan is carried into the account-registration flow.
+    // No payment is taken on this page.
+
+    document.querySelectorAll(".plan-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const plan = button.dataset.plan;
+
+        if (!plan) {
+          alert("Please select a valid plan or contact our team.");
+          return;
+        }
+
+        try {
+          localStorage.setItem("rigelPlan", plan);
+        } catch (error) {
+          // The query parameter below also carries the selected plan.
+        }
+
+        const destination =
+          "rigelaccount.html?plan=" + encodeURIComponent(plan);
+
+        window.location.href = destination;
+      });
+    });
+  </script>
+
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
 </body>
 </html>
-	
-
 
