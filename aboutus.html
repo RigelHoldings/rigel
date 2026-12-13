@@ -1,117 +1,539 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<link rel="stylesheet" href="rigel.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title> Rigel Enterprises </title>
-	<link rel="icon" type="image.jpg" href="Images/Rigellogoicon.jpg">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-	crossorigin="anonymous" referrerpolicy="no-referrer"/> <!--Link For icons -->
-
-</head>
-
-<body>
-<!---------------------------------------Header Starts From Here------------------------------------------------>
-<header class="header">
-  <nav class="navbar">
-
-    <a href="rigelhome.html" class="logo">
-      <img src="Images/Rigellogowhite3.jpg" alt="Rigel Logo">
-    </a>
-
-    <!-- Hamburger Button -->
-    <button class="hamburger" id="hamburger">
-      ☲
-    </button>
-
-    <!-- Navigation Links -->
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="rigelhome.html">Rigel</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="aboutus.html">About Us</a></li>
-      <li><a href="contactus.html">Contact Us</a></li>
-    </ul>
-
-  </nav>
-</header>
-
-
-<script>
-  const hamburger = document.getElementById("hamburger");
-  const navMenu = document.getElementById("nav-menu");
-
-  hamburger.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
-</script>
-
-
-
-<!---------------------------------------Header Ends Here------------------------------------------------>
-
-<img src="Images/aboutus.jpg" id="abusi1">
-<br><br><br>
-<h1 id="h2ab">Who are We?</h1>
-<h1 id="h2ab">And What do we Do?</h1>
-<br><br>
-<p id="p1">We are Rigel Enterprises, and we empower entrepreneurs and businesses<br>to thrive in the digital marketplace. Specializing in dropshipping,<br>GST registration, and comprehensive eCommerce services,<br>we streamline the journey from startup to success.<br>Our mission is to simplify the complex processes involved in launching<br>and scaling an online business, making it accessible to<br>anyone with the vision to grow.</p>
-<br><br>
-<p id="p1">Whether you're just starting out or looking to expand your existing operations,<br>our expert team offers tailored solutions that cover everything<br>from product sourcing and online store setup to GST compliance and documentation.<br>We work with leading eCommerce platforms<br>to ensure your business is positioned for maximum visibility and profitability.</p>
-<br><br>
-<p id="p1">With a deep understanding of the Indian regulatory landscape<br>and global dropshipping networks, we help our clients avoid costly pitfalls<br>while focusing on growth and customer satisfaction.<br>Transparency, reliability, and innovation are the cornerstones of<br>our service approach.</p>
-<br><br>
-<p id="p1">At Rigel Enterprises, we don’t just offer services — we build partnerships.</p>
-<br><br>
-<br><br>
-<div class="b1"><a href="services.html"><button id="b2">Know More</button></a></div><br> 
-<div class="b1"><a href="contactus.html"><button id="b1">I've a Query</button></a></div> 
-<br><br>
-<!---------------------------------------Back To Top Button Starts Here------------------------------------------------>
-<button id="backToTop">⇧</button>
-
-<script>
-  const backToTop = document.getElementById("backToTop");
-
-  window.addEventListener("scroll", () => {
-
-    // total scrollable height
-    const scrollHeight =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
-
-    // current scroll %
-    const scrollPercent =
-      (window.scrollY / scrollHeight) * 100;
-
-    // show button after 30%
-    if (scrollPercent > 30 && window.innerWidth <= 768) {
-      backToTop.style.display = "block";
-    } else {
-      backToTop.style.display = "none";
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Rigel Enterprises and how we help entrepreneurs and businesses navigate eCommerce, dropshipping and business services.">
+  <title>About Us | Rigel Enterprises</title>
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --navy:#172b4d; --navy-light:#263e63; --red:#e53935; --red-dark:#c62828;
+      --bg:#f7f8fa; --surface:#fff; --text:#263238; --muted:#667085;
+      --border:#e5e7eb; --shadow:0 18px 50px rgba(23,43,77,.09);
+      --container:1160px; --content-width:1160px;
     }
-  });
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--container),calc(100% - 40px));margin:auto}
+    .hero{position:relative;overflow:hidden;padding:82px 0 76px;background:linear-gradient(135deg,#eef2f8 0%,#fff 58%,#fceeee 100%)}
+    .hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-130px;top:-170px;background:rgba(229,57,53,.07)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;background:#fff;color:var(--red);font-size:12px;font-weight:800;letter-spacing:.09em;box-shadow:0 6px 22px rgba(23,43,77,.07)}
+    .eyebrow i{font-size:13px}
+    h1,h2,h3,p{margin-top:0}
+    h1{margin:22px 0 18px;color:var(--navy);font-size:clamp(39px,5.2vw,62px);line-height:1.06;letter-spacing:-.045em}
+    h1 span,.accent{color:var(--red)}
+    .hero-copy{max-width:590px;color:var(--muted);font-size:17px;line-height:1.8;margin-bottom:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:13px 20px;border-radius:11px;font-weight:750;font-size:14px;transition:.2s;border:1px solid transparent}
+    .btn-primary{background:var(--navy);color:#fff;box-shadow:0 9px 20px rgba(23,43,77,.16)}
+    .btn-primary:hover{background:var(--navy-light);transform:translateY(-2px)}
+    .btn-secondary{background:#fff;color:var(--navy);border-color:var(--border)}
+    .btn-secondary:hover{border-color:var(--navy);transform:translateY(-2px)}
+    .hero-image{position:relative}
+    .hero-image img{display:block;width:100%;height:390px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+    .image-caption{position:absolute;left:-20px;bottom:22px;background:#fff;padding:16px 20px;border-radius:15px;box-shadow:var(--shadow);max-width:235px}
+    .image-caption strong{display:block;color:var(--navy);font-size:14px}
+    .image-caption span{font-size:12px;color:var(--muted)}
+    .section{padding:82px 0}
+    .section-heading{text-align:center;max-width:730px;margin:0 auto 44px}
+    .section-heading .eyebrow{margin-bottom:15px}
+    .section-heading h2{font-size:clamp(29px,3.5vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin-bottom:13px}
+    .section-heading p{color:var(--muted);font-size:16px;line-height:1.75;margin-bottom:0}
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+    .story-copy h2{font-size:35px;line-height:1.2;color:var(--navy);letter-spacing:-.03em;margin-bottom:18px}
+    .story-copy p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:17px}
+    .story-points{display:grid;gap:14px}
+    .story-point{display:flex;gap:15px;padding:19px;background:#fff;border:1px solid var(--border);border-radius:16px}
+    .story-point i{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fff0f0;color:var(--red);font-size:17px}
+    .story-point strong{display:block;color:var(--navy);margin-bottom:3px}
+    .story-point span{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+    .values{background:#fff}
+    .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .value-card{padding:27px 25px;border:1px solid var(--border);border-radius:19px;background:#fff;transition:.2s}
+    .value-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .value-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:14px;background:#fceeee;color:var(--red);font-size:20px;margin-bottom:18px}
+    .value-card h3{color:var(--navy);font-size:18px;margin-bottom:9px}
+    .value-card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+    .approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .approach-card{padding:25px;border-radius:18px;background:#fff;border:1px solid var(--border)}
+    .approach-number{font-size:13px;font-weight:850;color:var(--red);letter-spacing:.08em;margin-bottom:15px}
+    .approach-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+    .approach-card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .cta{padding:68px 0;background:var(--navy);color:#fff}
+    .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+    .cta h2{font-size:clamp(28px,3.5vw,40px);line-height:1.15;margin-bottom:10px;letter-spacing:-.03em}
+    .cta p{color:#d4dbea;margin:0;max-width:650px}
+    .cta .btn{background:var(--red);color:#fff;white-space:nowrap}
+    .cta .btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+    @media(max-width:850px){
+      .hero-grid{grid-template-columns:1fr;gap:35px}
+      .hero{padding:60px 0}
+      .hero-image img{height:340px}
+      .story-grid{grid-template-columns:1fr;gap:30px}
+      .value-grid,.approach-grid{grid-template-columns:1fr 1fr}
+      .cta-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:560px){
+      .container{width:min(var(--container),calc(100% - 30px))}
+      .hero{padding:48px 0 54px}
+      .hero-copy{font-size:15px}
+      .hero-image img{height:260px;border-radius:19px}
+      .image-caption{left:10px;bottom:12px;padding:12px 14px}
+      .section{padding:58px 0}
+      .section-heading{margin-bottom:30px}
+      .section-heading p{font-size:14px}
+      .story-copy h2{font-size:29px}
+      .value-grid,.approach-grid{grid-template-columns:1fr}
+      .value-card,.approach-card{padding:22px}
+      .cta{padding:52px 0}
+    }
 
-  // smooth scroll to top
-  backToTop.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
+
+    /*-------------------- Back to top ----------------- */
+
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
+
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
+
+/*-------------------- Footer ----------------- */
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html" aria-current="page">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><i class="fa-solid fa-building"></i> ABOUT RIGEL ENTERPRISES</div>
+          <h1>Helping Businesses Move <span>Forward.</span></h1>
+          <p class="hero-copy">
+            We help entrepreneurs and businesses navigate the digital marketplace with practical
+            eCommerce, dropshipping and business support services. Our goal is to make the steps
+            involved in starting and growing an online business easier to understand and manage.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="rigelhome.html#services">Explore Our Services <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-secondary" href="contactus.html">Talk to Our Team</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="Images/aboutus.jpg" alt="About Rigel Enterprises">
+          <div class="image-caption">
+            <strong>Built around your business journey</strong>
+            <span>Support for the steps from setup to growth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <div class="eyebrow"><i class="fa-solid fa-compass"></i> WHO WE ARE</div>
+          <h2>Making the path to online business <span class="accent">simpler.</span></h2>
+          <p>
+            Rigel Enterprises works with people who want to establish, operate or expand a business
+            in the digital marketplace. We focus on services that help reduce the complexity of
+            getting started, from eCommerce support and product sourcing to business registrations
+            and documentation assistance.
+          </p>
+          <p>
+            Whether you are exploring online selling for the first time or looking to improve an
+            existing operation, we aim to make the process clearer through accessible services,
+            practical guidance and responsive support.
+          </p>
+          <p>
+            We believe business owners should be able to focus on building their ideas while having
+            a clearer path through the operational steps that support them.
+          </p>
+        </div>
+        <div class="story-points">
+          <div class="story-point">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <div><strong>eCommerce support</strong><span>Services designed to help sellers navigate online marketplaces and selling operations.</span></div>
+          </div>
+          <div class="story-point">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <div><strong>Dropshipping solutions</strong><span>Product and fulfilment support for people building an online selling business.</span></div>
+          </div>
+          <div class="story-point">
+            <i class="fa-solid fa-file-signature"></i>
+            <div><strong>Business services</strong><span>Assistance with selected registrations, documentation and other business requirements.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow"><i class="fa-solid fa-handshake"></i> WHAT GUIDES US</div>
+          <h2>How We Aim to Work</h2>
+          <p>We want every interaction with Rigel to be clear, dependable and focused on what helps your business move ahead.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-eye"></i></div>
+            <h3>Transparency</h3>
+            <p>We believe in explaining services, processes and requirements clearly so you can make informed decisions.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Reliability</h3>
+            <p>We strive to provide consistent communication and practical support throughout your service journey.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Innovation</h3>
+            <p>We keep looking for simpler and more useful ways to support businesses in a changing digital marketplace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow"><i class="fa-solid fa-route"></i> OUR APPROACH</div>
+          <h2>Support That Meets You Where You Are</h2>
+          <p>Every business starts from a different place. Our services are intended to support different stages of that journey.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <div class="approach-number">01 / GET STARTED</div>
+            <h3>Understand your needs</h3>
+            <p>We help you identify the service or next step that fits your current business requirements.</p>
+          </article>
+          <article class="approach-card">
+            <div class="approach-number">02 / TAKE ACTION</div>
+            <h3>Make the process clearer</h3>
+            <p>We provide relevant service support and guidance so you can work through the required steps.</p>
+          </article>
+          <article class="approach-card">
+            <div class="approach-number">03 / KEEP BUILDING</div>
+            <h3>Focus on progress</h3>
+            <p>As your needs change, you can explore additional services that may support your next stage of growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Have a business goal in mind?</h2>
+          <p>Tell us what you are working towards. We’ll help you explore the services and next steps that may be right for you.</p>
+        </div>
+        <a class="btn" href="contactus.html">Contact Rigel <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
+          </div>
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="gst.html">GST Registration</a></li>
+              <li><a href="msme.html">MSME Registration</a></li>
+              <li><a href="fssai.html">FSSAI License</a></li>
+              <li><a href="seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="listing.html">Product Listing</a></li>
+              <li><a href="pan.html">PAN Card Updation</a></li>
+              <li><a href="logo.html">Logo Designing</a></li>
+              <li><a href="smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
+        </div>
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
-  });
-</script>
 
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
-<!---------------------------------------Back To Top Button Ends Here------------------------------------------------>
-<!---------------------------------------Footer Starts From Here------------------------------------------------>
-<footer>
-<br><br><br>
-<a id="f1" href="rigelhome.html">Rigel Enterprises</a><br><br><br>
-	<a id="f2"  href="mailto:enterprisesrigel@gmail.com">enterprisesrigel@gmail.com</a><br><br>
-	&copy;2020-2026 by Drall Industries
-<br><br><br>
-</footer>
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
 </body>
 </html>
-	
-
