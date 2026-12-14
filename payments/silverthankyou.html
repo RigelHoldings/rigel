@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14243A">
+
+  <title>Thank You | Silver Membership | Rigel Enterprises</title>
+
+  <meta name="description" content="Thank you for choosing Rigel Enterprises Silver Membership. Your payment is awaiting verification.">
+
+  <link rel="icon" type="image/jpeg" href="../Images/Rigellogoicon.jpg">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #14243A;
+      --navy-light: #203754;
+      --red: #E53935;
+      --red-dark: #C62828;
+      --background: #F5F7FA;
+      --surface: #FFFFFF;
+      --text: #344054;
+      --muted: #667085;
+      --border: #E8EDF3;
+      --green: #16865B;
+      --green-soft: #EAF7F1;
+      --amber: #A77920;
+      --amber-soft: #FFFAF0;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(20, 36, 58, .08);
+      --content-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    /* SHARED */
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin: 0 auto 14px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 21px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--red);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-secondary {
+      color: var(--navy);
+      background: white;
+      border-color: #CBD5E1;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+    }
+
+    /* CONFIRMATION HERO */
+
+    .confirmation-section {
+      position: relative;
+      overflow: hidden;
+      padding: 66px 0 72px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(229,57,53,.08), transparent 27%),
+        radial-gradient(circle at 90% 85%, rgba(32,55,84,.08), transparent 30%),
+        var(--background);
+    }
+
+    .confirmation-wrap {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* PROGRESS */
+
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: 650px;
+      margin: 0 auto 42px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-step .number {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #E4E9F0;
+      color: #667085;
+      font-size: .8rem;
+    }
+
+    .progress-step.done {
+      color: var(--green);
+    }
+
+    .progress-step.done .number {
+      color: white;
+      background: var(--green);
+    }
+
+    .progress-step.current {
+      color: var(--navy);
+    }
+
+    .progress-step.current .number {
+      color: white;
+      background: var(--navy);
+    }
+
+    .progress-line {
+      width: clamp(18px, 5vw, 48px);
+      height: 2px;
+      margin: 0 10px;
+      background: #D8E0E9;
+    }
+
+    .progress-line.done {
+      background: #83C8A8;
+    }
+
+    /* SUCCESS ICON */
+
+    .success-mark {
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 23px;
+      border: 8px solid #D8F0E4;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 10px 24px rgba(22,134,91,.16);
+      font-size: 2.2rem;
+    }
+
+    .confirmation-wrap h1 {
+      margin: 0 auto 14px;
+      max-width: 760px;
+      color: var(--navy);
+      font-size: clamp(2.15rem, 5.2vw, 3.55rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+
+    .confirmation-wrap h1 span {
+      color: var(--red);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* MEMBERSHIP CARD */
+
+    .membership-card {
+      max-width: 650px;
+      margin: 34px auto 0;
+      padding: 25px 28px;
+      border: 1px solid #DCE8E2;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .membership-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .membership-label {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .membership-name {
+      margin: 3px 0 0;
+      color: var(--navy);
+      font-size: 1.55rem;
+    }
+
+    .pending-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .membership-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding-top: 18px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .detail-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #F1F4F8;
+      color: var(--navy);
+    }
+
+    .detail-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: .9rem;
+    }
+
+    .detail-item small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    /* PAYMENT STATUS */
+
+    .status-box {
+      max-width: 650px;
+      margin: 22px auto 0;
+      padding: 20px 22px;
+      border: 1px solid #EAD9B4;
+      border-radius: 13px;
+      background: var(--amber-soft);
+      text-align: left;
+    }
+
+    .status-box h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 7px;
+      color: #4D3C17;
+      font-size: 1rem;
+    }
+
+    .status-box h3 i {
+      color: var(--amber);
+    }
+
+    .status-box p {
+      margin: 0;
+      color: #66552E;
+      font-size: .9rem;
+    }
+
+    /* NEXT STEPS */
+
+    .next-section {
+      padding: 76px 0;
+      background: white;
+      text-align: center;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 38px;
+      text-align: left;
+    }
+
+    .step-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .step-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 12px;
+      background: #FCEDEC;
+      color: var(--red);
+      font-size: 1.1rem;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    /* THANK YOU */
+
+    .thanks-section {
+      padding: 66px 0;
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .thanks-section .eyebrow {
+      color: #FF9B97;
+    }
+
+    .thanks-section h2 {
+      margin: 10px 0 12px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+
+    .thanks-section p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #D5DDE7;
+      font-size: 1.02rem;
+    }
+
+    /* CONTACT OPTIONS */
+
+    .explore-section {
+      padding: 76px 0 82px;
+      text-align: center;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 850px;
+      margin: 36px auto 0;
+      text-align: left;
+    }
+
+    .explore-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 7px 22px rgba(20,36,58,.045);
+    }
+
+    .explore-card .step-icon {
+      background: #EEF2F7;
+      color: var(--navy);
+    }
+
+    .explore-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .explore-card p {
+      flex: 1;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .text-link:hover {
+      color: var(--red-dark);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .step-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .confirmation-section {
+        padding: 48px 0 58px;
+      }
+
+      .progress {
+        margin-bottom: 34px;
+      }
+
+      .progress-step {
+        gap: 6px;
+        font-size: .72rem;
+      }
+
+      .progress-step .number {
+        width: 27px;
+        height: 27px;
+      }
+
+      .progress-line {
+        margin: 0 7px;
+      }
+
+      .membership-card {
+        padding: 22px;
+      }
+
+      .next-section,
+      .explore-section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 30px, var(--content-width));
+      }
+
+      .progress-step {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .progress-line {
+        width: 20px;
+        margin: 0 4px 19px;
+      }
+
+      .success-mark {
+        width: 78px;
+        height: 78px;
+        border-width: 7px;
+        font-size: 1.8rem;
+      }
+
+      .confirmation-wrap h1 {
+        font-size: 2.25rem;
+      }
+
+      .hero-copy {
+        font-size: .98rem;
+      }
+
+      .membership-card {
+        padding: 19px;
+      }
+
+      .membership-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .membership-details {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .steps-grid,
+      .explore-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card:last-child {
+        grid-column: auto;
+      }
+
+      .thanks-section {
+        padding: 56px 0;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .confirmation-wrap h1 {
+        font-size: 2rem;
+      }
+
+      .pending-pill {
+        font-size: .72rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ===== Header, back to top and footer ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /*----------------  Header and navigation --------------------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .site-logo img { width: auto; height: 48px; object-fit: contain; }
+    .site-menu {
+      display: flex; align-items: center; gap: 30px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .site-menu a {
+      display: inline-block; padding: 10px 0; color: var(--navy);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: color .2s ease;
+    }
+    .site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--red); }
+    .site-menu a.nav-cta {
+      padding: 10px 20px; border-radius: 10px;
+      background: var(--red); color: #fff;
+    }
+    .site-menu a.nav-cta:hover { background: var(--red-dark); color: #fff; }
+    .site-menu a:focus-visible, .site-logo:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--red); outline-offset: 4px; border-radius: 4px;
+    }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--navy); font-size: 24px; cursor: pointer;
+    }
+/*--------------  Header ----------------------*/
+
+    /*-------------------- Back to top ----------------- */
+
+    .back-to-top {
+      position: fixed; right: 14px; bottom: 14px; z-index: 900;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--red); color: white;
+      font-size: 22px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+    @media (min-width: 769px) { .back-to-top { display: none; } }
+
+    /* Footer */
+   .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after { box-sizing: border-box; }
+    .rg-footer-inner { width: min(100% - 40px, 1160px); margin-inline: auto; }
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+    .rg-footer-brand {
+      display: inline-block; margin-bottom: 12px; color: #fff;
+      font-size: 24px; font-weight: 800; text-decoration: none;
+    }
+    .rg-footer-about {
+      max-width: 300px; margin: 0; color: rgba(255,255,255,.75);
+      font-size: 14px; line-height: 1.7;
+    }
+    .rg-footer h3 {
+      margin: 0 0 16px; color: #fff; font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+    .rg-footer li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .rg-footer a { color: rgba(255,255,255,.82); text-decoration: none; transition: color .2s ease; }
+    .rg-footer a:hover { color: #fff; text-decoration: underline; }
+    .rg-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+    .rg-soon {
+      margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    }
+    .rg-contact li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.82); }
+    .rg-contact i { flex: none; width: 16px; margin-top: 4px; color: var(--rg-red-soft); text-align: center; }
+    .rg-contact strong { display: block; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .rg-footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-size: 12px;
+    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+    @media (max-width: 960px) {
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+  
+
+/*-------------------- Footer ----------------- */
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+      .site-menu {
+        position: absolute; top: 100%; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 16px; border-top: 1px solid var(--border);
+        background: white; box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+    }
+    .back-to-top { text-decoration: none; }
+
+    /* ===== Logo intro animation (same as the index page) ===== */
+    .splash {
+      position: fixed; inset: 0; z-index: 2000;
+      display: flex; justify-content: center; align-items: center;
+      background: white;
+      animation: splashHide .3s ease 1.5s forwards;
+    }
+    .splash img { width: 190px; max-width: 70%; opacity: 0; transform: scale(0.8); animation: splashLogo 1s ease forwards; }
+    @keyframes splashLogo { to { opacity: 1; transform: scale(1); } }
+    @keyframes splashHide { to { opacity: 0; visibility: hidden; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- Logo intro animation -->
+  <div class="splash" aria-hidden="true">
+    <img src="../Images/Rigellogowhite3.jpg" alt="">
+  </div>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="../rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="../Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="../rigelhome.html">Home</a></li>
+        <li><a href="../rigelhome.html#services">Services</a></li>
+        <li><a href="../dropshipping.html" aria-current="page">Dropshipping</a></li>
+        <li><a href="../aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="../contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- CONFIRMATION HERO -->
+
+    <section class="confirmation-section">
+
+      <div class="container confirmation-wrap">
+
+        <!-- PROGRESS -->
+
+        <div class="progress" aria-label="Membership setup progress">
+
+          <div class="progress-step done">
+            <span class="number">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            <span>Account</span>
+          </div>
+
+          <span class="progress-line done"></span>
+
+          <div class="progress-step done">
+            <span class="number">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            <span>Profile</span>
+          </div>
+
+          <span class="progress-line done"></span>
+
+          <div class="progress-step done">
+            <span class="number">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            <span>Plan</span>
+          </div>
+
+          <span class="progress-line done"></span>
+
+          <div class="progress-step current">
+            <span class="number">4</span>
+            <span>Payment</span>
+          </div>
+
+        </div>
+
+
+        <!-- HERO MESSAGE -->
+
+        <div class="success-mark" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </div>
+
+        <span class="eyebrow">
+          <i class="fa-solid fa-circle-check"></i>
+          Payment notification received
+        </span>
+
+        <h1>Thank You for Choosing <span>Rigel!</span></h1>
+
+        <p class="hero-copy">
+          Thank you for choosing our Silver Membership and completing
+          the payment step. We appreciate your trust in Rigel Enterprises
+          and look forward to supporting your business journey.
+        </p>
+
+
+        <!-- MEMBERSHIP DETAILS -->
+
+        <div class="membership-card">
+
+          <div class="membership-card-top">
+
+            <div>
+              <div class="membership-label">
+                Your selected membership
+              </div>
+
+              <h2 class="membership-name">
+                Silver Membership
+              </h2>
+            </div>
+
+            <span class="pending-pill">
+              <i class="fa-solid fa-clock"></i>
+              Verification pending
+            </span>
+
+          </div>
+
+
+          <div class="membership-details">
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <i class="fa-solid fa-wallet"></i>
+              </span>
+
+              <div>
+                <strong>Membership fee</strong>
+                <small>₹1,299</small>
+              </div>
+            </div>
+
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <i class="fa-regular fa-clock"></i>
+              </span>
+
+              <div>
+                <strong>Payment status</strong>
+                <small>Awaiting verification by Rigel.</small>
+              </div>
+            </div>
+
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </span>
+
+              <div>
+                <strong>Membership benefits</strong>
+                <small>Full inventory access, product listing and promotion, and packaging included.</small>
+              </div>
+            </div>
+
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <i class="fa-solid fa-headset"></i>
+              </span>
+
+              <div>
+                <strong>Further assistance</strong>
+                <small>Our team will guide you through the next steps.</small>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- VERIFICATION NOTICE -->
+
+        <div class="status-box">
+
+          <h3>
+            <i class="fa-solid fa-hourglass-half"></i>
+            Payment verification pending
+          </h3>
+
+          <p>
+            Your payment has not yet been verified. Our team will check
+            the payment in the company records before processing your
+            membership. We will contact you regarding the next steps.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- NEXT STEPS -->
+
+    <section class="next-section">
+
+      <div class="container">
+
+        <span class="eyebrow">Here's what comes next</span>
+
+        <h2 class="section-heading">
+          Your Silver Membership journey starts here.
+        </h2>
+
+        <p class="section-intro">
+          Your payment is awaiting verification. Here's what you can
+          expect from our team.
+        </p>
+
+
+        <div class="steps-grid">
+
+          <article class="step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-money-check-dollar"></i>
+            </div>
+
+            <h3>1. Payment verification</h3>
+
+            <p>
+              Our team will check the company bank account and verify
+              that your membership payment has been received.
+            </p>
+
+          </article>
+
+
+          <article class="step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+
+            <h3>2. We'll contact you</h3>
+
+            <p>
+              Once the payment is verified, our team will contact you
+              using the details you provided and explain the next steps.
+            </p>
+
+          </article>
+
+
+          <article class="step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+
+            <h3>3. Get started</h3>
+
+            <p>
+              After verification and the necessary processing, we'll
+              guide you on accessing your Silver Membership benefits.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- THANK YOU -->
+
+    <section class="thanks-section">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          <i class="fa-solid fa-heart"></i>
+          We're glad you're here
+        </span>
+
+        <h2>Thank You for Trusting Rigel!</h2>
+
+        <p>
+          Every business journey begins with a step. Thank you for
+          taking yours with us. We're excited to be part of your
+          journey and look forward to helping you move forward.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT OPTIONS -->
+
+    <section class="explore-section">
+
+      <div class="container">
+
+        <span class="eyebrow">Need to notify us or need assistance?</span>
+
+        <h2 class="section-heading">
+          We're just a message away.
+        </h2>
+
+        <p class="section-intro">
+          You can notify our team about your payment through WhatsApp
+          or contact us through our website. If you are unable to
+          reach us, don't worry. Our team will contact you within
+          48 hours regarding your payment and the next steps.
+        </p>
+
+
+        <div class="explore-grid">
+
+          <!-- WHATSAPP -->
+
+          <article class="explore-card">
+
+            <div class="step-icon">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <h3>Notify us on WhatsApp</h3>
+
+            <p>
+              Send our team a quick message informing us that you have
+              completed your membership payment. We will verify it
+              and guide you further.
+            </p>
+
+            <a
+              class="btn btn-primary"
+              id="whatsapp-link"
+              href="https://wa.me/919911376325?text=Hello%20Team%20Rigel%2C%20I%27ve%20successfully%20made%20the%20payment.%20Please%20verify."
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <i class="fa-brands fa-whatsapp"></i>
+              Message on WhatsApp
+
+            </a>
+
+          </article>
+
+
+          <!-- CONTACT US -->
+
+          <article class="explore-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h3>Contact our team</h3>
+
+            <p>
+              Have a question or need help with your membership?
+              Reach out to us through our Contact Us page.
+            </p>
+
+            <a class="btn btn-secondary" href="../contactus.html">
+
+              <i class="fa-solid fa-arrow-right"></i>
+              Contact Rigel
+
+            </a>
+
+          </article>
+
+        </div>
+
+        <p style="max-width:650px;margin:30px auto 0;color:var(--muted);font-size:.88rem;">
+          <i class="fa-solid fa-circle-info"></i>
+          Clicking the payment notification button does not itself
+          confirm receipt of payment. Membership processing is subject
+          to successful payment verification by Rigel Enterprises.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+    <footer class="rg-footer" aria-label="Site footer">
+      <div class="rg-footer-inner">
+        <div class="rg-footer-grid">
+ 
+          <div>
+            <a class="rg-footer-brand" href="../rigelhome.html">Rigel Enterprises</a>
+            <p class="rg-footer-about">
+              Registrations, e-commerce seller services and dropshipping
+              support for growing businesses.
+            </p>
+          </div>
+ 
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="../dropshipping.html">Dropshipping</a></li>
+              <li><a href="../gst.html">GST Registration</a></li>
+              <li><a href="../msme.html">MSME Registration</a></li>
+              <li><a href="../fssai.html">FSSAI License</a></li>
+              <li><a href="../seller.html">E-commerce Seller Registration</a></li>
+              <li><a href="../listing.html">Product Listing</a></li>
+              <li><a href="../pan.html">PAN Card Updation</a></li>
+              <li><a href="../logo.html">Logo Designing</a></li>
+              <li><a href="../smm.html">Social Media Marketing</a></li>
+              <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+            </ul>
+          </nav>
+ 
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="../aboutus.html">About Us</a></li>
+              <li><a href="../contactus.html">Contact Us</a></li>
+              <li><a href="../dropshipping.html">Dropshipping</a></li>
+              <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+              <li><a href="../privacy.html">Privacy Policy</a></li>
+              <li><a href="../terms.html">Terms</a></li>
+            </ul>
+          </nav>
+ 
+          <div>
+            <h3>Get in touch</h3>
+            <ul class="rg-contact">
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>B-50, Mundka, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>96/240, Neelwal, Delhi 110041</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <a href="tel:+919911376325">+91 99113 76325</a>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>Sales</strong>
+                  <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <span>
+                  <strong>General enquiries</strong>
+                  <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                <span>
+                  <strong>Support</strong>
+                  <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+ 
+        </div>
+ 
+        <div class="rg-footer-bottom">
+          <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+
+  <!-- MOBILE NAVIGATION -->
+
+    <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      const isMobile = window.innerWidth <= 768;
+      backToTop.classList.toggle("show", isMobile && scrollPercentage >= 0.3);
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+//---------------------- back to top  ------------------------------------->
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
+</body>
+</html>
+
