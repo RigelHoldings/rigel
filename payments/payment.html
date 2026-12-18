@@ -1,0 +1,1753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Payment | Rigel Enterprises</title>
+  <meta name="description" content="Make your Rigel Enterprises service payment using the official UPI QR code.">
+  <meta name="theme-color" content="#172b4d">
+
+  <link rel="icon" type="image/jpeg" href="../Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #ffffff;
+      --text: #263238;
+      --muted: #667085;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23,43,77,.08);
+      --content-width: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    /* PAYMENT PAGE */
+
+    .payment-section {
+      padding: 60px 0 75px;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(229,57,53,.07), transparent 30%),
+        linear-gradient(135deg, #f7f8fa, #ffffff);
+    }
+
+    .payment-heading {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .payment-heading h1 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(32px, 5vw, 45px);
+      line-height: 1.2;
+    }
+
+    .payment-heading h1 span {
+      color: var(--red);
+    }
+
+    .payment-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .payment-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr);
+      gap: 24px;
+      align-items: start;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .payment-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .payment-card h2 {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    /* AMOUNT */
+
+    .amount-panel {
+      padding: 22px;
+      border-radius: 13px;
+      background: #f5f7fb;
+      text-align: center;
+    }
+
+    .amount-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .amount {
+      display: block;
+      color: var(--navy);
+      font-size: clamp(35px, 6vw, 44px);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .amount-caption {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* QR CODE */
+
+    .qr-section {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .qr-wrapper {
+      display: inline-block;
+      max-width: 100%;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(23,43,77,.09);
+    }
+
+    .qr-wrapper img {
+      display: block;
+      width: min(100%, 280px);
+      height: auto;
+      margin: auto;
+      object-fit: contain;
+    }
+
+    .qr-caption {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* UPI DETAILS */
+
+    .upi-panel {
+      margin-top: 25px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .upi-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .upi-id {
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--navy);
+      background: #f5f7fb;
+    }
+
+    .upi-name {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* INSTRUCTIONS */
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 19px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .step-number {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #edf2f8;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .steps strong {
+      color: var(--navy);
+    }
+
+    /* PAYMENT SESSION STATUS */
+
+    .payment-status {
+      margin: 22px 0 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f5f7fb;
+      text-align: center;
+      transition: background .25s ease, border-color .25s ease;
+    }
+
+    .payment-status-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .payment-timer {
+      display: block;
+      margin: 4px 0;
+      color: var(--navy);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .payment-status-message {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .payment-status.expired {
+      border-color: #ead9b4;
+      background: #fffaf0;
+    }
+
+    .payment-status.expired .payment-status-label,
+    .payment-status.expired .payment-timer,
+    .payment-status.expired .payment-status-message {
+      color: #8a5b12;
+    }
+
+    /* PAYMENT BUTTON */
+
+    .button-instruction {
+      margin: 25px 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .payment-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 53px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--red);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .payment-button:hover {
+      transform: translateY(-2px);
+      background: var(--red-dark);
+    }
+
+    .payment-button:focus-visible,
+    .contact-button:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 4px;
+    }
+
+    /* GENERAL PAYMENT INFORMATION */
+
+    .security-note {
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 17px 20px;
+      border: 1px solid #dce5f1;
+      border-radius: 12px;
+      background: white;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .security-note strong {
+      color: var(--navy);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .payment-section {
+        padding: 42px 0 55px;
+      }
+
+      .payment-layout {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 32px, var(--content-width));
+      }
+
+      .payment-heading h1 {
+        font-size: 34px;
+      }
+
+      .payment-heading p {
+        font-size: 14px;
+      }
+
+      .payment-card {
+        padding: 21px 17px;
+      }
+
+      .amount-panel {
+        padding: 19px 12px;
+      }
+
+      .upi-row {
+        align-items: flex-start;
+      }
+
+      .security-note {
+        padding: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ===== Header, back to top and footer ===== */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    .site-header, .rg-footer, .back-to-top {
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /* Header and navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      width: auto;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-menu a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      color: var(--red);
+    }
+
+    .site-menu a.nav-cta {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-menu a.nav-cta:hover {
+      background: var(--red-dark);
+      color: #fff;
+    }
+
+    .site-menu a:focus-visible,
+    .site-logo:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Back to top */
+
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease,
+                  transform .25s ease, background .2s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+    }
+
+    @media (min-width: 769px) {
+      .back-to-top { display: none; }
+    }
+
+    /* Footer */
+
+    .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+
+    .rg-footer *,
+    .rg-footer *::before,
+    .rg-footer *::after {
+      box-sizing: border-box;
+    }
+
+    .rg-footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .rg-footer-brand {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .rg-footer-about {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rg-footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rg-footer ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rg-footer li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rg-footer a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .rg-footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rg-footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .rg-soon {
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .rg-contact li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.82);
+    }
+
+    .rg-contact i {
+      flex: none;
+      width: 16px;
+      margin-top: 4px;
+      color: var(--rg-red-soft);
+      text-align: center;
+    }
+
+    .rg-contact strong {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .rg-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    .rg-footer-bottom a {
+      color: rgba(255,255,255,.75);
+    }
+
+    @media (max-width: 960px) {
+      .rg-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px 30px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rg-footer { padding-top: 44px; }
+
+      .rg-footer-inner {
+        width: min(100% - 32px, 1160px);
+      }
+
+      .rg-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .rg-footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+
+      .site-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--border);
+        background: white;
+        box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open { display: flex; }
+
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+
+      .site-menu a {
+        display: block;
+        padding: 13px 4px;
+        font-size: 15px;
+      }
+
+      .site-menu a.nav-cta {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+      }
+    }
+
+    .back-to-top { text-decoration: none; }
+
+    /* PAYMENT LOADING SCREEN */
+
+    body.is-loading > *:not(#payment-splash),
+    body.has-payment-error > *:not(#payment-error) {
+      visibility: hidden;
+    }
+
+    .payment-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      text-align: center;
+      visibility: visible;
+    }
+
+    .splash-logo {
+      width: 175px;
+      max-width: 55vw;
+      height: auto;
+      object-fit: contain;
+      animation: splashLogoReveal .65s ease both, splashLogoPulse 1.5s ease-in-out infinite;
+    }
+
+    .splash-spinner {
+      width: 34px;
+      height: 34px;
+      margin-top: 25px;
+      border: 3px solid #e8edf3;
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: splashSpin .8s linear infinite;
+    }
+
+    .splash-message {
+      margin: 17px 0 0;
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .splash-brand {
+      margin-top: 25px;
+      color: var(--muted);
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .splash-progress {
+      width: 150px;
+      height: 3px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #edf0f4;
+    }
+
+    .splash-progress::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--red);
+      animation: splashProgress 2s ease-in-out forwards;
+    }
+
+    @keyframes splashLogoReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes splashLogoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    @keyframes splashSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes splashProgress {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .payment-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    /* PAYMENT ERROR SCREEN */
+
+    .payment-error {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--background);
+      visibility: visible;
+    }
+
+    .payment-error.show {
+      display: flex;
+    }
+
+    .error-card {
+      width: min(100%, 440px);
+      padding: 35px 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .error-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 24px;
+    }
+
+    .error-card h1 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 23px;
+    }
+
+    .error-card p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .error-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 25px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .error-button:hover {
+      background: var(--red-dark);
+    }
+
+    .error-countdown {
+      display: block;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-logo,
+      .splash-spinner,
+      .splash-progress::after {
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="is-loading">
+
+  <!-- LOADING SCREEN -->
+
+  <div class="payment-splash" id="payment-splash" aria-label="Loading payment page">
+    <img
+      class="splash-logo"
+      src="../Images/Rigellogowhite3.jpg"
+      alt="Rigel Enterprises">
+
+    <div class="splash-spinner"></div>
+
+    <p class="splash-message">Preparing your payment...</p>
+
+    <div class="splash-progress"></div>
+
+    <span class="splash-brand">RIGEL ENTERPRISES</span>
+  </div>
+
+  <!-- ERROR SCREEN -->
+
+  <div class="payment-error" id="payment-error" role="alert" aria-live="assertive">
+    <div class="error-card">
+      <div class="error-icon">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+
+      <h1>Unable to Load Payment</h1>
+
+      <p>
+        The payment details could not be verified.
+        Please return to the service page and try again.
+      </p>
+
+      <button class="error-button" id="error-return" type="button">
+        Try Again
+        <i class="fa-solid fa-arrow-right" style="margin-left:9px"></i>
+      </button>
+
+      <span class="error-countdown" id="error-countdown">
+        You will be redirected automatically.
+      </span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="../rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="../Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="../rigelhome.html">Home</a></li>
+        <li><a href="../rigelhome.html#services">Services</a></li>
+        <li><a href="../dropshipping.html" aria-current="page">Dropshipping</a></li>
+        <li><a href="../aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="../contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="payment-section">
+      <div class="container">
+
+        <div class="payment-heading">
+          <span class="eyebrow" id="payment-eyebrow">
+            Rigel Enterprises secure payment
+          </span>
+
+          <h1>Complete Your <span>Payment</span></h1>
+
+          <p id="payment-intro">
+            Use the official Rigel UPI QR code below to make your payment.
+            Please verify the amount before paying.
+          </p>
+        </div>
+
+        <div class="payment-layout">
+
+          <!-- LEFT: PAYMENT DETAILS -->
+
+          <section class="payment-card">
+
+            <h2 id="plan-heading">Service Payment</h2>
+
+            <div class="amount-panel">
+              <span class="amount-label">Amount payable</span>
+              <strong class="amount" id="payment-amount">₹0</strong>
+              <div class="amount-caption" id="amount-caption">
+                Service payment
+              </div>
+            </div>
+
+            <div class="qr-section">
+
+              <h2>Scan &amp; Pay</h2>
+
+              <div class="qr-wrapper">
+                <img
+                  id="payment-qr"
+                  src=""
+                  alt="Rigel Enterprises official UPI payment QR code">
+              </div>
+
+              <p class="qr-caption">
+                Open Google Pay, PhonePe, Paytm, BHIM or your banking app
+                and scan this QR code.
+              </p>
+
+            </div>
+
+            <div class="upi-panel">
+
+              <span class="upi-label">Company UPI ID</span>
+
+              <div class="upi-row">
+                <strong class="upi-id" id="upi-id">enterprisesrigel@ybl</strong>
+
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-upi">
+                  <i class="fa-regular fa-copy"></i>
+                  Copy
+                </button>
+              </div>
+
+              <p class="upi-name">
+                Pay to Rigel Enterprises using your UPI app.
+                Verify the amount before confirming payment.
+              </p>
+
+            </div>
+
+            <!-- FIVE-MINUTE PAYMENT SESSION: MOVED HERE -->
+
+            <div class="payment-status" id="payment-status" aria-live="polite">
+
+              <span class="payment-status-label" id="payment-status-label">
+                Payment session validity
+              </span>
+
+              <strong class="payment-timer" id="payment-timer">
+                05:00
+              </strong>
+
+              <p class="payment-status-message" id="payment-status-message">
+                Your payment session is active. Waiting for payment confirmation...
+              </p>
+
+            </div>
+
+          </section>
+
+          <!-- RIGHT: INSTRUCTIONS AND PAYMENT BUTTON -->
+
+          <section class="payment-card">
+
+            <h2>How to Make Payment</h2>
+
+            <ol class="steps">
+
+              <li>
+                <span class="step-number">1</span>
+                <span>Open your preferred UPI app on your phone.</span>
+              </li>
+
+              <li>
+                <span class="step-number">2</span>
+                <span>Scan the QR code displayed on this page.</span>
+              </li>
+
+              <li>
+                <span class="step-number">3</span>
+                <span>
+                  Check that the amount is <strong id="instruction-amount">₹0</strong>.
+                </span>
+              </li>
+
+              <li>
+                <span class="step-number">4</span>
+                <span>Complete the payment in your UPI app.</span>
+              </li>
+
+            </ol>
+
+            <p class="button-instruction" id="button-instruction">
+              If your payment has been processed, click the button below to continue.
+            </p>
+
+            <a
+              class="payment-button"
+              id="payment-button"
+              href="#">
+
+              I've successfully made the payment
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+          </section>
+
+        </div>
+
+        <div class="security-note">
+          <strong>Important payment information:</strong>
+          Please make payment only after checking the displayed amount in your UPI app.
+          Clicking the payment button does not confirm receipt of payment.
+          Payment confirmation is subject to verification by Rigel Enterprises.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BACK TO TOP -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- FOOTER -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="../rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping
+            support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="../dropshipping.html">Dropshipping</a></li>
+            <li><a href="../gst.html">GST Registration</a></li>
+            <li><a href="../msme.html">MSME Registration</a></li>
+            <li><a href="../fssai.html">FSSAI License</a></li>
+            <li><a href="../seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="../listing.html">Product Listing</a></li>
+            <li><a href="../pan.html">PAN Card Updation</a></li>
+            <li><a href="../logo.html">Logo Designing</a></li>
+            <li><a href="../smm.html">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="../aboutus.html">About Us</a></li>
+            <li><a href="../contactus.html">Contact Us</a></li>
+            <li><a href="../dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>B-50, Mundka, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>96/240, Neelwal, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919911376325">+91 99113 76325</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>Sales</strong>
+                <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>General enquiries</strong>
+                <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>
+                <strong>Support</strong>
+                <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // UNIVERSAL PAYMENT PAGE
+    // ==========================================
+
+    const UPI_ID = "enterprisesrigel@ybl";
+    const HOMEPAGE = "../rigelhome.html";
+    const THANKYOU_PAGE = "thankyou.html";
+    const LOADING_DURATION = 2000;
+    const ERROR_REDIRECT_DELAY = 6000;
+
+    const splash = document.getElementById("payment-splash");
+    const errorScreen = document.getElementById("payment-error");
+    const errorReturnButton = document.getElementById("error-return");
+    const errorCountdown = document.getElementById("error-countdown");
+
+    const paymentButton = document.getElementById("payment-button");
+    const qrImage = document.getElementById("payment-qr");
+
+    // ==========================================
+    // SAFE RETURN DESTINATION
+    // ==========================================
+
+    function getSafeReturnUrl() {
+      const fallback = new URL(HOMEPAGE, window.location.href).href;
+
+      try {
+        if (!document.referrer) {
+          return fallback;
+        }
+
+        const previousPage = new URL(document.referrer);
+        const currentPage = new URL(window.location.href);
+
+        const isSameOrigin = previousPage.origin === currentPage.origin;
+
+        const isPaymentPage =
+          previousPage.pathname === currentPage.pathname;
+
+        if (isSameOrigin && !isPaymentPage) {
+          return previousPage.href;
+        }
+
+      } catch (error) {
+        // Use homepage if the previous URL cannot be checked.
+      }
+
+      return fallback;
+    }
+
+    const returnUrl = getSafeReturnUrl();
+
+    function returnToPreviousPage() {
+      window.location.replace(returnUrl);
+    }
+
+    // ==========================================
+    // ERROR HANDLING
+    // ==========================================
+
+    let redirectTimer = null;
+    let countdownTimer = null;
+
+    function showPaymentError() {
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("has-payment-error");
+
+      splash.classList.add("hide");
+      errorScreen.classList.add("show");
+
+      errorReturnButton.addEventListener(
+        "click",
+        returnToPreviousPage
+      );
+
+      let secondsLeft = Math.ceil(ERROR_REDIRECT_DELAY / 1000);
+
+      errorCountdown.textContent =
+        "Returning to the previous page in " + secondsLeft + " seconds.";
+
+      countdownTimer = setInterval(() => {
+        secondsLeft--;
+
+        if (secondsLeft > 0) {
+          errorCountdown.textContent =
+            "Returning to the previous page in " + secondsLeft + " seconds.";
+        } else {
+          clearInterval(countdownTimer);
+        }
+      }, 1000);
+
+      redirectTimer = setTimeout(
+        returnToPreviousPage,
+        ERROR_REDIRECT_DELAY
+      );
+    }
+
+    // ==========================================
+    // SERVICE SLUG GENERATION
+    // ==========================================
+
+    function createServiceSlug(service) {
+      const normalized = service
+        .toLowerCase()
+        .trim()
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+      const aliases = {
+        "gst-registration": "gst",
+        "msme-registration": "msme",
+        "fssai-license": "fssai",
+        "fssai-registration": "fssai"
+      };
+
+      return aliases[normalized] || normalized;
+    }
+
+    // ==========================================
+    // CHECK THAT THE QR IMAGE EXISTS
+    // ==========================================
+
+    function checkQrImage(path) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+
+        image.onload = () => {
+          if (image.naturalWidth > 0 && image.naturalHeight > 0) {
+            resolve(path);
+          } else {
+            reject(new Error("Invalid QR image."));
+          }
+        };
+
+        image.onerror = () => {
+          reject(new Error("QR image could not be found."));
+        };
+
+        image.src = path;
+      });
+    }
+
+    // ==========================================
+    // DISPLAY VALIDATED PAYMENT DETAILS
+    // ==========================================
+
+    function displayPaymentDetails(service, amount, qrPath) {
+      const formattedAmount = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+      }).format(amount);
+
+      document.title = service + " Payment | Rigel Enterprises";
+
+      document.getElementById("plan-heading").textContent = service;
+
+      document.getElementById("payment-amount").textContent =
+        formattedAmount;
+
+      document.getElementById("instruction-amount").textContent =
+        formattedAmount;
+
+      document.getElementById("amount-caption").textContent =
+        service;
+
+      document.getElementById("payment-eyebrow").textContent =
+        "Rigel Enterprises " + service;
+
+      document.getElementById("payment-intro").textContent =
+        "Use the official Rigel UPI QR code below to make your " +
+        service + " payment. Please verify the amount before paying.";
+
+      qrImage.src = qrPath;
+
+      qrImage.alt =
+        "Official Rigel Enterprises UPI QR code for " +
+        service + " payment of " + formattedAmount;
+
+      document.getElementById("upi-id").textContent = UPI_ID;
+
+      // Keep the service and amount when moving to the thank-you page.
+      const thankYouParams = new URLSearchParams({
+        service: service,
+        amount: String(amount)
+      });
+
+      paymentButton.href =
+        THANKYOU_PAGE + "?" + thankYouParams.toString();
+    }
+
+    // ==========================================
+    // COPY UPI ID
+    // ==========================================
+
+    document.getElementById("copy-upi").addEventListener(
+      "click",
+      async function () {
+        const copyButton = this;
+
+        try {
+          await navigator.clipboard.writeText(UPI_ID);
+
+          copyButton.innerHTML =
+            '<i class="fa-solid fa-check"></i> Copied';
+
+          setTimeout(() => {
+            copyButton.innerHTML =
+              '<i class="fa-regular fa-copy"></i> Copy';
+          }, 1800);
+
+        } catch (error) {
+          window.prompt(
+            "Please copy the UPI ID:",
+            UPI_ID
+          );
+        }
+      }
+    );
+
+    // ==========================================
+    // FIVE-MINUTE PAYMENT SESSION TIMER
+    // ==========================================
+
+    const PAYMENT_SESSION_DURATION = 5 * 60;
+
+    let paymentTimeRemaining = PAYMENT_SESSION_DURATION;
+    let paymentTimerInterval = null;
+
+    const paymentStatus = document.getElementById("payment-status");
+    const paymentTimer = document.getElementById("payment-timer");
+    const paymentStatusLabel = document.getElementById("payment-status-label");
+    const paymentStatusMessage = document.getElementById("payment-status-message");
+    const buttonInstruction = document.getElementById("button-instruction");
+
+    function updatePaymentTimer() {
+      const minutes = Math.floor(paymentTimeRemaining / 60);
+      const seconds = paymentTimeRemaining % 60;
+
+      paymentTimer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+      if (paymentTimeRemaining <= 0) {
+        clearInterval(paymentTimerInterval);
+
+        paymentStatus.classList.add("expired");
+
+        paymentStatusLabel.textContent =
+          "Payment status unavailable";
+
+        paymentTimer.textContent = "00:00";
+
+        paymentStatusMessage.textContent =
+          "Unable to fetch payment status. If your payment has been processed, " +
+          "please click the button below to continue.";
+
+        buttonInstruction.textContent =
+          "If your payment has been processed, click the button below to continue.";
+
+        return;
+      }
+
+      paymentTimeRemaining--;
+    }
+
+    function startPaymentTimer() {
+      updatePaymentTimer();
+
+      paymentTimerInterval = setInterval(
+        updatePaymentTimer,
+        1000
+      );
+    }
+
+    // ==========================================
+    // INITIAL VALIDATION AND PAGE LOADING
+    // ==========================================
+
+    async function initializePaymentPage() {
+      const loadingStart = Date.now();
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+
+        const service = (params.get("service") || "").trim();
+        const amountValue = (params.get("amount") || "").trim();
+
+        // Both URL parameters are mandatory.
+        if (!service || !amountValue) {
+          throw new Error("Missing payment details.");
+        }
+
+        // Keep service names safe and reasonably sized.
+        if (
+          service.length > 100 ||
+          /[<>]/.test(service)
+        ) {
+          throw new Error("Invalid service name.");
+        }
+
+        // Only positive whole-number amounts are supported here.
+        if (!/^\d+$/.test(amountValue)) {
+          throw new Error("Invalid payment amount.");
+        }
+
+        const amount = Number(amountValue);
+
+        if (
+          !Number.isSafeInteger(amount) ||
+          amount <= 0 ||
+          amount > 10000000
+        ) {
+          throw new Error("Invalid payment amount.");
+        }
+
+        const serviceSlug = createServiceSlug(service);
+
+        if (!serviceSlug) {
+          throw new Error("Invalid service name.");
+        }
+
+        const qrPath =
+          "QR/" + serviceSlug + "-" + amount + ".png";
+
+        // Check QR image and loading duration together.
+        const minimumLoadingTime = new Promise(resolve => {
+          const remaining = Math.max(
+            0,
+            LOADING_DURATION - (Date.now() - loadingStart)
+          );
+
+          setTimeout(resolve, remaining);
+        });
+
+        await Promise.all([
+          checkQrImage(qrPath),
+          minimumLoadingTime
+        ]);
+
+        // Display validated payment details.
+        displayPaymentDetails(service, amount, qrPath);
+
+        document.body.classList.remove("is-loading");
+        splash.classList.add("hide");
+
+        // Start the five-minute countdown when payment details
+        // are successfully loaded and displayed.
+        startPaymentTimer();
+
+        setTimeout(() => {
+          splash.remove();
+        }, 400);
+
+      } catch (error) {
+        // Ensure the loading screen lasts at least two seconds,
+        // even when the URL or QR image is invalid.
+        const remaining = Math.max(
+          0,
+          LOADING_DURATION - (Date.now() - loadingStart)
+        );
+
+        await new Promise(resolve => setTimeout(resolve, remaining));
+
+        showPaymentError();
+      }
+    }
+
+    initializePaymentPage();
+  </script>
+
+  <script>
+    // ==========================================
+    // BACK TO TOP
+    // ==========================================
+
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage =
+        scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, {
+      passive: true
+    });
+
+    window.addEventListener("resize", updateBackToTop);
+
+    updateBackToTop();
+
+    // ==========================================
+    // MOBILE NAVIGATION
+    // ==========================================
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        closeMenu();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
