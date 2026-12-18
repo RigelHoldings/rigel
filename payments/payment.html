@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- UPI QR GENERATOR -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -50,13 +52,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-    }
+    a { color: inherit; }
+    button { font: inherit; }
 
     .container {
       width: min(100% - 40px, var(--content-width));
@@ -95,9 +92,7 @@
       line-height: 1.2;
     }
 
-    .payment-heading h1 span {
-      color: var(--red);
-    }
+    .payment-heading h1 span { color: var(--red); }
 
     .payment-heading p {
       margin: 0;
@@ -178,12 +173,32 @@
       box-shadow: 0 8px 25px rgba(23,43,77,.09);
     }
 
-    .qr-wrapper img {
+    #qrcode {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+      background: white;
+    }
+
+    #qrcode canvas {
       display: block;
       width: min(100%, 280px);
       height: auto;
-      margin: auto;
+    }
+
+    .qr-logo {
+      position: absolute;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
+      padding: 5px;
+      border-radius: 8px;
+      background: white;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
     }
 
     .qr-caption {
@@ -248,6 +263,38 @@
       font-size: 12px;
     }
 
+    /* FULL UPI PAYMENT URI */
+
+    .upi-uri-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .upi-uri-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .upi-uri {
+      display: block;
+      min-width: 0;
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .upi-uri-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     /* INSTRUCTIONS */
 
     .steps {
@@ -280,9 +327,7 @@
       font-weight: 800;
     }
 
-    .steps strong {
-      color: var(--navy);
-    }
+    .steps strong { color: var(--navy); }
 
     /* PAYMENT SESSION STATUS */
 
@@ -388,16 +433,12 @@
       line-height: 1.7;
     }
 
-    .security-note strong {
-      color: var(--navy);
-    }
+    .security-note strong { color: var(--navy); }
 
     /* RESPONSIVE */
 
     @media (max-width: 768px) {
-      .payment-section {
-        padding: 42px 0 55px;
-      }
+      .payment-section { padding: 42px 0 55px; }
 
       .payment-layout {
         grid-template-columns: 1fr;
@@ -410,29 +451,14 @@
         width: min(100% - 32px, var(--content-width));
       }
 
-      .payment-heading h1 {
-        font-size: 34px;
-      }
+      .payment-heading h1 { font-size: 34px; }
+      .payment-heading p { font-size: 14px; }
 
-      .payment-heading p {
-        font-size: 14px;
-      }
+      .payment-card { padding: 21px 17px; }
+      .amount-panel { padding: 19px 12px; }
+      .upi-row { align-items: flex-start; }
 
-      .payment-card {
-        padding: 21px 17px;
-      }
-
-      .amount-panel {
-        padding: 19px 12px;
-      }
-
-      .upi-row {
-        align-items: flex-start;
-      }
-
-      .security-note {
-        padding: 15px;
-      }
+      .security-note { padding: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -511,9 +537,7 @@
     }
 
     .site-menu a:hover,
-    .site-menu a[aria-current="page"] {
-      color: var(--red);
-    }
+    .site-menu a[aria-current="page"] { color: var(--red); }
 
     .site-menu a.nav-cta {
       padding: 10px 20px;
@@ -604,9 +628,7 @@
 
     .rg-footer *,
     .rg-footer *::before,
-    .rg-footer *::after {
-      box-sizing: border-box;
-    }
+    .rg-footer *::after { box-sizing: border-box; }
 
     .rg-footer-inner {
       width: min(100% - 40px, 1160px);
@@ -721,9 +743,7 @@
       font-size: 12px;
     }
 
-    .rg-footer-bottom a {
-      color: rgba(255,255,255,.75);
-    }
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
 
     @media (max-width: 960px) {
       .rg-footer-grid {
@@ -744,9 +764,7 @@
         gap: 30px;
       }
 
-      .rg-footer-bottom {
-        flex-direction: column;
-      }
+      .rg-footer-bottom { flex-direction: column; }
     }
 
     @media (max-width: 900px) {
@@ -776,7 +794,6 @@
       }
 
       .site-menu.is-open { display: flex; }
-
       .site-menu li { border-bottom: 1px solid #f0f1f3; }
       .site-menu li:last-child { border-bottom: 0; }
 
@@ -880,9 +897,7 @@
       50% { transform: scale(1.025); }
     }
 
-    @keyframes splashSpin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes splashSpin { to { transform: rotate(360deg); } }
 
     @keyframes splashProgress {
       from { width: 0; }
@@ -909,9 +924,7 @@
       visibility: visible;
     }
 
-    .payment-error.show {
-      display: flex;
-    }
+    .payment-error.show { display: flex; }
 
     .error-card {
       width: min(100%, 440px);
@@ -964,9 +977,7 @@
       cursor: pointer;
     }
 
-    .error-button:hover {
-      background: var(--red-dark);
-    }
+    .error-button:hover { background: var(--red-dark); }
 
     .error-countdown {
       display: block;
@@ -989,7 +1000,7 @@
 
   <!-- LOADING SCREEN -->
 
-  <div class="payment-splash" id="payment-splash" aria-label="Loading payment page">
+  <div class="payment-splash" id="payment-splash" aria-label="Generating payment QR code">
     <img
       class="splash-logo"
       src="../Images/Rigellogowhite3.jpg"
@@ -997,7 +1008,7 @@
 
     <div class="splash-spinner"></div>
 
-    <p class="splash-message">Preparing your payment...</p>
+    <p class="splash-message">Generating your payment QR...</p>
 
     <div class="splash-progress"></div>
 
@@ -1053,7 +1064,6 @@
   </header>
 
   <main>
-
     <section class="payment-section">
       <div class="container">
 
@@ -1087,21 +1097,16 @@
             </div>
 
             <div class="qr-section">
-
               <h2>Scan &amp; Pay</h2>
 
               <div class="qr-wrapper">
-                <img
-                  id="payment-qr"
-                  src=""
-                  alt="Rigel Enterprises official UPI payment QR code">
+                <div id="qrcode" aria-label="Generated UPI payment QR code"></div>
               </div>
 
               <p class="qr-caption">
                 Open Google Pay, PhonePe, Paytm, BHIM or your banking app
                 and scan this QR code.
               </p>
-
             </div>
 
             <div class="upi-panel">
@@ -1111,10 +1116,7 @@
               <div class="upi-row">
                 <strong class="upi-id" id="upi-id">enterprisesrigel@ybl</strong>
 
-                <button
-                  type="button"
-                  class="copy-btn"
-                  id="copy-upi">
+                <button type="button" class="copy-btn" id="copy-upi">
                   <i class="fa-regular fa-copy"></i>
                   Copy
                 </button>
@@ -1125,9 +1127,27 @@
                 Verify the amount before confirming payment.
               </p>
 
+              <div class="upi-uri-panel">
+                <span class="upi-label">Full UPI Payment URI</span>
+
+                <div class="upi-uri-row">
+                  <code class="upi-uri" id="upi-uri"></code>
+
+                  <button type="button" class="copy-btn" id="copy-uri">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy
+                  </button>
+                </div>
+
+                <p class="upi-uri-note">
+                  Copy this complete payment URI if you prefer to use it directly.
+                  It includes the payment amount.
+                </p>
+              </div>
+
             </div>
 
-            <!-- FIVE-MINUTE PAYMENT SESSION: MOVED HERE -->
+            <!-- FIVE-MINUTE PAYMENT SESSION -->
 
             <div class="payment-status" id="payment-status" aria-live="polite">
 
@@ -1183,14 +1203,9 @@
               If your payment has been processed, click the button below to continue.
             </p>
 
-            <a
-              class="payment-button"
-              id="payment-button"
-              href="#">
-
+            <a class="payment-button" id="payment-button" href="#">
               I've successfully made the payment
               <i class="fa-solid fa-arrow-right"></i>
-
             </a>
 
           </section>
@@ -1206,7 +1221,6 @@
 
       </div>
     </section>
-
   </main>
 
   <!-- BACK TO TOP -->
@@ -1308,10 +1322,33 @@
     // ==========================================
 
     const UPI_ID = "enterprisesrigel@ybl";
+    const UPI_NAME = "Rigel Enterprises";
+    const UPI_LOGO_PATH = "../Images/Rigellogoicon.jpg";
+
     const HOMEPAGE = "../rigelhome.html";
     const THANKYOU_PAGE = "thankyou.html";
+
     const LOADING_DURATION = 2000;
     const ERROR_REDIRECT_DELAY = 6000;
+
+    /*
+      FIXED SERVICE PRICES
+
+      These prices are used whenever the URL does NOT
+      contain the "var" parameter.
+
+      The amount in the URL is ignored for fixed-price
+      services. Add or update service prices here.
+    */
+
+    const FIXED_PRICES = {
+      "gst": 999,
+      "msme": 199,
+      "fssai": 249,
+      "company-registration": 799,
+      "social-media-marketing": 799,
+      "logo-making": 799
+    };
 
     const splash = document.getElementById("payment-splash");
     const errorScreen = document.getElementById("payment-error");
@@ -1319,7 +1356,9 @@
     const errorCountdown = document.getElementById("error-countdown");
 
     const paymentButton = document.getElementById("payment-button");
-    const qrImage = document.getElementById("payment-qr");
+    const qrContainer = document.getElementById("qrcode");
+
+    let generatedUpiUri = "";
 
     // ==========================================
     // SAFE RETURN DESTINATION
@@ -1337,9 +1376,7 @@
         const currentPage = new URL(window.location.href);
 
         const isSameOrigin = previousPage.origin === currentPage.origin;
-
-        const isPaymentPage =
-          previousPage.pathname === currentPage.pathname;
+        const isPaymentPage = previousPage.pathname === currentPage.pathname;
 
         if (isSameOrigin && !isPaymentPage) {
           return previousPage.href;
@@ -1415,33 +1452,99 @@
         "gst-registration": "gst",
         "msme-registration": "msme",
         "fssai-license": "fssai",
-        "fssai-registration": "fssai"
+        "fssai-registration": "fssai",
+        "logo": "logo-making",
+        "logo-design": "logo-making",
+        "logo-designing": "logo-making",
+        "smm": "social-media-marketing",
+        "social-media": "social-media-marketing"
       };
 
       return aliases[normalized] || normalized;
     }
 
     // ==========================================
-    // CHECK THAT THE QR IMAGE EXISTS
+    // AMOUNT FORMATTING
     // ==========================================
 
-    function checkQrImage(path) {
+    function formatAmount(amount) {
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      }).format(amount);
+    }
+
+    // ==========================================
+    // CREATE UPI PAYMENT URI
+    // ==========================================
+
+    function createUpiUri(service, amount) {
+      const note = service + " payment";
+
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: UPI_NAME,
+        am: amount.toFixed(2),
+        cu: "INR",
+        tn: note
+      });
+
+      return "upi://pay?" + params.toString();
+    }
+
+    // ==========================================
+    // GENERATE QR CODE WITH CENTRE LOGO
+    // ==========================================
+
+    function generatePaymentQr(upiUri) {
       return new Promise((resolve, reject) => {
-        const image = new Image();
 
-        image.onload = () => {
-          if (image.naturalWidth > 0 && image.naturalHeight > 0) {
-            resolve(path);
-          } else {
-            reject(new Error("Invalid QR image."));
+        if (typeof QRCode === "undefined") {
+          reject(new Error("QR generator library could not be loaded."));
+          return;
+        }
+
+        // Clear any previous QR code and logo.
+        qrContainer.innerHTML = "";
+
+        QRCode.toCanvas(
+          upiUri,
+          {
+            width: 260,
+            errorCorrectionLevel: "H",
+            margin: 0
+          },
+          function(error, canvas) {
+
+            if (error) {
+              console.error(error);
+              reject(new Error("QR generation failed."));
+              return;
+            }
+
+            // Add the generated QR canvas.
+            qrContainer.appendChild(canvas);
+
+            // Add the Rigel logo over the centre.
+            const logo = document.createElement("img");
+
+            logo.src = UPI_LOGO_PATH;
+            logo.className = "qr-logo";
+            logo.alt = "Rigel Enterprises";
+
+            logo.onerror = function() {
+              reject(new Error("Rigel QR logo could not be loaded."));
+            };
+
+            logo.onload = function() {
+              resolve();
+            };
+
+            qrContainer.appendChild(logo);
           }
-        };
-
-        image.onerror = () => {
-          reject(new Error("QR image could not be found."));
-        };
-
-        image.src = path;
+        );
       });
     }
 
@@ -1449,12 +1552,8 @@
     // DISPLAY VALIDATED PAYMENT DETAILS
     // ==========================================
 
-    function displayPaymentDetails(service, amount, qrPath) {
-      const formattedAmount = new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0
-      }).format(amount);
+    function displayPaymentDetails(service, amount, upiUri) {
+      const formattedAmount = formatAmount(amount);
 
       document.title = service + " Payment | Rigel Enterprises";
 
@@ -1476,22 +1575,42 @@
         "Use the official Rigel UPI QR code below to make your " +
         service + " payment. Please verify the amount before paying.";
 
-      qrImage.src = qrPath;
-
-      qrImage.alt =
-        "Official Rigel Enterprises UPI QR code for " +
-        service + " payment of " + formattedAmount;
-
       document.getElementById("upi-id").textContent = UPI_ID;
 
-      // Keep the service and amount when moving to the thank-you page.
+      document.getElementById("upi-uri").textContent = upiUri;
+
+      generatedUpiUri = upiUri;
+
+      // Keep the service and exact amount when moving to the thank-you page.
       const thankYouParams = new URLSearchParams({
         service: service,
-        amount: String(amount)
+        amount: amount.toFixed(2)
       });
 
       paymentButton.href =
         THANKYOU_PAGE + "?" + thankYouParams.toString();
+    }
+
+    // ==========================================
+    // COPY FEEDBACK
+    // ==========================================
+
+    async function copyTextToClipboard(text, button, fallbackMessage) {
+      const originalContent = button.innerHTML;
+
+      try {
+        await navigator.clipboard.writeText(text);
+
+        button.innerHTML =
+          '<i class="fa-solid fa-check"></i> Copied';
+
+        setTimeout(() => {
+          button.innerHTML = originalContent;
+        }, 1800);
+
+      } catch (error) {
+        window.prompt(fallbackMessage, text);
+      }
     }
 
     // ==========================================
@@ -1500,26 +1619,29 @@
 
     document.getElementById("copy-upi").addEventListener(
       "click",
-      async function () {
-        const copyButton = this;
+      function() {
+        copyTextToClipboard(
+          UPI_ID,
+          this,
+          "Please copy the UPI ID:"
+        );
+      }
+    );
 
-        try {
-          await navigator.clipboard.writeText(UPI_ID);
+    // ==========================================
+    // COPY FULL UPI PAYMENT URI
+    // ==========================================
 
-          copyButton.innerHTML =
-            '<i class="fa-solid fa-check"></i> Copied';
+    document.getElementById("copy-uri").addEventListener(
+      "click",
+      function() {
+        if (!generatedUpiUri) return;
 
-          setTimeout(() => {
-            copyButton.innerHTML =
-              '<i class="fa-regular fa-copy"></i> Copy';
-          }, 1800);
-
-        } catch (error) {
-          window.prompt(
-            "Please copy the UPI ID:",
-            UPI_ID
-          );
-        }
+        copyTextToClipboard(
+          generatedUpiUri,
+          this,
+          "Please copy the complete UPI payment URI:"
+        );
       }
     );
 
@@ -1591,9 +1713,9 @@
         const service = (params.get("service") || "").trim();
         const amountValue = (params.get("amount") || "").trim();
 
-        // Both URL parameters are mandatory.
-        if (!service || !amountValue) {
-          throw new Error("Missing payment details.");
+        // Service is always mandatory.
+        if (!service) {
+          throw new Error("Missing service details.");
         }
 
         // Keep service names safe and reasonably sized.
@@ -1604,31 +1726,65 @@
           throw new Error("Invalid service name.");
         }
 
-        // Only positive whole-number amounts are supported here.
-        if (!/^\d+$/.test(amountValue)) {
-          throw new Error("Invalid payment amount.");
-        }
-
-        const amount = Number(amountValue);
-
-        if (
-          !Number.isSafeInteger(amount) ||
-          amount <= 0 ||
-          amount > 10000000
-        ) {
-          throw new Error("Invalid payment amount.");
-        }
-
         const serviceSlug = createServiceSlug(service);
 
         if (!serviceSlug) {
           throw new Error("Invalid service name.");
         }
 
-        const qrPath =
-          "QR/" + serviceSlug + "-" + amount + ".png";
+        /*
+          VARIABLE PRICE MODE
 
-        // Check QR image and loading duration together.
+          When the URL contains "var", use the amount
+          supplied in the URL without applying a
+          service price list or upper/lower limit.
+
+          Decimal values are supported up to two
+          decimal places for INR.
+        */
+
+        const isVariablePayment = params.has("var");
+
+        let amount;
+
+        if (isVariablePayment) {
+
+          if (!amountValue) {
+            throw new Error("Missing variable payment amount.");
+          }
+
+          if (!/^\d+(?:\.\d{1,2})?$/.test(amountValue)) {
+            throw new Error("Invalid variable payment amount.");
+          }
+
+          amount = Number(amountValue);
+
+          if (!Number.isFinite(amount) || amount <= 0) {
+            throw new Error("Invalid variable payment amount.");
+          }
+
+        } else {
+
+          /*
+            FIXED PRICE MODE
+
+            Ignore the amount supplied in the URL.
+            Always use the configured price for
+            the selected service.
+          */
+
+          if (!Object.prototype.hasOwnProperty.call(FIXED_PRICES, serviceSlug)) {
+            throw new Error("No fixed price is configured for this service.");
+          }
+
+          amount = FIXED_PRICES[serviceSlug];
+
+        }
+
+        // Create the exact UPI URI with the selected amount.
+        const upiUri = createUpiUri(service, amount);
+
+        // Generate the QR code and enforce the minimum loading duration.
         const minimumLoadingTime = new Promise(resolve => {
           const remaining = Math.max(
             0,
@@ -1639,18 +1795,17 @@
         });
 
         await Promise.all([
-          checkQrImage(qrPath),
+          generatePaymentQr(upiUri),
           minimumLoadingTime
         ]);
 
         // Display validated payment details.
-        displayPaymentDetails(service, amount, qrPath);
+        displayPaymentDetails(service, amount, upiUri);
 
         document.body.classList.remove("is-loading");
         splash.classList.add("hide");
 
-        // Start the five-minute countdown when payment details
-        // are successfully loaded and displayed.
+        // Start the five-minute countdown when the QR is ready.
         startPaymentTimer();
 
         setTimeout(() => {
@@ -1658,8 +1813,10 @@
         }, 400);
 
       } catch (error) {
+        console.error("Payment page error:", error);
+
         // Ensure the loading screen lasts at least two seconds,
-        // even when the URL or QR image is invalid.
+        // even when the URL or QR generation is invalid.
         const remaining = Math.max(
           0,
           LOADING_DURATION - (Date.now() - loadingStart)
