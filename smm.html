@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+
+  <title>Social Media Marketing & Digital Advertising | Rigel Enterprises</title>
+  <meta name="description" content="Grow your business with Rigel Enterprises. Professional social media creatives, reels, digital advertising, marketplace promotion and campaign management starting at ₹1,999.">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy:#172b4d;
+      --navy-light:#263e63;
+      --red:#e53935;
+      --red-dark:#c62828;
+      --background:#f7f8fa;
+      --surface:#fff;
+      --text:#263238;
+      --muted:#566075;
+      --border:#e5e7eb;
+      --radius:16px;
+      --shadow:0 8px 28px rgba(23,43,77,.08);
+      --content-width:1160px;
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+    body{
+      margin:0;
+      font-family:"Plus Jakarta Sans",Arial,Helvetica,sans-serif;
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      background:#fff;
+    }
+
+    button,a{font:inherit}
+    a{-webkit-tap-highlight-color:transparent}
+    img{max-width:100%}
+
+    .container{
+      width:min(100% - 40px,var(--content-width));
+      margin-inline:auto;
+    }
+
+    .section{padding:88px 0}
+    .section-light{background:var(--background)}
+
+    .section-heading{
+      max-width:720px;
+      margin:0 auto 44px;
+      text-align:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:13px;
+      color:var(--red);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:22px;
+      height:2px;
+      background:var(--red);
+      border-radius:3px;
+    }
+
+    .section-heading h2{
+      margin:0 0 14px;
+      color:var(--navy);
+      font-size:clamp(28px,4vw,40px);
+      line-height:1.2;
+      letter-spacing:-1.2px;
+    }
+
+    .section-heading p{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:50px;
+      padding:13px 23px;
+      border:1px solid transparent;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:800;
+      text-decoration:none;
+      cursor:pointer;
+      transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--red);color:#fff}
+    .btn-primary:hover{background:var(--red-dark);color:#fff}
+    .btn-outline{border-color:var(--border);background:#fff;color:var(--navy)}
+    .btn-outline:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+
+    /* HEADER */
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,.97);
+      border-bottom:1px solid var(--border);
+      box-shadow:0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav{
+      width:min(100% - 40px,var(--content-width));
+      min-height:76px;
+      margin-inline:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .site-logo{display:inline-flex;align-items:center;flex-shrink:0}
+    .site-logo img{display:block;width:auto;height:48px;object-fit:contain}
+
+    .site-menu{
+      display:flex;
+      align-items:center;
+      gap:30px;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .site-menu a{
+      display:inline-block;
+      padding:10px 0;
+      color:var(--navy);
+      font-size:14px;
+      font-weight:700;
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+
+    .site-menu a:hover{color:var(--red)}
+    .site-menu a.nav-cta{padding:10px 20px;border-radius:10px;background:var(--red);color:#fff}
+    .site-menu a.nav-cta:hover{background:var(--red-dark);color:#fff}
+
+    .menu-toggle{
+      display:none;
+      width:44px;
+      height:44px;
+      padding:0;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#fff;
+      color:var(--navy);
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:86px 0 90px;
+      background:
+        radial-gradient(circle at 90% 10%,rgba(229,57,53,.08),transparent 28%),
+        linear-gradient(135deg,#fff 0%,#f6f8fc 100%);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-copy{max-width:600px}
+
+    .hero-copy h1{
+      margin:0 0 22px;
+      color:var(--navy);
+      font-size:clamp(38px,5.2vw,62px);
+      line-height:1.1;
+      letter-spacing:-2.4px;
+    }
+
+    .hero-copy h1 span{color:var(--red)}
+
+    .hero-copy>p{
+      max-width:540px;
+      margin:0 0 27px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.85;
+    }
+
+    .hero-price{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+    .hero-price strong{color:var(--navy);font-size:35px;font-weight:800;letter-spacing:-1px}
+    .hero-price span{color:var(--muted);font-size:12px;line-height:1.5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{margin-top:19px;color:#737d8e;font-size:11px}
+
+    .hero-visual{
+      position:relative;
+      min-height:410px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero-visual-card{
+      position:relative;
+      width:100%;
+      max-width:480px;
+      padding:20px;
+      border:1px solid rgba(23,43,77,.08);
+      border-radius:22px;
+      background:#fff;
+      box-shadow:0 22px 65px rgba(23,43,77,.12);
+      transform:rotate(1deg);
+    }
+
+    .visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+    .visual-brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:13px;font-weight:800}
+
+    .visual-brand-icon{
+      width:34px;height:34px;display:grid;place-items:center;
+      border-radius:10px;background:var(--navy);color:#fff;
+    }
+
+    .visual-status{padding:6px 10px;border-radius:30px;background:#edf8f0;color:#267642;font-size:10px;font-weight:800}
+    .visual-post{overflow:hidden;border-radius:14px;background:var(--navy)}
+
+    .visual-post-main{
+      min-height:230px;
+      padding:27px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      background:
+        radial-gradient(circle at 85% 25%,rgba(229,57,53,.65),transparent 35%),
+        linear-gradient(135deg,#172b4d,#304c76);
+      color:#fff;
+    }
+
+    .visual-post-label{font-size:10px;font-weight:800;letter-spacing:2px;opacity:.8}
+    .visual-post-main h3{max-width:290px;margin:15px 0;font-size:34px;line-height:1.1;letter-spacing:-1px}
+    .visual-post-main p{max-width:260px;margin:0;color:rgba(255,255,255,.75);font-size:11px}
+
+    .visual-post-footer{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:13px 17px;background:#fff;color:var(--navy);font-size:11px;font-weight:800;
+    }
+
+    .visual-post-footer i{color:var(--red)}
+    .visual-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+
+    .visual-mini{padding:13px 8px;border:1px solid var(--border);border-radius:10px;text-align:center;color:var(--navy)}
+    .visual-mini i{display:block;margin-bottom:5px;color:var(--red);font-size:18px}
+    .visual-mini span{font-size:10px;font-weight:800}
+
+    .hero-floating{
+      position:absolute;
+      right:-12px;
+      bottom:38px;
+      padding:13px 17px;
+      border-radius:13px;
+      background:var(--red);
+      color:#fff;
+      box-shadow:0 10px 28px rgba(229,57,53,.24);
+      font-size:12px;
+      font-weight:800;
+      transform:rotate(-3deg);
+      pointer-events:none;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+
+    .trust-item{
+      display:flex;align-items:center;justify-content:center;gap:12px;
+      padding:22px 15px;color:var(--navy);font-size:13px;font-weight:800;text-align:center;
+    }
+
+    .trust-item+.trust-item{border-left:1px solid var(--border)}
+    .trust-item i{color:var(--red);font-size:20px}
+
+    /* SERVICE CARDS */
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+    .service-card{
+      padding:28px 25px;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:#fff;
+      transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    }
+
+    .service-card:hover{transform:translateY(-5px);border-color:rgba(229,57,53,.3);box-shadow:var(--shadow)}
+
+    .service-icon{
+      width:49px;height:49px;display:grid;place-items:center;margin-bottom:19px;
+      border-radius:13px;background:#fff0ef;color:var(--red);font-size:20px;
+    }
+
+    .service-card h3{margin:0 0 10px;color:var(--navy);font-size:17px;font-weight:800}
+    .service-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+
+    /* PLATFORM CAROUSELS */
+
+    .platform-section{background:var(--navy);color:#fff}
+    .platform-section .section-heading h2{color:#fff}
+    .platform-section .section-heading p{color:rgba(255,255,255,.72)}
+    .platform-category+.platform-category{margin-top:48px}
+
+    .platform-category-heading{
+      display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:17px;
+    }
+
+    .platform-category-heading h3{margin:0;color:#fff;font-size:19px;font-weight:800}
+    .platform-category-heading p{margin:4px 0 0;color:rgba(255,255,255,.65);font-size:12px}
+
+    .carousel-controls{display:flex;gap:8px;flex-shrink:0}
+
+    .carousel-arrow{
+      width:39px;height:39px;display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.25);border-radius:50%;
+      background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+      transition:background .2s ease,border-color .2s ease;
+    }
+
+    .carousel-arrow:hover{background:var(--red);border-color:var(--red)}
+
+    /* The track contains the original cards plus a duplicate set.
+       JavaScript silently resets the scroll position at the loop point. */
+
+    .platform-track{
+      display:flex;
+      gap:16px;
+      overflow-x:auto;
+      padding:5px 2px 17px;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(255,255,255,.35) transparent;
+      overscroll-behavior-inline:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    .platform-track::-webkit-scrollbar{height:5px}
+    .platform-track::-webkit-scrollbar-track{background:transparent}
+    .platform-track::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:10px}
+
+    .platform-card{
+      flex:0 0 calc((100% - 64px)/5);
+      min-width:0;
+      min-height:130px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:20px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:15px;
+      background:rgba(255,255,255,.06);
+      text-align:center;
+      scroll-snap-align:start;
+      transition:background .2s ease,transform .2s ease,border-color .2s ease;
+    }
+
+    .platform-card:hover{
+      background:rgba(255,255,255,.12);
+      border-color:rgba(255,255,255,.3);
+      transform:translateY(-3px);
+    }
+
+    .platform-logo{
+      width:45px;
+      height:45px;
+      display:block;
+      object-fit:contain;
+      padding:5px;
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .platform-card strong{color:#fff;font-size:12px;line-height:1.4}
+
+    .platform-note{
+      max-width:800px;
+      margin:32px auto 0;
+      color:rgba(255,255,255,.67);
+      font-size:11px;
+      line-height:1.8;
+      text-align:center;
+    }
+
+    /* PACKAGE */
+
+    .package-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:28px}
+
+    .package-price-card{padding:35px;border-radius:20px;background:var(--navy);color:#fff}
+    .package-label{color:#ffaaa6;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .package-price-card h3{margin:12px 0 3px;font-size:46px;line-height:1.2;letter-spacing:-2px}
+    .package-price-card>p{margin:0;color:rgba(255,255,255,.68);font-size:12px}
+    .price-breakdown{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+    .price-line,.price-total{display:flex;justify-content:space-between;gap:15px}
+    .price-line{margin-bottom:16px;font-size:13px}
+    .price-line span{color:rgba(255,255,255,.76)}
+    .price-line strong,.price-total strong{white-space:nowrap}
+    .price-total{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;font-weight:800}
+
+    .package-inclusions{
+      padding:35px;border:1px solid var(--border);border-radius:20px;
+      background:#fff;box-shadow:var(--shadow);
+    }
+
+    .package-inclusions h3{margin:0 0 8px;color:var(--navy);font-size:23px}
+    .package-inclusions>p{margin:0 0 24px;color:var(--muted);font-size:13px}
+    .inclusion-list{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+    .inclusion-list li{display:flex;align-items:flex-start;gap:12px;color:var(--text);font-size:13px}
+    .inclusion-list i{flex:none;margin-top:4px;color:#26965a}
+
+    .package-footnote{
+      margin-top:22px;padding:15px;border-radius:10px;
+      background:#f7f8fa;color:var(--muted);font-size:11px;line-height:1.8;
+    }
+
+    .package-cta{margin-top:30px;text-align:center}
+
+    /* BUDGET */
+
+    .budget-section{background:#f7f8fa}
+    .budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .budget-copy h2{margin:0 0 17px;color:var(--navy);font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-1px}
+    .budget-copy>p{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.85}
+    .budget-points{display:grid;gap:14px}
+    .budget-point{display:flex;align-items:flex-start;gap:12px;color:var(--text);font-size:13px}
+    .budget-point i{flex:none;margin-top:4px;color:var(--red)}
+
+    .budget-example{padding:30px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+    .budget-example h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+    .budget-example>p{margin:0 0 23px;color:var(--muted);font-size:12px}
+    .budget-choice{display:flex;align-items:flex-start;gap:13px;padding:16px 0;border-top:1px solid var(--border)}
+    .budget-choice i{margin-top:4px;color:var(--red);font-size:17px}
+    .budget-choice strong{display:block;color:var(--navy);font-size:13px}
+    .budget-choice span{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.6}
+    .budget-disclaimer{margin-top:16px;padding-top:15px;border-top:1px solid var(--border);color:#7b8493;font-size:10px;line-height:1.7}
+
+    /* ACCOUNT SETUP */
+
+    .account-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+    .account-visual{padding:30px;border-radius:20px;background:#f2f5fa}
+    .account-visual-card{padding:24px;border:1px solid #e2e7ef;border-radius:15px;background:#fff;box-shadow:0 10px 30px rgba(23,43,77,.07)}
+    .account-visual-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    .account-visual-top strong{color:var(--navy);font-size:14px}
+    .account-visual-top span{padding:5px 9px;border-radius:20px;background:#edf8f0;color:#267642;font-size:10px;font-weight:800}
+    .account-row{display:flex;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid #f0f1f3}
+    .account-row:last-child{border-bottom:0;padding-bottom:0}
+    .account-row-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:#fff0ef;color:var(--red)}
+    .account-row div:last-child{flex:1}
+    .account-row strong{display:block;color:var(--navy);font-size:12px}
+    .account-row small{display:block;color:var(--muted);font-size:10px}
+    .account-copy .eyebrow{margin-bottom:10px}
+    .account-copy h2{margin:0 0 16px;color:var(--navy);font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-1px}
+    .account-copy>p{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.85}
+    .account-benefits{display:grid;gap:14px}
+    .account-benefit{display:flex;align-items:flex-start;gap:12px;font-size:13px}
+    .account-benefit i{margin-top:4px;color:var(--red)}
+
+    /* MARKETPLACE ACCOUNTS */
+
+    .marketplace-info{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .marketplace-card{padding:30px;border:1px solid var(--border);border-radius:18px;background:#fff}
+    .marketplace-card-icon{width:45px;height:45px;display:grid;place-items:center;margin-bottom:16px;border-radius:12px;background:#fff0ef;color:var(--red);font-size:19px}
+    .marketplace-card h3{margin:0 0 10px;color:var(--navy);font-size:18px}
+    .marketplace-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .marketplace-card a{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:var(--red-dark);font-size:12px;font-weight:800;text-decoration:none}
+    .marketplace-card a:hover{text-decoration:underline}
+
+    /* SEO */
+
+    .seo-card{
+      display:grid;grid-template-columns:1fr auto;align-items:center;gap:35px;
+      padding:38px;border:1px solid var(--border);border-radius:20px;
+      background:#fff;box-shadow:var(--shadow);
+    }
+
+    .seo-card h2{margin:0 0 12px;color:var(--navy);font-size:27px}
+    .seo-card p{max-width:720px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .seo-tag{display:inline-block;margin-top:16px;padding:7px 12px;border-radius:30px;background:#fff0ef;color:var(--red-dark);font-size:11px;font-weight:800}
+
+    /* HOW IT WORKS */
+
+    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step-card{padding:25px 20px;border:1px solid var(--border);border-radius:15px;background:#fff}
+    .step-number{display:grid;place-items:center;width:38px;height:38px;margin-bottom:18px;border-radius:11px;background:var(--navy);color:#fff;font-size:13px;font-weight:800}
+    .step-card h3{margin:0 0 9px;color:var(--navy);font-size:15px}
+    .step-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+
+    /* CUSTOM QUOTE */
+
+    .custom-section{background:#f7f8fa}
+    .custom-card{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:38px 42px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+    .custom-card h2{margin:0 0 10px;color:var(--navy);font-size:26px}
+    .custom-card p{max-width:680px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .custom-card .btn{flex:none}
+
+    /* FAQ */
+
+    .faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
+    .faq-item{overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fff}
+    .faq-item summary{position:relative;padding:19px 48px 19px 20px;color:var(--navy);font-size:13px;font-weight:800;cursor:pointer;list-style:none}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"+";position:absolute;top:50%;right:20px;color:var(--red);font-size:22px;font-weight:500;transform:translateY(-50%)}
+    .faq-item[open] summary::after{content:"−"}
+    .faq-answer{padding:0 20px 19px;color:var(--muted);font-size:12px;line-height:1.8}
+
+    /* FINAL CTA */
+
+    .final-cta{
+      padding:70px 0;
+      background:radial-gradient(circle at 85% 20%,rgba(229,57,53,.2),transparent 30%),var(--navy);
+      color:#fff;text-align:center;
+    }
+
+    .final-cta h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-1px}
+    .final-cta p{max-width:620px;margin:0 auto 25px;color:rgba(255,255,255,.75);font-size:14px}
+    .final-cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .final-cta .btn-outline{border-color:rgba(255,255,255,.4);background:transparent;color:#fff}
+    .final-cta .btn-outline:hover{background:#fff;color:var(--navy)}
+
+    /* BACK TO TOP */
+
+    .back-to-top{
+      position:fixed;right:14px;bottom:14px;z-index:900;
+      width:44px;height:44px;display:grid;place-items:center;
+      border-radius:50%;background:var(--red);color:#fff;
+      font-size:22px;font-weight:700;text-decoration:none;
+      box-shadow:0 4px 14px rgba(0,0,0,.18);
+      opacity:0;visibility:hidden;pointer-events:none;
+      transform:translateY(10px);
+      transition:opacity .25s ease,visibility .25s ease,transform .25s ease,background .2s ease;
+    }
+
+    .back-to-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+    .back-to-top:hover{background:var(--red-dark);transform:translateY(-3px)}
+    @media(min-width:769px){.back-to-top{display:none}}
+
+    /* FOOTER */
+
+    .rg-footer{
+      --rg-navy:#172b4d;
+      --rg-red-soft:#ff8a85;
+      padding:56px 0 22px;
+      background:var(--rg-navy);
+      color:#fff;
+      font-family:"Plus Jakarta Sans",Arial,Helvetica,sans-serif;
+      text-align:left;
+    }
+
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after{box-sizing:border-box}
+    .rg-footer-inner{width:min(100% - 40px,1160px);margin-inline:auto}
+    .rg-footer-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.4fr;gap:40px;padding-bottom:36px}
+    .rg-footer-brand{display:inline-block;margin-bottom:12px;color:#fff;font-size:24px;font-weight:800;text-decoration:none}
+    .rg-footer-about{max-width:300px;margin:0;color:rgba(255,255,255,.75);font-size:14px;line-height:1.7}
+    .rg-footer h3{margin:0 0 16px;color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .rg-footer ul{margin:0;padding:0;list-style:none}
+    .rg-footer li{margin-bottom:10px;font-size:14px;line-height:1.6}
+    .rg-footer a{color:rgba(255,255,255,.82);text-decoration:none;transition:color .2s ease}
+    .rg-footer a:hover{color:#fff;text-decoration:underline}
+    .rg-footer a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}
+    .rg-soon{margin-left:6px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+    .rg-contact li{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.82)}
+    .rg-contact i{flex:none;width:16px;margin-top:4px;color:var(--rg-red-soft);text-align:center}
+    .rg-contact strong{display:block;color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px}
+    .rg-footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.65);font-size:12px}
+    .rg-footer-bottom a{color:rgba(255,255,255,.75)}
+
+    /* RESPONSIVE */
+
+    @media(max-width:960px){
+      .rg-footer-grid{grid-template-columns:1fr 1fr;gap:34px 30px}
+      .hero-grid{gap:35px}
+      .platform-card{flex-basis:calc((100% - 32px)/3)}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media(max-width:900px){.site-menu{gap:18px}}
+
+    @media(max-width:768px){
+      html{scroll-padding-top:75px}
+      .container{width:min(100% - 32px,var(--content-width))}
+      .section{padding:66px 0}
+      .site-nav{min-height:68px}
+      .site-logo img{height:43px}
+      .menu-toggle{display:block}
+
+      .site-menu{
+        position:absolute;top:100%;left:0;right:0;
+        display:none;flex-direction:column;align-items:stretch;gap:0;
+        padding:8px 20px 16px;border-top:1px solid var(--border);
+        background:#fff;box-shadow:0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open{display:flex}
+      .site-menu li{border-bottom:1px solid #f0f1f3}
+      .site-menu li:last-child{border-bottom:0}
+      .site-menu a{display:block;padding:13px 4px;font-size:15px}
+      .site-menu a.nav-cta{display:block;margin-top:10px;text-align:center}
+
+      .hero{padding:62px 0 65px}
+      .hero-grid{grid-template-columns:1fr;gap:40px}
+      .hero-copy{max-width:100%}
+      .hero-copy h1{font-size:clamp(37px,9vw,52px)}
+      .hero-visual{min-height:350px}
+      .hero-floating{right:0}
+
+      .trust-item{flex-direction:column;gap:7px;padding:18px 8px;font-size:10px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .package-grid,.budget-grid,.account-grid{grid-template-columns:1fr;gap:24px}
+      .marketplace-info{grid-template-columns:1fr 1fr}
+      .seo-card{grid-template-columns:1fr;gap:22px;padding:28px}
+      .custom-card{flex-direction:column;align-items:flex-start;padding:30px}
+      .account-visual{order:2}
+      .account-copy{order:1}
+      .platform-card{flex-basis:calc((100% - 24px)/2.5)}
+    }
+
+    @media(max-width:560px){
+      .rg-footer{padding-top:44px}
+      .rg-footer-inner{width:min(100% - 32px,1160px)}
+      .rg-footer-grid{grid-template-columns:1fr;gap:30px}
+      .rg-footer-bottom{flex-direction:column}
+      .services-grid,.marketplace-info{grid-template-columns:1fr}
+      .steps-grid{grid-template-columns:1fr}
+      .hero-actions{flex-direction:column}
+      .hero-actions .btn{width:100%}
+      .hero-visual{min-height:310px}
+      .hero-visual-card{padding:13px}
+      .visual-post-main{min-height:195px;padding:20px}
+      .visual-post-main h3{font-size:28px}
+      .platform-category-heading{align-items:flex-start}
+      .platform-category-heading h3{font-size:16px}
+      .platform-category-heading p{max-width:240px}
+      .carousel-arrow{width:35px;height:35px}
+      .platform-card{flex-basis:43%;min-height:116px;padding:16px 9px}
+      .package-price-card,.package-inclusions{padding:26px 22px}
+      .budget-example{padding:23px 19px}
+      .custom-card{padding:26px 22px}
+      .custom-card .btn{width:100%}
+      .final-cta-actions{flex-direction:column}
+      .final-cta-actions .btn{width:100%}
+      .seo-card .btn{width:100%}
+    }
+
+    /* ACCESSIBILITY */
+
+    a:focus-visible,button:focus-visible,summary:focus-visible{
+      outline:3px solid var(--red);
+      outline-offset:4px;
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.01ms!important}
+      .platform-track{scroll-behavior:auto}
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Social Media Marketing & Digital Advertising</span>
+
+          <h1>Make Your Brand <span>Impossible to Ignore.</span></h1>
+
+          <p>
+            From professional creatives and engaging reels to digital
+            advertising and marketplace promotion, Rigel helps your
+            business reach the right audience across the platforms
+            that matter to you.
+          </p>
+
+          <div class="hero-price">
+            <strong>₹1,999</strong>
+            <span>One-time package<br>Including ₹1,000 advertising budget</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="payments/payment.html?service=Social%20Media%20Marketing&amount=1999">
+              Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a class="btn btn-outline" href="#platforms">Explore Platforms</a>
+          </div>
+
+          <div class="hero-note">
+            SEO, additional creatives and extended marketing services are available separately.
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-card">
+            <div class="visual-top">
+              <div class="visual-brand">
+                <span class="visual-brand-icon"><i class="fa-solid fa-chart-line"></i></span>
+                Your Brand, Growing
+              </div>
+              <span class="visual-status">Marketing Ready</span>
+            </div>
+
+            <div class="visual-post">
+              <div class="visual-post-main">
+                <span class="visual-post-label">YOUR BUSINESS. YOUR MOMENT.</span>
+                <div>
+                  <h3>Stand Out. Get Noticed.</h3>
+                  <p>Professional content and smarter digital advertising for your business.</p>
+                </div>
+              </div>
+              <div class="visual-post-footer">
+                <span>Creative Content</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+            <div class="visual-mini-grid">
+              <div class="visual-mini"><i class="fa-solid fa-image"></i><span>Creatives</span></div>
+              <div class="visual-mini"><i class="fa-solid fa-film"></i><span>Reels</span></div>
+              <div class="visual-mini"><i class="fa-solid fa-bullhorn"></i><span>Ads</span></div>
+            </div>
+          </div>
+
+          <div class="hero-floating"><i class="fa-solid fa-rocket"></i> Your Brand, Your Strategy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+
+    <section class="trust-strip" aria-label="Service highlights">
+      <div class="container trust-grid">
+        <div class="trust-item"><i class="fa-solid fa-user-shield"></i>Dedicated Advertising Accounts</div>
+        <div class="trust-item"><i class="fa-solid fa-sliders"></i>Flexible Advertising Budgets</div>
+        <div class="trust-item"><i class="fa-solid fa-bullseye"></i>Your Choice of Platforms</div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+
+    <section class="section" id="what-we-do">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">What We Do</span>
+          <h2>More Ways to Build Your Digital Presence.</h2>
+          <p>Creative production, advertising campaigns and marketplace promotion brought together around your business goals.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+            <h3>Social Media Creatives</h3>
+            <p>Professionally designed posters, promotional graphics and branded content that communicate your business effectively.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-film"></i></div>
+            <h3>Reels & Short-form Videos</h3>
+            <p>Promotional videos and short-form content designed to capture attention and communicate your brand.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <h3>Social & Search Advertising</h3>
+            <p>Dedicated advertising account setup, campaign creation and management across selected advertising platforms.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+            <h3>Marketplace Promotion</h3>
+            <p>Promotional creatives and advertising support for businesses selling through e-commerce marketplaces.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h3>Quick-Commerce Promotion</h3>
+            <p>Support for brands looking to promote their products through quick-commerce platforms.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>Search Engine Optimization</h3>
+            <p>SEO services to help improve your website's organic search visibility and online discoverability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM CAROUSELS -->
+
+    <section class="section platform-section" id="platforms">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Where We Advertise</span>
+          <h2>Your Business. Your Platforms. Your Choice.</h2>
+          <p>Explore the platforms where Rigel can help your business build visibility and reach potential customers.</p>
+        </div>
+
+        <!-- SOCIAL AND COMMUNITY -->
+
+        <div class="platform-category">
+          <div class="platform-category-heading">
+            <div>
+              <h3>Social & Community Platforms</h3>
+              <p>Build awareness and connect with your audience.</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel="social" data-direction="-1" aria-label="Previous social platforms">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="carousel-arrow" type="button" data-carousel="social" data-direction="1" aria-label="Next social platforms">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="platform-track" id="carousel-social" tabindex="0" aria-label="Social and community advertising platforms">
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/instagram.svg" alt="Instagram logo" loading="lazy"><strong>Instagram</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/facebook.svg" alt="Facebook logo" loading="lazy"><strong>Facebook</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/youtube.svg" alt="YouTube logo" loading="lazy"><strong>YouTube</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/linkedin.svg" alt="LinkedIn logo" loading="lazy"><strong>LinkedIn</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/pinterest.svg" alt="Pinterest logo" loading="lazy"><strong>Pinterest</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/x.svg" alt="X logo" loading="lazy"><strong>X</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/reddit.svg" alt="Reddit logo" loading="lazy"><strong>Reddit</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/quora.svg" alt="Quora logo" loading="lazy"><strong>Quora</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/discord.svg" alt="Discord logo" loading="lazy"><strong>Discord</strong></div>
+          </div>
+        </div>
+
+        <!-- SEARCH AND AI -->
+
+        <div class="platform-category">
+          <div class="platform-category-heading">
+            <div>
+              <h3>Search & AI Advertising</h3>
+              <p>Reach people through search and emerging advertising channels.</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel="search" data-direction="-1" aria-label="Previous search platforms">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="carousel-arrow" type="button" data-carousel="search" data-direction="1" aria-label="Next search platforms">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="platform-track" id="carousel-search" tabindex="0" aria-label="Search and AI advertising platforms">
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/google-ads.svg" alt="Google Ads logo" loading="lazy"><strong>Google Ads</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/microsoft-ads.svg" alt="Microsoft Ads logo" loading="lazy"><strong>Microsoft Ads</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/chatgpt.svg" alt="ChatGPT logo" loading="lazy"><strong>ChatGPT Ads</strong></div>
+          </div>
+        </div>
+
+        <!-- MARKETPLACES -->
+
+        <div class="platform-category">
+          <div class="platform-category-heading">
+            <div>
+              <h3>E-commerce Marketplaces</h3>
+              <p>Promote products through your marketplace seller accounts.</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel="marketplaces" data-direction="-1" aria-label="Previous marketplace platforms">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="carousel-arrow" type="button" data-carousel="marketplaces" data-direction="1" aria-label="Next marketplace platforms">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="platform-track" id="carousel-marketplaces" tabindex="0" aria-label="E-commerce marketplace platforms">
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/amazon.svg" alt="Amazon logo" loading="lazy"><strong>Amazon</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/flipkart.svg" alt="Flipkart logo" loading="lazy"><strong>Flipkart</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/meesho.svg" alt="Meesho logo" loading="lazy"><strong>Meesho</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/myntra.svg" alt="Myntra logo" loading="lazy"><strong>Myntra</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/ajio.svg" alt="AJIO logo" loading="lazy"><strong>AJIO</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/nykaa.svg" alt="Nykaa logo" loading="lazy"><strong>Nykaa</strong></div>
+          </div>
+        </div>
+
+        <!-- QUICK COMMERCE -->
+
+        <div class="platform-category">
+          <div class="platform-category-heading">
+            <div>
+              <h3>Quick-Commerce Platforms</h3>
+              <p>Explore promotional opportunities on fast-delivery platforms.</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel="quick" data-direction="-1" aria-label="Previous quick-commerce platforms">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="carousel-arrow" type="button" data-carousel="quick" data-direction="1" aria-label="Next quick-commerce platforms">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="platform-track" id="carousel-quick" tabindex="0" aria-label="Quick-commerce advertising platforms">
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/blinkit.svg" alt="Blinkit logo" loading="lazy"><strong>Blinkit</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/zepto.svg" alt="Zepto logo" loading="lazy"><strong>Zepto</strong></div>
+            <div class="platform-card"><img class="platform-logo" src="Images/logos/swiggy-instamart.svg" alt="Swiggy Instamart logo" loading="lazy"><strong>Swiggy Instamart</strong></div>
+          </div>
+        </div>
+
+        <p class="platform-note">
+          Platform availability, account requirements, campaign formats and advertising features vary.
+          Marketplace and quick-commerce promotions are carried out through the customer's seller account.
+          Advertising is subject to the relevant platform's eligibility and campaign requirements.
+        </p>
+      </div>
+    </section>
+
+    <!-- PACKAGE -->
+
+    <section class="section" id="package">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our Package</span>
+          <h2>A Simple Start for Your Business.</h2>
+          <p>One straightforward package combining creative services with an advertising allocation that you control.</p>
+        </div>
+
+        <div class="package-grid">
+          <div class="package-price-card">
+            <span class="package-label">One-time package</span>
+            <h3>₹1,999</h3>
+            <p>Social Media Marketing & Digital Advertising</p>
+
+            <div class="price-breakdown">
+              <div class="price-line"><span>Rigel's service charges</span><strong>₹999</strong></div>
+              <div class="price-line"><span>Advertising budget</span><strong>₹1,000</strong></div>
+              <div class="price-total"><span>Total package price</span><strong>₹1,999</strong></div>
+            </div>
+
+            <p style="margin-top:22px;font-size:11px;line-height:1.8;">
+              The advertising allocation is separate from Rigel's service charges and can be distributed across your selected supported platforms.
+            </p>
+          </div>
+
+          <div class="package-inclusions">
+            <h3>What's Included?</h3>
+            <p>Your one-time package includes the following deliverables and campaign setup services.</p>
+
+            <ul class="inclusion-list">
+              <li><i class="fa-solid fa-circle-check"></i><span>One professionally designed promotional poster.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>One promotional reel or short-form video.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Dedicated advertising account creation for selected social and search advertising platforms.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Advertising campaign setup and initial management by Rigel.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>₹1,000 advertising allocation for your selected supported platforms.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Flexible platform selection, budget distribution and campaign scheduling.</span></li>
+            </ul>
+
+            <div class="package-footnote">
+              Marketplace and quick-commerce advertising uses your own seller account.
+              If you need a new seller account, Rigel can register it separately through
+              its seller-registration service. Additional creatives and extended marketing
+              services are available through a custom quotation.
+            </div>
+          </div>
+        </div>
+
+        <div class="package-cta">
+          <a class="btn btn-primary" href="payments/payment.html?service=Social%20Media%20Marketing&amount=1999">
+            Get Started for ₹1,999 <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET CONTROL -->
+
+    <section class="section budget-section">
+      <div class="container budget-grid">
+        <div class="budget-copy">
+          <span class="eyebrow">Your Advertising Budget</span>
+          <h2>You Decide Where Your Budget Goes.</h2>
+          <p>
+            Your ₹1,000 advertising allocation isn't restricted to one platform.
+            Choose where you want to advertise and decide how the budget should
+            be distributed. You can use it on one platform or divide it across
+            several selected platforms.
+          </p>
+
+          <div class="budget-points">
+            <div class="budget-point"><i class="fa-solid fa-check-circle"></i><span>Choose from supported social, search, marketplace and quick-commerce platforms.</span></div>
+            <div class="budget-point"><i class="fa-solid fa-check-circle"></i><span>Decide how much of your advertising budget goes to each selected platform.</span></div>
+            <div class="budget-point"><i class="fa-solid fa-check-circle"></i><span>Choose your preferred daily spending pace, subject to platform requirements.</span></div>
+            <div class="budget-point"><i class="fa-solid fa-check-circle"></i><span>Choose your preferred campaign duration, subject to platform availability and requirements.</span></div>
+          </div>
+        </div>
+
+        <div class="budget-example">
+          <h3>Your Budget, Your Distribution.</h3>
+          <p>You decide how the total advertising allocation is used.</p>
+
+          <div class="budget-choice">
+            <i class="fa-solid fa-layer-group"></i>
+            <div><strong>Choose your platforms</strong><span>Use the allocation on one platform or distribute it across multiple platforms.</span></div>
+          </div>
+
+          <div class="budget-choice">
+            <i class="fa-solid fa-sliders"></i>
+            <div><strong>Set your allocation</strong><span>Decide how much you want to spend on each selected platform.</span></div>
+          </div>
+
+          <div class="budget-choice">
+            <i class="fa-solid fa-calendar-days"></i>
+            <div><strong>Choose your schedule</strong><span>Choose your preferred daily spending pace and campaign duration.</span></div>
+          </div>
+
+          <div class="budget-disclaimer">
+            The total package advertising allocation remains ₹1,000.
+            Daily minimums, spending limits, campaign durations and payment
+            arrangements depend on the selected platform. Your preferred
+            schedule will be planned around those requirements.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVERTISING ACCOUNT SETUP -->
+
+    <section class="section">
+      <div class="container account-grid">
+        <div class="account-visual">
+          <div class="account-visual-card">
+            <div class="account-visual-top">
+              <strong>Your Advertising Setup</strong>
+              <span><i class="fa-solid fa-check"></i> Dedicated</span>
+            </div>
+
+            <div class="account-row">
+              <div class="account-row-icon"><i class="fa-solid fa-building"></i></div>
+              <div><strong>Your Business Advertising Account</strong><small>Created specifically for your business</small></div>
+            </div>
+
+            <div class="account-row">
+              <div class="account-row-icon"><i class="fa-solid fa-bullhorn"></i></div>
+              <div><strong>Campaign Configuration</strong><small>Set up according to your selected platforms</small></div>
+            </div>
+
+            <div class="account-row">
+              <div class="account-row-icon"><i class="fa-solid fa-user-gear"></i></div>
+              <div><strong>Initial Management by Rigel</strong><small>Campaign setup and coordination</small></div>
+            </div>
+
+            <div class="account-row">
+              <div class="account-row-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div><strong>Customer Handover</strong><small>Option to manage your account yourself later</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="account-copy">
+          <span class="eyebrow">Your Account. Your Control.</span>
+          <h2>Dedicated Advertising Accounts for Your Business.</h2>
+          <p>
+            For platforms such as Meta and Google, Rigel creates dedicated
+            advertising accounts for your business. These are organised
+            around your business rather than placing your campaigns under
+            a shared customer account.
+          </p>
+
+          <div class="account-benefits">
+            <div class="account-benefit"><i class="fa-solid fa-check-circle"></i><span>Rigel creates dedicated advertising accounts for the selected platforms.</span></div>
+            <div class="account-benefit"><i class="fa-solid fa-check-circle"></i><span>Rigel initially handles campaign setup and management.</span></div>
+            <div class="account-benefit"><i class="fa-solid fa-check-circle"></i><span>You can fund your advertising account directly or discuss having Rigel handle the funding process.</span></div>
+            <div class="account-benefit"><i class="fa-solid fa-check-circle"></i><span>You can take over account management yourself later, or discuss continued management with Rigel.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE ACCOUNT EXPLANATION -->
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Marketplace & Quick Commerce</span>
+          <h2>Your Seller Account. Our Marketing Support.</h2>
+          <p>Marketplace and quick-commerce advertising works differently from social media advertising. Campaigns are carried out through your business's own seller account.</p>
+        </div>
+
+        <div class="marketplace-info">
+          <article class="marketplace-card">
+            <div class="marketplace-card-icon"><i class="fa-solid fa-store"></i></div>
+            <h3>Already Have a Seller Account?</h3>
+            <p>If your business already has a seller account on the selected marketplace, Rigel can work with that account to support your promotional and advertising requirements.</p>
+          </article>
+
+          <article class="marketplace-card">
+            <div class="marketplace-card-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
+            <h3>Need a Seller Account?</h3>
+            <p>Rigel can register your business on supported marketplaces through its separate e-commerce seller registration service. Account registration is not included in the ₹1,999 marketing package.</p>
+            <a href="seller.html">Explore Seller Registration <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO ADD-ON -->
+
+    <section class="section">
+      <div class="container">
+        <div class="seo-card">
+          <div>
+            <span class="eyebrow">Optional Add-on</span>
+            <h2>Want to Improve Your Organic Search Visibility?</h2>
+            <p>
+              Paid advertising helps you reach audiences through campaigns.
+              Search Engine Optimization focuses on improving your website's
+              organic visibility in search results. Add SEO to your marketing
+              requirements with a scope and quotation based on your business.
+            </p>
+            <span class="seo-tag">Custom pricing based on requirements</span>
+          </div>
+
+          <a class="btn btn-outline" href="contactus.html">Enquire About SEO <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How It Works</span>
+          <h2>Getting Started Is Simple.</h2>
+          <p>From selecting your platforms to launching your campaigns, Rigel helps organise the process.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Choose Your Package</h3>
+            <p>Start with the ₹1,999 package and share your business and marketing requirements.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Select Your Platforms</h3>
+            <p>Decide which platforms to target and how to distribute your advertising allocation.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Setup & Creation</h3>
+            <p>Rigel prepares your creatives, arranges the required advertising account setup and configures your campaigns.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">04</div>
+            <h3>Launch Your Campaign</h3>
+            <p>Your campaign is launched according to the agreed budget, schedule and platform requirements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM REQUIREMENTS -->
+
+    <section class="section custom-section">
+      <div class="container">
+        <div class="custom-card">
+          <div>
+            <span class="eyebrow">Need Something More?</span>
+            <h2>A Marketing Plan Built Around Your Business.</h2>
+            <p>
+              Need additional posters, more reels, ongoing account management,
+              a dedicated manager for your brand or a comprehensive SEO and
+              advertising strategy? Discuss your requirements with Rigel.
+              We can prepare a custom quotation and arrange a dedicated
+              manager for your Rigel-managed brand presence.
+            </p>
+          </div>
+
+          <a class="btn btn-primary" href="contactus.html">Request a Custom Quote <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2>Things You May Want to Know.</h2>
+          <p>A few details about the package, advertising accounts and available services.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What does the ₹1,999 package include?</summary>
+            <div class="faq-answer">
+              The one-time package includes ₹999 in Rigel service charges and
+              ₹1,000 in advertising allocation. It includes one professionally
+              designed poster, one promotional reel, dedicated advertising
+              account creation for selected advertising platforms, campaign
+              setup and initial management by Rigel.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which platforms can I choose?</summary>
+            <div class="faq-answer">
+              You can choose from the supported social and community, search
+              and AI advertising, e-commerce marketplace and quick-commerce
+              platforms displayed on this page. Your selection can be based
+              on your business requirements.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use the ₹1,000 advertising allocation across different platforms?</summary>
+            <div class="faq-answer">
+              Yes. You can use the allocation on one selected platform or
+              distribute it across multiple supported platforms. The
+              allocation can be planned according to your preferences and
+              the applicable platform requirements.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I decide my daily advertising spend and campaign duration?</summary>
+            <div class="faq-answer">
+              Yes. You can specify your preferred daily spending pace and
+              campaign duration. For example, you may prefer a shorter
+              campaign with higher daily spending or a longer campaign
+              with lower daily spending. Actual minimum budgets, schedules
+              and campaign settings depend on the selected platform.
+              The total package advertising allocation remains ₹1,000.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will Rigel create a separate advertising account for my business?</summary>
+            <div class="faq-answer">
+              Yes. For selected social and search advertising platforms,
+              Rigel creates dedicated advertising accounts for your
+              business as part of the package. Rigel initially handles
+              the account and campaign setup.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does advertising on marketplaces work?</summary>
+            <div class="faq-answer">
+              Marketplace and quick-commerce campaigns are carried out
+              through your own seller account. If you already have one,
+              Rigel can work with that account. If you need a new seller
+              account, Rigel can register it through its separate
+              seller-registration service.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Who funds the advertising account?</summary>
+            <div class="faq-answer">
+              You can fund your advertising account directly, or discuss
+              having Rigel handle the funding process using the advertising
+              allocation included in your package. The arrangement will
+              depend on the selected platform and account setup.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I manage my advertising account myself later?</summary>
+            <div class="faq-answer">
+              Yes. Rigel initially handles the setup and management.
+              You can take over account management yourself later.
+              You can also discuss continued management with Rigel
+              as a separately agreed service.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I request more than one poster and one reel?</summary>
+            <div class="faq-answer">
+              Yes. Additional posters, reels, creatives and extended
+              marketing requirements can be discussed through a
+              custom quotation.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is SEO included in the ₹1,999 package?</summary>
+            <div class="faq-answer">
+              No. SEO is an optional add-on and is quoted separately
+              according to your website and business requirements.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I get a dedicated manager for my brand?</summary>
+            <div class="faq-answer">
+              Yes. If you require ongoing marketing and account
+              management, Rigel can discuss a custom arrangement
+              that includes a dedicated manager for your brand's
+              digital presence.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Ready to Put Your Business Out There?</h2>
+        <p>Get your creative content, advertising accounts and campaigns organised with Rigel Enterprises.</p>
+
+        <div class="final-cta-actions">
+          <a class="btn btn-primary" href="payments/payment.html?service=Social%20Media%20Marketing&amount=1999">
+            Start Now — ₹1,999 <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a class="btn btn-outline" href="contactus.html">Have a Question?</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BACK TO TOP -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- FOOTER -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="gst.html">GST Registration</a></li>
+            <li><a href="msme.html">MSME Registration</a></li>
+            <li><a href="fssai.html">FSSAI License</a></li>
+            <li><a href="seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="listing.html">Product Listing</a></li>
+            <li><a href="pan.html">PAN Card Updation</a></li>
+            <li><a href="logo.html">Logo Designing</a></li>
+            <li><a href="smm.html" aria-current="page">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>B-50, Mundka, Delhi 110041</span></li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>96/240, Neelwal, Delhi 110041</span></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919911376325">+91 99113 76325</a></li>
+
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span><strong>Sales</strong><a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a></span>
+            </li>
+
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span><strong>General enquiries</strong><a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a></span>
+            </li>
+
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span><strong>Support</strong><a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // BACK TO TOP: show after 30% scrolling on mobile/tablet only.
+
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage = scrollableHeight > 0
+        ? window.scrollY / scrollableHeight
+        : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+
+
+    // INFINITE PLATFORM CAROUSELS
+
+    const carouselTimers = new Map();
+    const carouselStates = new Map();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function getCardStep(track) {
+      const card = track.querySelector(".platform-card");
+      if (!card) return 0;
+
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap) || 0;
+
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function getOriginalWidth(track, originalCount) {
+      const cards = Array.from(track.children).slice(0, originalCount);
+
+      if (!cards.length) return 0;
+
+      const first = cards[0].getBoundingClientRect();
+      const last = cards[cards.length - 1].getBoundingClientRect();
+
+      return last.right - first.left +
+        (parseFloat(getComputedStyle(track).columnGap) || 0);
+    }
+
+    function normaliseCarouselPosition(track) {
+      const state = carouselStates.get(track);
+      if (!state || !state.originalWidth) return;
+
+      // When the duplicate sequence is reached, jump back to the
+      // matching position in the original sequence without animation.
+
+      if (track.scrollLeft >= state.originalWidth) {
+        track.scrollLeft -= state.originalWidth;
+      }
+
+      // Allow the previous arrow to wrap around to the duplicate set.
+      if (track.scrollLeft <= 1 && state.wrapFromLeft) {
+        track.scrollLeft = state.originalWidth;
+        state.wrapFromLeft = false;
+      }
+    }
+
+    function moveCarousel(track, direction, smooth = true) {
+      const state = carouselStates.get(track);
+      if (!state) return;
+
+      const step = getCardStep(track);
+      if (!step) return;
+
+      const current = track.scrollLeft;
+      const maxOriginal = state.originalWidth;
+
+      if (direction > 0 && current + step >= maxOriginal) {
+        // Move to the matching duplicate card, then normalise.
+        track.scrollTo({
+          left: maxOriginal + (current + step - maxOriginal),
+          behavior: smooth && !reducedMotion.matches ? "smooth" : "instant"
+        });
+
+        if (!smooth || reducedMotion.matches) {
+          normaliseCarouselPosition(track);
+        }
+        return;
+      }
+
+      if (direction < 0 && current <= 1) {
+        // Start from the matching position at the end of the duplicate set.
+        track.scrollLeft = maxOriginal;
+        track.scrollTo({
+          left: Math.max(0, maxOriginal - step),
+          behavior: smooth && !reducedMotion.matches ? "smooth" : "instant"
+        });
+        return;
+      }
+
+      track.scrollBy({
+        left: direction * step,
+        behavior: smooth && !reducedMotion.matches ? "smooth" : "instant"
+      });
+    }
+
+    function stopCarouselTimer(track) {
+      const timer = carouselTimers.get(track);
+      if (timer) clearInterval(timer);
+      carouselTimers.delete(track);
+    }
+
+    function startCarouselTimer(track) {
+      stopCarouselTimer(track);
+
+      if (reducedMotion.matches) return;
+
+      const timer = setInterval(() => {
+        if (document.hidden) return;
+        if (track.matches(":hover") || track.contains(document.activeElement)) return;
+
+        moveCarousel(track, 1, true);
+      }, 2800);
+
+      carouselTimers.set(track, timer);
+    }
+
+    function initialiseCarousel(track) {
+      if (track.dataset.initialised === "true") return;
+
+      const originals = Array.from(track.children);
+      const originalCount = originals.length;
+
+      if (!originalCount) return;
+
+      // Duplicate the cards to create a continuous sequence.
+      originals.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("img").forEach(img => {
+          img.alt = "";
+          img.setAttribute("loading", "lazy");
+        });
+        track.appendChild(clone);
+      });
+
+      track.dataset.initialised = "true";
+
+      const state = {
+        originalCount,
+        originalWidth: 0
+      };
+
+      carouselStates.set(track, state);
+
+      // Measure after the browser has laid out the duplicated cards.
+      requestAnimationFrame(() => {
+        state.originalWidth = getOriginalWidth(track, originalCount);
+        track.scrollLeft = 0;
+        startCarouselTimer(track);
+      });
+
+      // Normalise after scrolling through the duplicated sequence.
+      track.addEventListener("scroll", () => {
+        normaliseCarouselPosition(track);
+      }, { passive: true });
+
+      // Pause autoplay while the visitor interacts with a carousel.
+      track.addEventListener("pointerenter", () => stopCarouselTimer(track));
+      track.addEventListener("pointerleave", () => startCarouselTimer(track));
+      track.addEventListener("focusin", () => stopCarouselTimer(track));
+      track.addEventListener("focusout", () => {
+        setTimeout(() => {
+          if (!track.contains(document.activeElement)) {
+            startCarouselTimer(track);
+          }
+        }, 100);
+      });
+
+      // Touch interaction also pauses automatic movement briefly.
+      track.addEventListener("touchstart", () => stopCarouselTimer(track), { passive: true });
+      track.addEventListener("touchend", () => startCarouselTimer(track), { passive: true });
+    }
+
+    document.querySelectorAll(".platform-track").forEach(initialiseCarousel);
+
+    // Arrow controls remain available on all screen sizes.
+
+    document.querySelectorAll(".carousel-arrow").forEach(button => {
+      button.addEventListener("click", () => {
+        const carouselId = button.dataset.carousel;
+        const direction = Number(button.dataset.direction);
+        const track = document.getElementById("carousel-" + carouselId);
+
+        if (!track) return;
+
+        stopCarouselTimer(track);
+        moveCarousel(track, direction, true);
+
+        // Resume automatic movement after manual interaction.
+        setTimeout(() => startCarouselTimer(track), 5000);
+      });
+    });
+
+    // Recalculate carousel dimensions after viewport changes.
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".platform-track").forEach(track => {
+        const state = carouselStates.get(track);
+        if (!state) return;
+
+        state.originalWidth = getOriginalWidth(track, state.originalCount);
+        normaliseCarouselPosition(track);
+      });
+    });
+
+    // Do not autoplay when the visitor requests reduced motion.
+
+    reducedMotion.addEventListener?.("change", () => {
+      document.querySelectorAll(".platform-track").forEach(track => {
+        if (reducedMotion.matches) {
+          stopCarouselTimer(track);
+        } else {
+          startCarouselTimer(track);
+        }
+      });
+    });
+
+    // Stop timers when the page is hidden; resume when it becomes visible.
+
+    document.addEventListener("visibilitychange", () => {
+      document.querySelectorAll(".platform-track").forEach(track => {
+        if (document.hidden) {
+          stopCarouselTimer(track);
+        } else {
+          startCarouselTimer(track);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
