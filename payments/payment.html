@@ -1334,20 +1334,24 @@
     /*
       FIXED SERVICE PRICES
 
-      These prices are used whenever the URL does NOT
-      contain the "var" parameter.
-
-      The amount in the URL is ignored for fixed-price
-      services. Add or update service prices here.
+      Each service lists the amounts that are approved for it.
+      The amount in the URL must match one of these values.
+      Product Listing has no fixed prices: it only accepts a
+      calculated amount sent together with the "var" parameter.
     */
 
     const FIXED_PRICES = {
-      "gst": 999,
-      "msme": 199,
-      "fssai": 249,
-      "company-registration": 799,
-      "social-media-marketing": 1999,
-      "logo-making": 799
+      "gst": [999],
+      "msme": [199],
+      "fssai": [299, 5599, 8499],
+      "social-media-marketing": [1999],
+      "pan-card-related": [149, 249],
+      "logo-making": [1799],
+      "e-commerce-seller-registration": [
+        199, 398, 399, 597, 598, 796, 797,
+        799, 995, 996, 998, 1194, 1195, 1197, 1393
+      ],
+      "product-listing": []
     };
 
     const splash = document.getElementById("payment-splash");
@@ -1732,52 +1736,54 @@
           throw new Error("Invalid service name.");
         }
 
-        /*
-          VARIABLE PRICE MODE
-
-          When the URL contains "var", use the amount
-          supplied in the URL without applying a
-          service price list or upper/lower limit.
-
-          Decimal values are supported up to two
-          decimal places for INR.
-        */
-
         const isVariablePayment = params.has("var");
 
         let amount;
 
-        if (isVariablePayment) {
+        if (serviceSlug === "product-listing") {
 
-          if (!amountValue) {
-            throw new Error("Missing variable payment amount.");
+          // Product Listing always uses its calculated variable amount.
+          if (!isVariablePayment) {
+            throw new Error("Product Listing requires a calculated payment amount.");
           }
 
-          if (!/^\d+(?:\.\d{1,2})?$/.test(amountValue)) {
-            throw new Error("Invalid variable payment amount.");
+          if (
+            !amountValue ||
+            !/^\d+(?:\.\d{1,2})?$/.test(amountValue)
+          ) {
+            throw new Error("Invalid Product Listing payment amount.");
           }
 
           amount = Number(amountValue);
 
           if (!Number.isFinite(amount) || amount <= 0) {
-            throw new Error("Invalid variable payment amount.");
+            throw new Error("Invalid Product Listing payment amount.");
           }
 
         } else {
 
-          /*
-            FIXED PRICE MODE
-
-            Ignore the amount supplied in the URL.
-            Always use the configured price for
-            the selected service.
-          */
-
-          if (!Object.prototype.hasOwnProperty.call(FIXED_PRICES, serviceSlug)) {
-            throw new Error("No fixed price is configured for this service.");
+          // All other services must use an approved fixed amount.
+          if (isVariablePayment) {
+            throw new Error("Variable payment is not allowed for this service.");
           }
 
-          amount = FIXED_PRICES[serviceSlug];
+          if (
+            !Object.prototype.hasOwnProperty.call(FIXED_PRICES, serviceSlug)
+          ) {
+            throw new Error("No approved price is configured for this service.");
+          }
+
+          const approvedAmounts = FIXED_PRICES[serviceSlug];
+
+          if (!approvedAmounts.includes(Number(amountValue))) {
+            throw new Error("This amount is not approved for the selected service.");
+          }
+
+          amount = approvedAmounts[0];
+
+          if (approvedAmounts.length > 1) {
+            amount = Number(amountValue);
+          }
 
         }
 
