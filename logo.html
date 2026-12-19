@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Logo Designing | Rigel Enterprises</title>
+  <meta name="description" content="Create a distinctive logo for your business with Rigel Enterprises. Get one original logo concept, unlimited revisions, multiple file formats and editable source files, starting at ₹1,799.">
+  <meta name="theme-color" content="#172b4d">
+
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #fff;
+      --text: #263238;
+      --muted: #667085;
+      --border: #e5e7eb;
+      --radius: 18px;
+      --shadow: 0 12px 35px rgba(23,43,77,.09);
+      --content-width: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; }
+    a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    /* ================= HEADER ================= */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      display: block;
+      width: auto;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-menu a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      color: var(--red);
+    }
+
+    .site-menu a.nav-cta {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-menu a.nav-cta:hover {
+      background: var(--red-dark);
+      color: #fff;
+    }
+
+    .site-menu a:focus-visible,
+    .site-logo:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 52px;
+      padding: 13px 23px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 9px 20px rgba(229,57,53,.2);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.45);
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 96px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(229,57,53,.08), transparent 26%),
+        radial-gradient(circle at 10% 90%, rgba(38,62,99,.06), transparent 30%),
+        #fbfcfe;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(23,43,77,.07);
+      border-radius: 50%;
+      top: -250px;
+      right: -120px;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 21px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(43px, 5.4vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -3.5px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      position: relative;
+      display: inline-block;
+      color: var(--red);
+    }
+
+    .hero-description {
+      max-width: 520px;
+      margin: 25px 0 30px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .hero .btn-outline {
+      border-color: #d5dbe5;
+      color: var(--navy);
+    }
+
+    .hero .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 27px;
+      color: #667085;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-note i { color: #26966b; }
+
+    /* Creative logo composition */
+
+    .creative-stage {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-board {
+      position: relative;
+      width: min(100%, 470px);
+      min-height: 370px;
+      overflow: hidden;
+      border: 1px solid rgba(23,43,77,.08);
+      border-radius: 25px;
+      background:
+        linear-gradient(rgba(23,43,77,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,43,77,.035) 1px, transparent 1px),
+        #fff;
+      background-size: 25px 25px;
+      box-shadow: 0 25px 65px rgba(23,43,77,.12);
+    }
+
+    .stage-label {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      color: #8b95a7;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .main-mark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 190px;
+      height: 190px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%,-50%) rotate(-8deg);
+    }
+
+    .mark-shape {
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      border: 20px solid var(--navy);
+      border-right-color: var(--red);
+      border-radius: 38px;
+      transform: rotate(45deg);
+    }
+
+    .mark-cut {
+      position: absolute;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: #fff;
+      z-index: 1;
+    }
+
+    .mark-dot {
+      position: absolute;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red);
+      transform: translate(48px,-48px);
+    }
+
+    .stage-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 43px;
+      text-align: center;
+      color: var(--navy);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 23px;
+      text-align: center;
+      color: #8993a3;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .floating-shape {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 65px;
+      height: 65px;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(23,43,77,.13);
+      color: var(--red);
+      font-size: 23px;
+    }
+
+    .shape-one { top: 26px; right: 25px; transform: rotate(12deg); }
+    .shape-two { bottom: 42px; left: -18px; transform: rotate(-12deg); color: var(--navy); }
+    .shape-three {
+      top: 110px;
+      left: -25px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 17px;
+      color: #d59b27;
+    }
+
+    .stage-sticker {
+      position: absolute;
+      right: -12px;
+      bottom: 12px;
+      padding: 12px 17px;
+      border-radius: 12px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(229,57,53,.22);
+      transform: rotate(-4deg);
+    }
+
+    /* ================= TRUST STRIP ================= */
+
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-height: 92px;
+      padding: 15px;
+      border-right: 1px solid var(--border);
+    }
+
+    .trust-item:last-child { border-right: 0; }
+
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      border-radius: 13px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 17px;
+    }
+
+    .trust-item:nth-child(2) .trust-icon {
+      background: #edf2fa;
+      color: var(--navy);
+    }
+
+    .trust-item:nth-child(3) .trust-icon {
+      background: #fff7e7;
+      color: #b98520;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .trust-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* ================= INTRO ================= */
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow { justify-content: center; }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(30px,4vw,45px);
+      line-height: 1.18;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      max-width: 590px;
+      margin: 17px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .value-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 240px;
+      padding: 29px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .value-number {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      color: #eef0f4;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .value-icon {
+      display: grid;
+      place-items: center;
+      width: 53px;
+      height: 53px;
+      margin-bottom: 23px;
+      border-radius: 15px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 21px;
+    }
+
+    .value-card:nth-child(2) .value-icon {
+      background: #edf2fa;
+      color: var(--navy);
+    }
+
+    .value-card:nth-child(3) .value-icon {
+      background: #fff7e7;
+      color: #b98520;
+    }
+
+    .value-card h3 {
+      position: relative;
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .value-card p {
+      position: relative;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* ================= PACKAGE ================= */
+
+    .package-section {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      background: #f5f7fb;
+    }
+
+    .package-section::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(23,43,77,.07);
+      border-radius: 50%;
+      top: -230px;
+      left: -180px;
+    }
+
+    .package-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 25px;
+      background: #fff;
+      box-shadow: 0 25px 65px rgba(23,43,77,.11);
+    }
+
+    .package-price-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px 43px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .package-price-panel::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -130px;
+      bottom: -125px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(255,255,255,.025),
+                  0 0 0 50px rgba(255,255,255,.025);
+    }
+
+    .package-label {
+      position: relative;
+      z-index: 1;
+      color: #ffaaa6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .package-price-panel h3 {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 4px;
+      font-size: 27px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .package-price {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      font-size: clamp(42px,5vw,58px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .package-price small {
+      display: block;
+      margin-top: 9px;
+      color: rgba(255,255,255,.68);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .package-price-panel p {
+      position: relative;
+      z-index: 1;
+      max-width: 290px;
+      margin: 25px 0 0;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .package-details { padding: 48px 48px 42px; }
+
+    .package-details h3 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .package-intro {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .included-list {
+      display: grid;
+      gap: 17px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .included-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #3c4658;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .included-list i {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #e9f7f0;
+      color: #21865e;
+      font-size: 11px;
+    }
+
+    .source-note {
+      margin-top: 24px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: #f5f7fb;
+      color: #566075;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .source-note strong { color: var(--navy); }
+
+    .package-action { margin-top: 27px; }
+
+    .package-action .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .package-footnote {
+      margin: 13px 0 0;
+      color: #8993a3;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    /* ================= FILE FORMATS ================= */
+
+    .formats-section { background: #fff; }
+
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+    }
+
+    .format-card {
+      padding: 25px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      text-align: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .format-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd3e0;
+    }
+
+    .format-icon {
+      display: grid;
+      place-items: center;
+      width: 53px;
+      height: 53px;
+      margin: 0 auto 15px;
+      border-radius: 15px;
+      background: #edf2fa;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .format-card:nth-child(2) .format-icon {
+      background: #fff0ef;
+      color: var(--red);
+    }
+
+    .format-card:nth-child(3) .format-icon {
+      background: #edf8f3;
+      color: #24845e;
+    }
+
+    .format-card:nth-child(4) .format-icon {
+      background: #fff7e7;
+      color: #b98520;
+    }
+
+    .format-card h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .format-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .formats-note {
+      max-width: 650px;
+      margin: 27px auto 0;
+      padding: 16px 20px;
+      border: 1px dashed #d8deea;
+      border-radius: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .formats-note strong { color: var(--navy); }
+
+    /* ================= PROCESS ================= */
+
+    .process-section {
+      background: #fbfcfe;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+    }
+
+    .process-card {
+      position: relative;
+      padding: 30px 27px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .process-step {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 22px;
+      border-radius: 13px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .process-card:nth-child(2) .process-step { background: var(--red); }
+    .process-card:nth-child(3) .process-step { background: #b98520; }
+
+    .process-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* ================= REVISION NOTE ================= */
+
+    .revision-banner {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 27px 31px;
+      border: 1px solid #f3d3d1;
+      border-radius: 17px;
+      background: #fff8f7;
+    }
+
+    .revision-icon {
+      display: grid;
+      place-items: center;
+      width: 57px;
+      height: 57px;
+      flex: 0 0 57px;
+      border-radius: 16px;
+      background: #ffe9e7;
+      color: var(--red);
+      font-size: 23px;
+    }
+
+    .revision-banner h3 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .revision-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* ================= CTA ================= */
+
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+      padding: 78px 0;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .cta-section::before,
+    .cta-section::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cta-section::before {
+      width: 370px;
+      height: 370px;
+      top: -240px;
+      right: 10%;
+    }
+
+    .cta-section::after {
+      width: 250px;
+      height: 250px;
+      bottom: -190px;
+      left: 8%;
+    }
+
+    .cta-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .cta-content { max-width: 650px; }
+
+    .cta-content span {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #ffaaa6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .cta-content h2 {
+      margin: 0;
+      font-size: clamp(28px,4vw,42px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      font-weight: 800;
+    }
+
+    .cta-content p {
+      max-width: 550px;
+      margin: 14px 0 0;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ================= FOOTER ================= */
+
+    .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      text-align: left;
+    }
+
+    .rg-footer *,
+    .rg-footer *::before,
+    .rg-footer *::after { box-sizing: border-box; }
+
+    .rg-footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .rg-footer-brand {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .rg-footer-about {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rg-footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rg-footer ul { margin: 0; padding: 0; list-style: none; }
+
+    .rg-footer li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rg-footer a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .rg-footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rg-footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .rg-soon {
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .rg-contact li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.82);
+    }
+
+    .rg-contact i {
+      flex: none;
+      width: 16px;
+      margin-top: 4px;
+      color: var(--rg-red-soft);
+      text-align: center;
+    }
+
+    .rg-contact strong {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .rg-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+
+    /* ================= BACK TO TOP ================= */
+
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 960px) {
+      .site-menu { gap: 18px; }
+      .rg-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px 30px;
+      }
+      .hero-grid { gap: 30px; }
+      .creative-stage { min-height: 390px; }
+      .stage-board { min-height: 340px; }
+      .package-details { padding: 40px 34px; }
+      .package-price-panel { padding: 40px 32px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+
+      .site-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--border);
+        background: white;
+        box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open {
+        display: flex;
+      }
+
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+
+      .site-menu a {
+        display: block;
+        padding: 13px 4px;
+        font-size: 15px;
+      }
+
+      .site-menu a.nav-cta {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .hero { padding: 65px 0 70px; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero-copy { text-align: center; }
+      .hero .eyebrow { justify-content: center; }
+      .hero h1 { margin-inline: auto; }
+      .hero-description { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-note { justify-content: center; }
+
+      .creative-stage {
+        width: min(100%,500px);
+        min-height: 370px;
+        margin-inline: auto;
+      }
+
+      .stage-board { min-height: 340px; }
+
+      .section { padding: 75px 0; }
+      .package-section { padding: 75px 0; }
+
+      .value-grid { grid-template-columns: 1fr 1fr; }
+      .value-card:last-child { grid-column: 1 / -1; }
+
+      .package-card { grid-template-columns: 1fr; }
+      .package-price-panel { padding: 38px; }
+      .package-price-panel p { max-width: 450px; }
+      .package-details { padding: 38px; }
+
+      .formats-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta-actions { width: 100%; }
+      .cta-actions .btn { flex: 1; }
+
+      .back-to-top { display: grid; }
+    }
+
+    @media (max-width: 560px) {
+      .container,
+      .site-nav { width: min(100% - 32px, var(--content-width)); }
+
+      .hero { padding: 53px 0 60px; }
+
+      .hero h1 {
+        font-size: clamp(39px,11vw,53px);
+        letter-spacing: -2.5px;
+      }
+
+      .hero-description { font-size: 14px; }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn { width: 100%; }
+
+      .creative-stage { min-height: 330px; }
+      .stage-board { min-height: 300px; }
+      .main-mark { transform: translate(-50%,-50%) scale(.82) rotate(-8deg); }
+      .stage-word { font-size: 22px; }
+
+      .shape-one { right: 12px; }
+      .shape-two { left: -8px; }
+      .shape-three { left: -5px; }
+      .stage-sticker { right: -4px; }
+
+      .trust-grid { grid-template-columns: 1fr; }
+
+      .trust-item {
+        justify-content: flex-start;
+        min-height: 76px;
+        padding: 13px 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .trust-item:last-child { border-bottom: 0; }
+
+      .section { padding: 65px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .section-heading h2 { font-size: 32px; }
+
+      .value-grid { grid-template-columns: 1fr; }
+      .value-card:last-child { grid-column: auto; }
+
+      .package-section { padding: 65px 0; }
+      .package-price-panel { padding: 33px 27px; }
+      .package-details { padding: 31px 25px; }
+
+      .formats-grid { gap: 10px; }
+      .format-card { padding: 20px 12px; }
+
+      .revision-banner {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 21px;
+      }
+
+      .revision-icon {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        font-size: 18px;
+      }
+
+      .cta-section { padding: 62px 0; }
+
+      .cta-actions {
+        flex-direction: column;
+      }
+
+      .cta-actions .btn { width: 100%; }
+
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+
+    @media (min-width: 769px) {
+      .back-to-top { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <span class="eyebrow">Logo designing by Rigel</span>
+
+          <h1>
+            Your Brand Deserves a
+            <span>Signature.</span>
+          </h1>
+
+          <p class="hero-description">
+            A great logo does more than look good. It gives your business
+            an identity people can recognise and remember. Let's create
+            something that represents your brand.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#package" class="btn">
+              Explore Logo Package
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+            <a href="contactus.html" class="btn btn-outline">
+              Talk to Our Team
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <i class="fa-solid fa-circle-check"></i>
+            One concept. Unlimited revisions. Editable source files.
+          </div>
+        </div>
+
+        <!-- Decorative logo-design illustration made with CSS -->
+        <div class="creative-stage" aria-label="Abstract logo design illustration" role="img">
+          <div class="stage-board">
+            <span class="stage-label">IDENTITY / CONCEPT 01</span>
+
+            <div class="main-mark">
+              <div class="mark-shape"></div>
+              <div class="mark-cut"></div>
+              <div class="mark-dot"></div>
+            </div>
+
+            <div class="stage-word">YOUR BRAND</div>
+            <div class="stage-caption">IDEAS INTO IDENTITY</div>
+          </div>
+
+          <div class="floating-shape shape-one">
+            <i class="fa-solid fa-pen-nib"></i>
+          </div>
+
+          <div class="floating-shape shape-two">
+            <i class="fa-solid fa-bezier-curve"></i>
+          </div>
+
+          <div class="floating-shape shape-three">
+            <i class="fa-solid fa-star"></i>
+          </div>
+
+          <div class="stage-sticker">MADE TO BE REMEMBERED</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= HIGHLIGHTS ================= -->
+
+    <section class="trust-strip" aria-label="Logo design highlights">
+      <div class="container trust-grid">
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div>
+            <strong>Original Concept</strong>
+            <span>Designed for your brand</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <div>
+            <strong>Unlimited Revisions</strong>
+            <span>Refine your selected concept</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
+          <div>
+            <strong>Editable Source Files</strong>
+            <span>Your original design files included</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= WHY A GOOD LOGO ================= -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">More than just a symbol</span>
+          <h2>Make Your First Impression Count.</h2>
+          <p>
+            Your logo is often one of the first things people notice about
+            your business. It should reflect your identity, communicate
+            your personality and make your brand recognisable.
+          </p>
+        </div>
+
+        <div class="value-grid">
+
+          <article class="value-card">
+            <span class="value-number">01</span>
+            <div class="value-icon"><i class="fa-solid fa-fingerprint"></i></div>
+            <h3>A Distinct Identity</h3>
+            <p>
+              Give your business a visual identity that helps it stand
+              apart and become recognisable.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">02</span>
+            <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+            <h3>A Professional Image</h3>
+            <p>
+              Present your business with a consistent and polished
+              appearance across customer touchpoints.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">03</span>
+            <div class="value-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Ready for Your Brand</h3>
+            <p>
+              Use your logo across websites, social media, marketing
+              materials and other business platforms.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING PACKAGE ================= -->
+
+    <section class="package-section" id="package">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Simple and straightforward</span>
+          <h2>Everything You Need to Own Your Logo.</h2>
+          <p>
+            One original concept, refined through revisions, with
+            the final files and editable source file included.
+          </p>
+        </div>
+
+        <div class="package-card">
+
+          <div class="package-price-panel">
+            <span class="package-label">Professional logo design</span>
+
+            <h3>Give Your Brand<br>Its Own Identity.</h3>
+
+            <div class="package-price">
+              ₹1,799
+              <small>Starting price</small>
+            </div>
+
+            <p>
+              A complete logo-design package with an original concept,
+              unlimited revisions and your editable design file.
+            </p>
+          </div>
+
+          <div class="package-details">
+            <h3>What's Included?</h3>
+            <p class="package-intro">
+              Everything included in your logo-design package.
+            </p>
+
+            <ul class="included-list">
+              <li>
+                <i class="fa-solid fa-check"></i>
+                <span><strong>One Original Logo Concept</strong><br>
+                A concept created for your business identity.</span>
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                <span><strong>Unlimited Revisions</strong><br>
+                Multiple rounds of refinements to your selected concept.</span>
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                <span><strong>Multiple File Formats</strong><br>
+                Final logo files in PNG, JPG and SVG. PDF is also available.</span>
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                <span><strong>Editable Source File</strong><br>
+                Original Adobe Illustrator (.AI) or Photoshop (.PSD) file, according to your chosen software.</span>
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                <span><strong>Original Design Files</strong><br>
+                Receive the editable working file used to create your logo.</span>
+              </li>
+            </ul>
+
+            <div class="source-note">
+              <strong>Your source file, your choice.</strong>
+              Prefer Adobe Illustrator or Photoshop? The editable source
+              file will be provided in the selected software's format.
+            </div>
+
+            <div class="package-action">
+              <a href="contactus.html" class="btn">
+                Get Started
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <p class="package-footnote">
+              ₹1,799 is the starting price. Final pricing may depend on
+              the specific design requirements.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FILE FORMATS ================= -->
+
+    <section class="section formats-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Your logo, ready to use</span>
+          <h2>Files for Every Platform.</h2>
+          <p>
+            Get your final logo in commonly used formats, along with
+            the editable source file for future design work.
+          </p>
+        </div>
+
+        <div class="formats-grid">
+
+          <article class="format-card">
+            <div class="format-icon">PNG</div>
+            <h3>PNG</h3>
+            <p>Convenient for digital use.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-icon">JPG</div>
+            <h3>JPG</h3>
+            <p>Useful for everyday applications.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-icon">SVG</div>
+            <h3>SVG</h3>
+            <p>Scalable vector format.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <h3>PDF</h3>
+            <p>PDF version available.</p>
+          </article>
+
+        </div>
+
+        <div class="formats-note">
+          <strong>Editable files are included too.</strong>
+          Receive the original <strong>.AI</strong> file if your logo is
+          designed in Adobe Illustrator, or the <strong>.PSD</strong>
+          file if it is designed in Adobe Photoshop, according to your preference.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="section process-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">The design journey</span>
+          <h2>From Your Idea to Your Identity.</h2>
+          <p>
+            A straightforward process that takes your requirements
+            and turns them into a logo for your business.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="process-step">01</div>
+            <h3>Share Your Requirements</h3>
+            <p>
+              Tell us about your business, preferred style, colours
+              and the kind of identity you want to create.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-step">02</div>
+            <h3>Design & Refine</h3>
+            <p>
+              We create your original logo concept and refine it
+              through revisions based on your feedback.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-step">03</div>
+            <h3>Receive Your Files</h3>
+            <p>
+              Once the design is finalised, receive your logo in
+              the available formats along with the editable source file.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UNLIMITED REVISIONS ================= -->
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <div class="revision-banner">
+          <div class="revision-icon">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </div>
+
+          <div>
+            <h3>Unlimited Revisions. Your Concept, Refined.</h3>
+            <p>
+              We offer unlimited revisions to refine your selected logo
+              concept. The time required to deliver each revised version
+              may vary depending on the number and complexity of requested changes.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta-section">
+      <div class="container cta-inner">
+
+        <div class="cta-content">
+          <span>LET'S CREATE SOMETHING DISTINCTIVE</span>
+          <h2>Ready to Give Your Business a Face?</h2>
+          <p>
+            Tell us what your brand stands for. We'll work with your
+            ideas to create a logo that represents your business.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a href="#package" class="btn">
+            Start Now
+            <i class="fa-solid fa-arrow-up"></i>
+          </a>
+
+          <a href="contactus.html" class="btn btn-outline">
+            Contact Rigel
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BACK TO TOP ================= -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping
+            support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="gst.html">GST Registration</a></li>
+            <li><a href="msme.html">MSME Registration</a></li>
+            <li><a href="fssai.html">FSSAI License</a></li>
+            <li><a href="seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="listing.html">Product Listing</a></li>
+            <li><a href="pan.html">PAN Card Updation</a></li>
+            <li><a href="logo.html">Logo Designing</a></li>
+            <li><a href="smm.html">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>B-50, Mundka, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>96/240, Neelwal, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919911376325">+91 99113 76325</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>Sales</strong>
+                <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>General enquiries</strong>
+                <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>
+                <strong>Support</strong>
+                <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+
+  <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage = scrollableHeight > 0
+        ? window.scrollY / scrollableHeight
+        : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+
+  <title>PAN Card Correction & Reprint | Rigel Enterprises</title>
+  <meta name="description" content="Update or correct your existing PAN card details online with Rigel Enterprises. Choose a physical PAN card or e-PAN.">
+
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #fff;
+      --text: #263238;
+      --muted: #566075;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23, 43, 77, .08);
+      --content-width: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      display: block;
+      width: auto;
+      height: 48px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-menu a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      color: var(--red);
+    }
+
+    .site-menu a.nav-cta {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-menu a.nav-cta:hover {
+      background: var(--red-dark);
+      color: #fff;
+    }
+
+    .site-menu a:focus-visible,
+    .site-logo:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* GENERAL */
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 82px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(229,57,53,.09), transparent 28%),
+        linear-gradient(135deg, #fff 0%, #f4f6fa 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      margin-bottom: 22px;
+      border: 1px solid #f4d4d3;
+      border-radius: 30px;
+      background: #fff;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .hero-tag i {
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      color: var(--navy);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero-description {
+      max-width: 570px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 13px 23px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(229,57,53,.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 340px;
+    }
+
+    .pan-visual-card {
+      width: min(100%, 390px);
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(23,43,77,.13);
+      transform: rotate(2deg);
+    }
+
+    .pan-visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .pan-visual-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pan-visual-logo i {
+      color: var(--red);
+      font-size: 22px;
+    }
+
+    .pan-visual-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #edf5ff;
+      color: #28558d;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .pan-visual-symbol {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 34px;
+    }
+
+    .pan-visual-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 21px;
+      text-align: center;
+    }
+
+    .pan-visual-card > p {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .visual-lines {
+      display: grid;
+      gap: 12px;
+    }
+
+    .visual-line {
+      height: 9px;
+      border-radius: 10px;
+      background: #edf0f4;
+    }
+
+    .visual-line.short {
+      width: 65%;
+    }
+
+    .visual-line.medium {
+      width: 82%;
+    }
+
+    .visual-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 25px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #f0f8f2;
+      color: #287442;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .visual-check i {
+      font-size: 16px;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      padding: 23px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .trust-item i {
+      color: var(--red);
+      font-size: 19px;
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: var(--background);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 36px rgba(23,43,77,.12);
+    }
+
+    .service-card.featured {
+      border: 2px solid var(--navy);
+    }
+
+    .service-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 22px;
+    }
+
+    .service-card h3 {
+      min-height: 54px;
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .service-card p {
+      flex: 1;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .service-price {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 22px;
+      color: var(--navy);
+    }
+
+    .service-price strong {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .service-price span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .service-card .btn {
+      width: 100%;
+    }
+
+    .reprint-card {
+      justify-content: center;
+      min-height: 300px;
+      text-align: center;
+    }
+
+    .reprint-card .service-icon {
+      margin-inline: auto;
+    }
+
+    .reprint-card h3 {
+      min-height: auto;
+      margin-bottom: 18px;
+    }
+
+    .reprint-price {
+      margin: 0;
+      color: var(--navy);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    /* IMPORTANT INFORMATION */
+
+    .information-section {
+      background: #fff;
+    }
+
+    .information-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 45px;
+    }
+
+    .information-content h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(27px, 3vw, 35px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+    }
+
+    .information-content > p {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .benefit-list {
+      display: grid;
+      gap: 17px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .benefit-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 14px;
+    }
+
+    .benefit strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .benefit span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .notice-card {
+      padding: 30px;
+      border: 1px solid #f1d8d7;
+      border-radius: var(--radius);
+      background: #fff8f7;
+    }
+
+    .notice-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .notice-card h3 i {
+      color: var(--red);
+    }
+
+    .notice-card p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .notice-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* PROCESS */
+
+    .process-section {
+      background: #f1f4f8;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .process-number {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .process-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      padding: 75px 0;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .cta-content {
+      max-width: 650px;
+    }
+
+    .cta-content span {
+      display: block;
+      margin-bottom: 10px;
+      color: #ff8a85;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cta-content h2 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+    }
+
+    .cta-content p {
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .cta-section .btn {
+      flex: none;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .cta-section .btn:hover {
+      background: var(--red-dark);
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+    }
+
+    @media (min-width: 769px) {
+      .back-to-top {
+        display: none;
+      }
+    }
+
+    /* FOOTER */
+
+    .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+
+    .rg-footer *,
+    .rg-footer *::before,
+    .rg-footer *::after {
+      box-sizing: border-box;
+    }
+
+    .rg-footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .rg-footer-brand {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .rg-footer-about {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rg-footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rg-footer ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rg-footer li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rg-footer a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .rg-footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rg-footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .rg-soon {
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .rg-contact li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.82);
+    }
+
+    .rg-contact i {
+      flex: none;
+      width: 16px;
+      margin-top: 4px;
+      color: var(--rg-red-soft);
+      text-align: center;
+    }
+
+    .rg-contact strong {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .rg-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    .rg-footer-bottom a {
+      color: rgba(255,255,255,.75);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .rg-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px 30px;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .service-grid {
+        gap: 15px;
+      }
+
+      .service-card {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .site-menu {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html {
+        scroll-padding-top: 75px;
+      }
+
+      .site-nav {
+        min-height: 68px;
+      }
+
+      .site-logo img {
+        height: 43px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .site-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--border);
+        background: white;
+        box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open {
+        display: flex;
+      }
+
+      .site-menu li {
+        border-bottom: 1px solid #f0f1f3;
+      }
+
+      .site-menu li:last-child {
+        border-bottom: 0;
+      }
+
+      .site-menu a {
+        display: block;
+        padding: 13px 4px;
+        font-size: 15px;
+      }
+
+      .site-menu a.nav-cta {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .trust-item {
+        justify-content: flex-start;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .information-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .rg-footer {
+        padding-top: 44px;
+      }
+
+      .rg-footer-inner {
+        width: min(100% - 32px, 1160px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 32px, var(--content-width));
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+        letter-spacing: -1.8px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .pan-visual-card {
+        padding: 24px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 27px;
+      }
+
+      .service-card h3 {
+        min-height: auto;
+      }
+
+      .reprint-card {
+        min-height: 230px;
+      }
+
+      .notice-card {
+        padding: 23px;
+      }
+
+      .cta-section {
+        padding: 60px 0;
+      }
+
+      .cta-section .btn {
+        width: 100%;
+      }
+
+      .rg-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .rg-footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+          <div class="hero-tag">
+            <i class="fa-solid fa-id-card"></i>
+            PAN CARD SERVICES
+          </div>
+
+          <h1>
+            Update Your PAN Details.
+            <span>Stay Up to Date.</span>
+          </h1>
+
+          <p class="hero-description">
+            Need to correct or update your existing PAN card details?
+            Get your PAN information updated through an online paperless
+            application with Rigel Enterprises.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">
+              Update Yours
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="contactus.html" class="btn btn-secondary">
+              Contact Us
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+          <div class="pan-visual-card">
+
+            <div class="pan-visual-top">
+              <div class="pan-visual-logo">
+                <i class="fa-solid fa-id-card"></i>
+                PAN SERVICES
+              </div>
+              <span class="pan-visual-badge">ONLINE</span>
+            </div>
+
+            <div class="pan-visual-symbol">
+              <i class="fa-solid fa-address-card"></i>
+            </div>
+
+            <h3>PAN Card Updation</h3>
+            <p>Update your existing PAN details online.</p>
+
+            <div class="visual-lines">
+              <div class="visual-line"></div>
+              <div class="visual-line medium"></div>
+              <div class="visual-line short"></div>
+            </div>
+
+            <div class="visual-check">
+              <i class="fa-solid fa-circle-check"></i>
+              Paperless online application
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+
+        <div class="trust-item">
+          <i class="fa-solid fa-laptop"></i>
+          Online Applications
+        </div>
+
+        <div class="trust-item">
+          <i class="fa-solid fa-file-circle-check"></i>
+          Paperless Process
+        </div>
+
+        <div class="trust-item">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+          Transparent Pricing
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES AND PRICING -->
+
+    <section class="section services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">OUR PAN SERVICES</span>
+          <h2>Choose the Service You Need</h2>
+          <p>
+            Select the appropriate option for your existing PAN card.
+            Our listed prices include applicable government charges.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <!-- PHYSICAL PAN CARD CORRECTION -->
+
+          <article class="service-card featured">
+
+            <span class="service-label">
+              <i class="fa-solid fa-star"></i>
+              Physical PAN Card
+            </span>
+
+            <div class="service-icon">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+
+            <h3>Online PAN Correction with Physical Card</h3>
+
+            <p>
+              Correct or update your existing PAN details through an
+              online paperless application and receive a physical PAN card.
+            </p>
+
+            <div class="service-price">
+              <strong>₹249</strong>
+              <span>Inclusive of government fees</span>
+            </div>
+
+            <a href="contactus.html" class="btn btn-primary">
+              Get Started
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+          <!-- E-PAN CORRECTION -->
+
+          <article class="service-card">
+
+            <span class="service-label">
+              <i class="fa-solid fa-file-pdf"></i>
+              Digital PAN
+            </span>
+
+            <div class="service-icon">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <h3>Online PAN Correction with e-PAN Only</h3>
+
+            <p>
+              Correct or update your existing PAN details through an
+              online paperless application and receive your e-PAN digitally.
+            </p>
+
+            <div class="service-price">
+              <strong>₹149</strong>
+              <span>Inclusive of government fees</span>
+            </div>
+
+            <a href="contactus.html" class="btn btn-primary">
+              Get Started
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+          <!-- PHYSICAL CARD REPRINT -->
+
+          <!-- E-PAN CORRECTION -->
+
+          <article class="service-card">
+
+            <span class="service-label">
+              <i class="fa-solid fa-file-pdf"></i>
+              PAN Card Reprint
+            </span>
+
+            <div class="service-icon">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <h3>Physical PAN Card Reprint</h3>
+
+            <p>
+              Get a physical copy of your existing PAN card through an
+              online paperless application.
+            </p>
+
+            <div class="service-price">
+              <strong>₹149</strong>
+              <span>Inclusive of government fees</span>
+            </div>
+
+            <a href="contactus.html" class="btn btn-primary">
+              Get Started
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE INFORMATION -->
+
+    <section class="section information-section">
+      <div class="container information-grid">
+
+        <div class="information-content">
+
+          <span class="eyebrow">PAN CORRECTION</span>
+
+          <h2>Keep Your PAN Details Accurate</h2>
+
+          <p>
+            Your PAN is an important identification document used for
+            financial transactions, tax-related activities and other
+            official purposes. If your existing PAN contains incorrect
+            information, you can apply to have the details corrected.
+          </p>
+
+          <div class="benefit-list">
+
+            <div class="benefit">
+              <div class="benefit-icon">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div>
+                <strong>Name Correction</strong>
+                <span>Correct spelling or update your name details.</span>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="benefit-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div>
+                <strong>Date of Birth Correction</strong>
+                <span>Update incorrect date of birth information.</span>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="benefit-icon">
+                <i class="fa-solid fa-signature"></i>
+              </div>
+              <div>
+                <strong>Other PAN Detail Corrections</strong>
+                <span>Update other eligible details in your existing PAN record.</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="notice-card">
+
+          <h3>
+            <i class="fa-solid fa-circle-info"></i>
+            Important Information
+          </h3>
+
+          <p>
+            <strong>Existing PAN holders only:</strong>
+            These services are for correcting or updating an existing PAN.
+            We do not offer new PAN registration.
+          </p>
+
+          <p>
+            <strong>Online paperless applications:</strong>
+            Rigel Enterprises handles online paperless applications only.
+            We do not process physical or postal applications.
+          </p>
+
+          <p>
+            <strong>Choose your card format:</strong>
+            During correction, you can select a physical PAN card or
+            e-PAN only, depending on your requirement.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section process-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">SIMPLE PROCESS</span>
+          <h2>How It Works</h2>
+          <p>
+            A straightforward process to get your existing PAN details
+            corrected online.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="process-number">01</div>
+            <h3>Choose Your Service</h3>
+            <p>
+              Select the correction option that suits your requirement:
+              physical PAN card or e-PAN.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">02</div>
+            <h3>Share Your Details</h3>
+            <p>
+              Provide your existing PAN details and the information
+              required for the correction application.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">03</div>
+            <h3>Application Processing</h3>
+            <p>
+              The online paperless application is submitted for processing
+              through the applicable PAN service.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+  <div class="container cta-inner">
+
+    <div class="cta-content">
+      <span>NEED A PAN UPDATE?</span>
+      <h2>Let's Get Your PAN Details Updated.</h2>
+      <p>
+        Choose the PAN service you need and get started with
+        Rigel Enterprises.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#services" class="btn">
+        Start Now
+        <i class="fa-solid fa-arrow-up"></i>
+      </a>
+
+      <a href="contactus.html" class="btn btn-secondary">
+        Contact Rigel
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+  <!-- BACK TO TOP -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- FOOTER -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping
+            support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="gst.html">GST Registration</a></li>
+            <li><a href="msme.html">MSME Registration</a></li>
+            <li><a href="fssai.html">FSSAI License</a></li>
+            <li><a href="seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="listing.html">Product Listing</a></li>
+            <li><a href="pan.html">PAN Card Updation</a></li>
+            <li><a href="logo.html">Logo Designing</a></li>
+            <li><a href="smm.html">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>B-50, Mundka, Delhi 110041</span>
+            </li>
+
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>96/240, Neelwal, Delhi 110041</span>
+            </li>
+
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919911376325">+91 99113 76325</a>
+            </li>
+
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>Sales</strong>
+                <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+              </span>
+            </li>
+
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>General enquiries</strong>
+                <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+              </span>
+            </li>
+
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>
+                <strong>Support</strong>
+                <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+              </span>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage =
+        scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
+</body>
+</html>
+

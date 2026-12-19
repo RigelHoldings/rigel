@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>FSSAI Registration & Licence | Rigel Enterprises</title>
+  <meta name="description" content="Get your FSSAI registration or food licence through Rigel Enterprises. Registration for food businesses, restaurants, cloud kitchens, manufacturers and food sellers.">
+  <meta name="theme-color" content="#172b4d">
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #fff;
+      --text: #263238;
+      --muted: #566075;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23,43,77,.08);
+      --content-width: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background: #fff;
+    }
+
+    button { font: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-light { background: var(--background); }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(229,57,53,.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.5);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      display: block;
+      width: auto;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-menu a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      color: var(--red);
+    }
+
+    .site-menu a.nav-cta {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-menu a.nav-cta:hover {
+      background: var(--red-dark);
+      color: #fff;
+    }
+
+    .site-menu a:focus-visible,
+    .site-logo:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 88px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(229,57,53,.09), transparent 30%),
+        linear-gradient(135deg, #f7f9fc 0%, #fff 65%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-content { max-width: 650px; }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid #f3d6d5;
+      border-radius: 30px;
+      background: #fff;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      margin: 22px 0 18px;
+      color: var(--navy);
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.13;
+      letter-spacing: -2.1px;
+    }
+
+    .hero h1 span { color: var(--red); }
+
+    .hero-content > p {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 29px;
+    }
+
+    .hero-secondary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: border .2s ease, transform .2s ease;
+    }
+
+    .hero-secondary:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 27px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-point i { color: #16865b; }
+
+    .hero-card {
+      position: relative;
+      padding: 30px;
+      border: 1px solid #e9edf3;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 20px 55px rgba(23,43,77,.1);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-card-top strong {
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .hero-card-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 21px;
+    }
+
+    .hero-price-label {
+      margin: 22px 0 3px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-price {
+      color: var(--navy);
+      font-size: 43px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.25;
+    }
+
+    .hero-price small {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .hero-card-note {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero-card .btn {
+      width: 100%;
+    }
+
+    .hero-card-foot {
+      margin: 14px 0 0;
+      color: #7b8495;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      padding: 22px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .trust-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .trust-item i {
+      color: var(--red);
+      font-size: 19px;
+    }
+
+    /* BUSINESS TYPES */
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .business-card {
+      min-height: 175px;
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .business-card:hover {
+      transform: translateY(-4px);
+      border-color: #f0b9b7;
+      box-shadow: var(--shadow);
+    }
+
+    .business-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 17px;
+      border-radius: 12px;
+      background: #fff0ef;
+      color: var(--red);
+      font-size: 19px;
+    }
+
+    .business-card h3 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .business-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* LICENCE TYPES */
+
+    .licence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .licence-card {
+      position: relative;
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .licence-card.featured {
+      border: 2px solid var(--red);
+      box-shadow: 0 12px 35px rgba(229,57,53,.09);
+    }
+
+    .licence-tag {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #f1f4f8;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .licence-card.featured .licence-tag {
+      background: #fff0ef;
+      color: var(--red);
+    }
+
+    .licence-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .licence-card > p {
+      min-height: 66px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .licence-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .licence-card li {
+      display: flex;
+      gap: 9px;
+      margin: 11px 0;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .licence-card li i {
+      margin-top: 4px;
+      color: #16865b;
+    }
+
+    .licence-footnote {
+      margin: 25px auto 0;
+      max-width: 850px;
+      padding: 15px 18px;
+      border: 1px solid #f1e2c5;
+      border-radius: 12px;
+      background: #fffaf0;
+      color: #765d30;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .licence-footnote i {
+      margin-right: 7px;
+      color: #bd8524;
+    }
+
+    /* PRICING */
+
+    .pricing-intro {
+      max-width: 760px;
+      margin: -20px auto 30px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .pricing-switch {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .pricing-switch-inner {
+      display: inline-flex;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .pricing-switch button {
+      min-width: 130px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .pricing-switch button.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(23,43,77,.035);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--red);
+      box-shadow: 0 12px 35px rgba(229,57,53,.09);
+    }
+
+    .price-card h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .price-card .price-description {
+      min-height: 39px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price-amount {
+      margin: 22px 0 2px;
+      color: var(--navy);
+      font-size: 39px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+    }
+
+    .price-period {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .price-status {
+      display: inline-flex;
+      align-self: flex-start;
+      margin: 14px 0 17px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #edf7f1;
+      color: #19734b;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .price-status.verify {
+      background: #fff5e5;
+      color: #94631b;
+    }
+
+    .price-divider {
+      height: 1px;
+      margin: 0 0 17px;
+      background: var(--border);
+    }
+
+    .price-includes {
+      flex: 1;
+      margin: 0 0 23px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .price-includes li {
+      display: flex;
+      gap: 9px;
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price-includes i {
+      margin-top: 4px;
+      color: #16865b;
+    }
+
+    .price-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .pricing-disclaimer {
+      max-width: 900px;
+      margin: 25px auto 0;
+      padding: 17px 19px;
+      border: 1px solid #f1e2c5;
+      border-radius: 12px;
+      background: #fffaf0;
+      color: #765d30;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .pricing-disclaimer strong { color: #624a22; }
+
+    .pricing-disclaimer a {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* WHAT RIGEL DOES */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      padding: 24px 21px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .process-number {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .process-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* DOCUMENTS */
+
+    .documents-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .documents-content h2 {
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .documents-content > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .document-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .document-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .document-item i {
+      margin-top: 2px;
+      color: var(--red);
+      font-size: 16px;
+    }
+
+    .documents-note {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* VALIDITY NOTICE */
+
+    .validity-panel {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 18px;
+      padding: 26px;
+      border: 1px solid #dbe7f4;
+      border-radius: 16px;
+      background: #f3f7fc;
+    }
+
+    .validity-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .validity-panel h3 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .validity-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      padding: 19px 21px;
+      border: 0;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-question i {
+      flex: none;
+      color: var(--red);
+      transition: transform .2s ease;
+    }
+
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0 21px 19px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
+
+    .faq-answer p { margin: 0; }
+
+    /* FINAL CTA */
+
+    .final-cta {
+      padding: 75px 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.1), transparent 25%),
+        var(--navy);
+      color: #fff;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      max-width: 720px;
+      margin: 0 auto 14px;
+      font-size: clamp(29px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .final-cta p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+    }
+
+    .final-cta .btn { margin-top: 25px; }
+
+    .official-note {
+      padding: 22px 0;
+      background: #f5f6f8;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .official-note a {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+    }
+
+    @media (min-width: 769px) {
+      .back-to-top { display: none; }
+    }
+
+    /* FOOTER */
+
+    .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      text-align: left;
+    }
+
+    .rg-footer *,
+    .rg-footer *::before,
+    .rg-footer *::after { box-sizing: border-box; }
+
+    .rg-footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .rg-footer-brand {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .rg-footer-about {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rg-footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rg-footer ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rg-footer li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rg-footer a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .rg-footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rg-footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .rg-soon {
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .rg-contact li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.82);
+    }
+
+    .rg-contact i {
+      flex: none;
+      width: 16px;
+      margin-top: 4px;
+      color: var(--rg-red-soft);
+      text-align: center;
+    }
+
+    .rg-contact strong {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .rg-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .hero-grid { gap: 35px; }
+      .business-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .rg-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 30px; }
+    }
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+      .licence-grid,
+      .pricing-grid { gap: 13px; }
+      .price-card,
+      .licence-card { padding: 21px; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+
+      .container { width: min(100% - 32px, var(--content-width)); }
+      .section { padding: 64px 0; }
+
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+
+      .site-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--border);
+        background: white;
+        box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+      .site-menu a { display: block; padding: 13px 4px; font-size: 15px; }
+      .site-menu a.nav-cta { display: block; margin-top: 10px; text-align: center; }
+
+      .hero { padding: 60px 0; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-content { max-width: none; }
+      .hero-card { max-width: 480px; }
+      .hero h1 { font-size: clamp(37px, 9vw, 52px); }
+
+      .trust-grid { grid-template-columns: 1fr; gap: 15px; }
+      .trust-item { justify-content: flex-start; }
+
+      .licence-grid,
+      .pricing-grid { grid-template-columns: 1fr; }
+
+      .licence-card > p { min-height: 0; }
+      .price-card .price-description { min-height: 0; }
+
+      .documents-grid { grid-template-columns: 1fr; gap: 28px; }
+      .document-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .business-grid,
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+      .business-card { min-height: 160px; padding: 17px 14px; }
+      .process-card { padding: 18px 15px; }
+
+      .document-list { grid-template-columns: 1fr; }
+      .documents-note { grid-column: auto; }
+
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn,
+      .hero-actions .hero-secondary { width: 100%; }
+
+      .hero-card { padding: 23px; }
+      .hero-price { font-size: 38px; }
+
+      .pricing-switch button { min-width: 115px; padding-inline: 12px; }
+
+      .validity-panel { grid-template-columns: 1fr; }
+      .final-cta { padding: 60px 0; }
+
+      .rg-footer { padding-top: 44px; }
+      .rg-footer-inner { width: min(100% - 32px, 1160px); }
+      .rg-footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rg-footer-bottom { flex-direction: column; }
+    }
+
+    @media (max-width: 380px) {
+      .business-grid,
+      .process-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg"
+             alt="Rigel Enterprises"
+             width="200"
+             height="50"
+             fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <span class="hero-label">
+            <i class="fa-solid fa-certificate"></i>
+            FSSAI Registration & Licensing
+          </span>
+
+          <h1>
+            Get Your Food Business
+            <span>FSSAI Registered.</span>
+          </h1>
+
+          <p>
+            Starting a food business or already running one?
+            Rigel Enterprises handles your FSSAI registration or licence
+            application, helping you complete the process
+            with the required documentation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="contactus.html">
+              Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a class="hero-secondary" href="#pricing">
+              View Pricing
+            </a>
+          </div>
+
+          <div class="hero-points">
+            <span class="hero-point">
+              <i class="fa-solid fa-circle-check"></i>
+              Application handling
+            </span>
+            <span class="hero-point">
+              <i class="fa-solid fa-circle-check"></i>
+              Document guidance
+            </span>
+            <span class="hero-point">
+              <i class="fa-solid fa-circle-check"></i>
+              Application follow-up
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <strong>Basic FSSAI Registration</strong>
+            <span class="hero-card-icon">
+              <i class="fa-solid fa-file-circle-check"></i>
+            </span>
+          </div>
+
+          <p class="hero-price-label">Starting customer price</p>
+
+          <div class="hero-price">
+            ₹299 <small>/ 1-year fee payment</small>
+          </div>
+
+          <p class="hero-card-note">
+            For eligible food businesses. The applicable registration
+            category is determined by business activity and eligibility.
+          </p>
+
+          <a class="btn" href="contactus.html">
+            Check My Eligibility
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <p class="hero-card-foot">
+            Final category and requirements are verified before application.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <i class="fa-solid fa-file-signature"></i>
+          Application handled for you
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-folder-open"></i>
+          Help with required documents
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-headset"></i>
+          Support throughout the process
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO NEEDS FSSAI -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Who needs FSSAI?</span>
+          <h2>For Businesses That Handle Food</h2>
+          <p>
+            Food businesses involved in manufacturing, preparing,
+            storing, distributing, selling or serving food may need
+            an FSSAI registration or licence.
+          </p>
+        </div>
+
+        <div class="business-grid">
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Restaurants & Cafés</h3>
+            <p>Restaurants, cafés, eateries and food service businesses.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-house"></i></div>
+            <h3>Home Food Businesses</h3>
+            <p>Home kitchens, home bakers and small food entrepreneurs.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-industry"></i></div>
+            <h3>Food Manufacturers</h3>
+            <p>Food production, processing, packaging and manufacturing units.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>Distributors & Wholesalers</h3>
+            <p>Food distributors, wholesalers and supply businesses.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-store"></i></div>
+            <h3>Retail Food Shops</h3>
+            <p>Grocery stores, food shops and packaged food retailers.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-box"></i></div>
+            <h3>Cloud Kitchens</h3>
+            <p>Delivery-only kitchens and online food preparation businesses.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>Caterers</h3>
+            <p>Event caterers, institutional kitchens and food providers.</p>
+          </article>
+
+          <article class="business-card">
+            <div class="business-icon"><i class="fa-solid fa-motorcycle"></i></div>
+            <h3>Food Delivery Businesses</h3>
+            <p>Food businesses selling through online platforms and delivery channels.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPES OF REGISTRATION -->
+
+    <section class="section section-light" id="types">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Choose the right category</span>
+          <h2>Which FSSAI Registration Do You Need?</h2>
+          <p>
+            FSSAI has different categories depending on the nature,
+            scale and activities of your food business.
+          </p>
+        </div>
+
+        <div class="licence-grid">
+
+          <article class="licence-card">
+            <span class="licence-tag">For eligible smaller businesses</span>
+            <h3>Basic Registration</h3>
+            <p>
+              Intended for eligible food businesses with annual turnover
+              up to ₹1.5 crore, subject to applicable activity requirements.
+            </p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Small food businesses</li>
+              <li><i class="fa-solid fa-check"></i> Home-based food businesses</li>
+              <li><i class="fa-solid fa-check"></i> Eligible petty retailers</li>
+              <li><i class="fa-solid fa-check"></i> Registration through Form A</li>
+            </ul>
+          </article>
+
+          <article class="licence-card featured">
+            <span class="licence-tag">For eligible growing businesses</span>
+            <h3>State Licence</h3>
+            <p>
+              Generally applicable to businesses with annual turnover
+              above ₹1.5 crore and up to ₹50 crore, subject to activity rules.
+            </p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Eligible food businesses operating within a state</li>
+              <li><i class="fa-solid fa-check"></i> Applicable food manufacturers</li>
+              <li><i class="fa-solid fa-check"></i> Eligible restaurants and distributors</li>
+              <li><i class="fa-solid fa-check"></i> Licence application through Form B</li>
+            </ul>
+          </article>
+
+          <article class="licence-card">
+            <span class="licence-tag">For specified and larger operations</span>
+            <h3>Central Licence</h3>
+            <p>
+              Generally applicable to businesses with annual turnover
+              above ₹50 crore, as well as certain specified business activities.
+            </p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Eligible large-scale businesses</li>
+              <li><i class="fa-solid fa-check"></i> Importers and specified operators</li>
+              <li><i class="fa-solid fa-check"></i> Certain multi-state operations</li>
+              <li><i class="fa-solid fa-check"></i> Licence application through Form B</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="licence-footnote">
+          <i class="fa-solid fa-circle-info"></i>
+          <strong>Important:</strong>
+          Turnover alone does not determine every licence category.
+          Certain food business activities require a specific category
+          regardless of turnover. We check the business activity and
+          eligibility before confirming the application type.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRICING -->
+
+    <section class="section" id="pricing">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Transparent pricing</span>
+          <h2>FSSAI Registration & Licence Pricing</h2>
+          <p>
+            Choose the fee payment period. Your final customer price
+            includes Rigel's service charge and the applicable government fee.
+          </p>
+        </div>
+
+        <p class="pricing-intro">
+          The prices below are indicative totals. The exact government
+          fee for your business category is checked on FoSCoS before
+          the final amount is confirmed.
+        </p>
+
+        <div class="pricing-switch">
+          <div class="pricing-switch-inner" role="group" aria-label="Choose fee payment period">
+            <button type="button" class="active" data-period="1" aria-pressed="true">
+              1 Year
+            </button>
+            <button type="button" data-period="5" aria-pressed="false">
+              5 Years
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+
+          <!-- BASIC -->
+
+          <article class="price-card">
+            <h3>Basic Registration</h3>
+            <p class="price-description">
+              For eligible small food businesses.
+            </p>
+
+            <div class="price-amount" data-price="basic">₹299</div>
+            <div class="price-period" data-period-label="basic">For 1-year fee payment</div>
+
+            <span class="price-status">Standard calculated total</span>
+
+            <div class="price-divider"></div>
+
+            <ul class="price-includes">
+              <li><i class="fa-solid fa-check"></i> Application preparation</li>
+              <li><i class="fa-solid fa-check"></i> Document guidance</li>
+              <li><i class="fa-solid fa-check"></i> Application submission</li>
+              <li><i class="fa-solid fa-check"></i> Application follow-up</li>
+            </ul>
+
+            <a class="btn" href="contactus.html">
+              Get Basic Registration
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <!-- STATE -->
+
+          <article class="price-card featured">
+            <h3>State Licence</h3>
+            <p class="price-description">
+              For eligible businesses requiring a State Licence.
+            </p>
+
+            <div class="price-amount" data-price="state">₹5,599</div>
+            <div class="price-period" data-period-label="state">Indicative total for 1-year fee payment</div>
+
+            <span class="price-status verify">Final fee requires verification</span>
+
+            <div class="price-divider"></div>
+
+            <ul class="price-includes">
+              <li><i class="fa-solid fa-check"></i> Application preparation</li>
+              <li><i class="fa-solid fa-check"></i> Document guidance</li>
+              <li><i class="fa-solid fa-check"></i> Application submission</li>
+              <li><i class="fa-solid fa-check"></i> Application follow-up</li>
+            </ul>
+
+            <a class="btn" href="contactus.html">
+              Check State Licence Price
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <!-- CENTRAL -->
+
+          <article class="price-card">
+            <h3>Central Licence</h3>
+            <p class="price-description">
+              For businesses requiring a Central Licence.
+            </p>
+
+            <div class="price-amount" data-price="central">₹8,499</div>
+            <div class="price-period" data-period-label="central">Indicative total for 1-year fee payment</div>
+
+            <span class="price-status verify">Final fee requires verification</span>
+
+            <div class="price-divider"></div>
+
+            <ul class="price-includes">
+              <li><i class="fa-solid fa-check"></i> Application preparation</li>
+              <li><i class="fa-solid fa-check"></i> Document guidance</li>
+              <li><i class="fa-solid fa-check"></i> Application submission</li>
+              <li><i class="fa-solid fa-check"></i> Application follow-up</li>
+            </ul>
+
+            <a class="btn" href="contactus.html">
+              Check Central Licence Price
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+        </div>
+
+        <div class="pricing-disclaimer">
+          <strong><i class="fa-solid fa-circle-info"></i> Pricing clarification:</strong>
+          Basic Registration totals are calculated using the standard
+          government registration fee. State and Central Licence totals
+          are indicative estimates based on standard fee amounts.
+          Government fees can depend on the applicable business category
+          and the amount shown by FoSCoS. Rigel will verify the exact
+          amount and confirm your final price before proceeding.
+          No application will be submitted without your confirmation.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WHAT RIGEL HANDLES -->
+
+    <section class="section section-light">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">How we handle it</span>
+          <h2>We Handle the Registration Process</h2>
+          <p>
+            From understanding your business to submitting the application,
+            Rigel takes care of the application process on your behalf.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="process-number">01</div>
+            <h3>Understand Your Business</h3>
+            <p>
+              We collect details about your food business, activities,
+              location and business scale.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">02</div>
+            <h3>Check Eligibility</h3>
+            <p>
+              We identify the applicable registration or licence category
+              and verify the government fee.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">03</div>
+            <h3>Prepare & Submit</h3>
+            <p>
+              We prepare the application using your details and
+              submit the required information and documents.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">04</div>
+            <h3>Application Follow-up</h3>
+            <p>
+              We monitor the application and communicate any
+              queries or additional requirements.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTS -->
+
+    <section class="section">
+      <div class="container documents-grid">
+
+        <div class="documents-content">
+          <span class="eyebrow">Get your documents ready</span>
+          <h2>Documents You May Need</h2>
+          <p>
+            The documents required depend on the type of food business,
+            premises and licence category. The following are common
+            documents that may be requested during the application.
+            We will provide the specific checklist after understanding
+            your business.
+          </p>
+        </div>
+
+        <div class="document-list">
+
+          <div class="document-item">
+            <i class="fa-solid fa-id-card"></i>
+            <span>Applicant identity proof</span>
+          </div>
+
+          <div class="document-item">
+            <i class="fa-solid fa-camera"></i>
+            <span>Applicant photograph</span>
+          </div>
+
+          <div class="document-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Business premises address proof</span>
+          </div>
+
+          <div class="document-item">
+            <i class="fa-solid fa-building"></i>
+            <span>Business and ownership details</span>
+          </div>
+
+          <div class="document-item">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Food products and business activity details</span>
+          </div>
+
+          <div class="document-item">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Additional category-specific documents</span>
+          </div>
+
+          <p class="documents-note">
+            Manufacturers, larger businesses and certain specialised
+            activities may need additional documents such as layout plans,
+            equipment details, food safety management documents or
+            laboratory reports, as applicable.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PERPETUAL VALIDITY -->
+
+    <section class="section section-light">
+      <div class="container">
+
+        <div class="validity-panel">
+          <div class="validity-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+
+          <div>
+            <h3>Important Update: FSSAI Perpetual Validity</h3>
+            <p>
+              Under the 2026 FSSAI regulatory changes, registrations and
+              licences issued under the new framework have perpetual
+              validity, unless suspended, cancelled or surrendered.
+              Routine renewal is no longer required. However, applicable
+              fees must still be paid for the selected fee period, and
+              businesses must continue meeting food safety and other
+              statutory requirements.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2>FSSAI Registration FAQs</h2>
+          <p>
+            A few things you should know before applying for
+            an FSSAI registration or licence.
+          </p>
+        </div>
+
+        <div class="faq-list">
+
+          <div class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              Is FSSAI registration compulsory for every food business?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Food businesses generally need the applicable FSSAI
+                registration or licence before carrying out regulated
+                food business activities. The exact requirement depends
+                on the nature of the business and applicable exemptions.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              What is the difference between Basic, State and Central FSSAI?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                These are different categories of FSSAI registration
+                and licensing. The appropriate category depends on
+                turnover and the specific kind of food business activity.
+                Certain activities require a particular category
+                regardless of turnover.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Can I get FSSAI registration for a home-based food business?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes, eligible home-based food businesses can apply for
+                the applicable FSSAI registration or licence. The category
+                depends on the business activity and eligibility criteria.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Do FSSAI registrations and licences still need renewal?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Under the 2026 framework, registrations and licences
+                issued with perpetual validity do not require routine
+                renewal. Applicable fees must still be paid for the
+                selected period, and businesses must maintain compliance.
+                Older certificates should be checked for their current
+                status and applicable requirements.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Why can the final State or Central Licence price change?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                The applicable government fee depends on the category
+                selected for the food business. We verify the relevant
+                business activity and the fee shown on the official
+                FoSCoS portal before confirming your final price.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Does Rigel guarantee approval of my FSSAI application?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No service provider can guarantee approval. The application
+                is reviewed by the relevant government authority. Rigel
+                handles the application process and follows up on
+                requirements or queries, but the final decision rests
+                with the authority.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              What if the authority asks for additional documents?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                If the authority raises a query or requests additional
+                documents, we will communicate the requirement to you.
+                Any additional work or expense outside the agreed service
+                will be discussed before proceeding.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              How do I get started with Rigel?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Contact us with your business details. We will understand
+                your activity, check the applicable category, confirm
+                the price and explain the documents required before
+                beginning the application.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Ready to Get Your Food Business Registered?</h2>
+        <p>
+          Tell us about your food business. We'll check the applicable
+          FSSAI category, confirm the pricing and handle the application
+          process on your behalf.
+        </p>
+
+        <a class="btn" href="contactus.html">
+          Contact Rigel Enterprises
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- OFFICIAL REFERENCE -->
+
+    <div class="official-note">
+      FSSAI eligibility, fees and application requirements are subject
+      to the applicable government rules.
+      <a href="https://foscos.fssai.gov.in/" target="_blank" rel="noopener noreferrer">
+        Visit the official FoSCoS portal
+      </a>.
+    </div>
+
+  </main>
+
+  <!-- BACK TO TOP -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- FOOTER -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping
+            support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="gst.html">GST Registration</a></li>
+            <li><a href="msme.html">MSME Registration</a></li>
+            <li><a href="fssai.html" aria-current="page">FSSAI License</a></li>
+            <li><a href="seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="listing.html">Product Listing</a></li>
+            <li><a href="pan.html">PAN Card Updation</a></li>
+            <li><a href="logo.html">Logo Designing</a></li>
+            <li><a href="smm.html">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>B-50, Mundka, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>96/240, Neelwal, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919911376325">+91 99113 76325</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>Sales</strong>
+                <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>General enquiries</strong>
+                <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>
+                <strong>Support</strong>
+                <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage =
+        scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+
+
+    // Pricing switch: 1 year / 5 years
+
+    const pricingButtons = document.querySelectorAll(
+      ".pricing-switch button"
+    );
+
+    const prices = {
+      1: {
+        basic: "₹299",
+        state: "₹5,599",
+        central: "₹8,499",
+        label: "1-year fee payment"
+      },
+      5: {
+        basic: "₹799",
+        state: "₹25,999",
+        central: "₹38,999",
+        label: "5-year fee payment"
+      }
+    };
+
+    function updatePricing(period) {
+      const selected = prices[period];
+
+      document.querySelector('[data-price="basic"]').textContent =
+        selected.basic;
+
+      document.querySelector('[data-price="state"]').textContent =
+        selected.state;
+
+      document.querySelector('[data-price="central"]').textContent =
+        selected.central;
+
+      document.querySelector('[data-period-label="basic"]').textContent =
+        "For " + selected.label;
+
+      document.querySelector('[data-period-label="state"]').textContent =
+        "Indicative total for " + selected.label;
+
+      document.querySelector('[data-period-label="central"]').textContent =
+        "Indicative total for " + selected.label;
+
+      pricingButtons.forEach(button => {
+        const active = button.dataset.period === String(period);
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    pricingButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        updatePricing(button.dataset.period);
+      });
+    });
+
+
+    // FAQ accordion
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+
+      question.addEventListener("click", () => {
+        const wasOpen = item.classList.contains("open");
+
+        faqItems.forEach(otherItem => {
+          otherItem.classList.remove("open");
+          otherItem.querySelector(".faq-question")
+            .setAttribute("aria-expanded", "false");
+        });
+
+        if (!wasOpen) {
+          item.classList.add("open");
+          question.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+  </script>
+
+</body>
+</html>

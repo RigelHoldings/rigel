@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+
+  <title>E-commerce Seller Registration | Rigel Enterprises</title>
+  <meta name="description" content="Register your seller accounts on Amazon, Flipkart, Meesho, Myntra, Walmart, eBay and Alibaba.com with Rigel Enterprises. Explore individual and multi-platform registration packages.">
+
+  <link rel="icon" type="image/jpeg" href="Images/Rigellogoicon.jpg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --navy: #172b4d;
+      --navy-light: #263e63;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --background: #f7f8fa;
+      --surface: #fff;
+      --text: #263238;
+      --muted: #566075;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23,43,77,.08);
+      --content-width: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background: #fff;
+    }
+
+    button { font: inherit; }
+    a { color: inherit; }
+    .site-logo img { display: block; max-width: 100%; }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(23,43,77,.05);
+    }
+
+    .site-nav {
+      width: min(100% - 40px, var(--content-width));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .site-logo img {
+      width: auto;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-menu a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] { color: var(--red); }
+
+    .site-menu a.nav-cta {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-menu a.nav-cta:hover {
+      background: var(--red-dark);
+      color: #fff;
+    }
+
+    .site-menu a:focus-visible,
+    .site-logo:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* GENERAL */
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .section { padding: 88px 0; }
+    .section-soft { background: var(--background); }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1.4px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 49px;
+      padding: 13px 22px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.4);
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-dark-outline {
+      border-color: var(--border);
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-dark-outline:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* MARKETPLACE LOGOS */
+
+    .platform-logo {
+      display: block;
+      width: 100%;
+      max-width: 112px;
+      height: 32px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .platform-logo-strip {
+      display: inline-block;
+      width: auto;
+      max-width: 100px;
+      height: 25px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    .platform-logo-fallback {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .platform-logo-strip-fallback {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .eligibility-logo {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 6px;
+      border-radius: 12px;
+      background: #f1f3f7;
+    }
+
+    .eligibility-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .eligibility-logo .platform-logo-fallback {
+      font-size: 10px;
+    }
+
+    /* HERO */
+
+    .seller-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 82px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(229,57,53,.10), transparent 30%),
+        linear-gradient(135deg, #f7f8fa 0%, #fff 65%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-copy .eyebrow {
+      padding: 8px 13px;
+      border: 1px solid rgba(229,57,53,.18);
+      border-radius: 30px;
+      background: rgba(229,57,53,.06);
+    }
+
+    .hero-copy h1 {
+      max-width: 650px;
+      margin: 0 0 22px;
+      color: var(--navy);
+      font-size: clamp(38px, 5.3vw, 62px);
+      line-height: 1.1;
+      letter-spacing: -2.5px;
+    }
+
+    .hero-copy h1 span { color: var(--red); }
+
+    .hero-copy > p {
+      max-width: 570px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-trust i { color: #15956b; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-panel {
+      position: relative;
+      width: min(100%, 420px);
+      padding: 28px;
+      border: 1px solid rgba(23,43,77,.08);
+      border-radius: 25px;
+      background: #fff;
+      box-shadow: 0 25px 65px rgba(23,43,77,.13);
+      transform: rotate(1.5deg);
+    }
+
+    .visual-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .visual-panel-top strong {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #15956b;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #15956b;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .platform-tile {
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .platform-tile span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .visual-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f4f6fa;
+    }
+
+    .visual-note > i {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(229,57,53,.1);
+      color: var(--red);
+    }
+
+    .visual-note strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .visual-note small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* PLATFORM STRIP */
+
+    .platform-strip {
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .platform-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .platform-strip-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .platform-names {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    /* PACKAGES */
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .package-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(23,43,77,.045);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .package-card.featured {
+      border: 2px solid var(--red);
+      box-shadow: 0 15px 40px rgba(229,57,53,.09);
+    }
+
+    .package-ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 30px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .package-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .package-card h3 {
+      margin: 8px 0 5px;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .package-price {
+      margin: 16px 0 4px;
+      color: var(--navy);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .package-price small {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .package-description {
+      min-height: 52px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .package-divider {
+      height: 1px;
+      margin-bottom: 20px;
+      background: var(--border);
+    }
+
+    .package-list {
+      display: grid;
+      gap: 13px;
+      margin: 0 0 25px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .package-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .package-list i {
+      margin-top: 4px;
+      color: #15956b;
+      font-size: 12px;
+    }
+
+    .package-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .package-note {
+      margin: 25px auto 0;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* PLATFORM ELIGIBILITY */
+
+    .eligibility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .eligibility-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .eligibility-card.wide { grid-column: 1 / -1; }
+
+    .eligibility-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 14px;
+    }
+
+    .eligibility-title h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .eligibility-title small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .eligibility-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .eligibility-card ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .eligibility-card li::marker { color: var(--red); }
+
+    .requirement-warning {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--red);
+      border-radius: 0 9px 9px 0;
+      background: #fff5f4;
+      color: #75403d;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .requirement-warning strong { color: #a52b27; }
+
+    .common-docs {
+      margin-top: 25px;
+      padding: 28px;
+      border-radius: 16px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .common-docs h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .common-docs > p {
+      margin: 0 0 20px;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+    }
+
+    .common-docs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .common-doc {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px;
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .common-doc i { color: #ff8a85; }
+
+    /* COSTS */
+
+    .cost-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .cost-intro h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(28px, 3.8vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .cost-intro p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .cost-list { display: grid; gap: 12px; }
+
+    .cost-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .cost-item > i {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(229,57,53,.08);
+      color: var(--red);
+    }
+
+    .cost-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .cost-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .cost-disclaimer {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff5f4;
+      color: #75403d;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    /* ALIBABA */
+
+    .alibaba-section {
+      padding: 65px 0;
+      background: #fff;
+    }
+
+    .alibaba-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(120deg, #f7f8fa, #fff);
+    }
+
+    .alibaba-box h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    .alibaba-box p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .alibaba-label {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: #eaf7f0;
+      color: #18794e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    /* DROPSHIPPING CROSS-SELL */
+
+    .dropship-section {
+      padding: 88px 0;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .dropship-heading {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .dropship-heading .eyebrow { color: #ffaaa6; }
+
+    .dropship-heading h2 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .dropship-heading p {
+      margin: 0;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .dropship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .dropship-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .dropship-card.silver {
+      border-color: rgba(255,138,133,.7);
+      background: rgba(255,255,255,.11);
+    }
+
+    .dropship-card .plan-name {
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dropship-card h3 {
+      margin: 8px 0 5px;
+      color: #fff;
+      font-size: 25px;
+    }
+
+    .dropship-price {
+      margin: 8px 0 12px;
+      color: #fff;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .dropship-price small {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: rgba(255,255,255,.7);
+    }
+
+    .dropship-card p {
+      margin: 0 0 20px;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .dropship-card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 25px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dropship-card li {
+      display: flex;
+      gap: 9px;
+      color: rgba(255,255,255,.9);
+      font-size: 12px;
+    }
+
+    .dropship-card li i {
+      margin-top: 4px;
+      color: #ffaaa6;
+    }
+
+    .dropship-card .btn { margin-top: auto; }
+
+    .dropship-footnote {
+      max-width: 820px;
+      margin: 22px auto 0;
+      color: rgba(255,255,255,.58);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* PROCESS */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      padding: 25px 20px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .process-number {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      background: rgba(229,57,53,.09);
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .process-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      max-width: 850px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-list details {
+      padding: 19px 21px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .faq-list summary {
+      position: relative;
+      padding-right: 28px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-list summary::-webkit-details-marker { display: none; }
+
+    .faq-list summary::after {
+      content: "+";
+      position: absolute;
+      top: -3px;
+      right: 0;
+      color: var(--red);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .faq-list details[open] summary::after { content: "−"; }
+
+    .faq-list details p {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+
+    .final-cta {
+      padding: 75px 0;
+      background: #f7f8fa;
+    }
+
+    .final-cta-inner {
+      padding: 48px 30px;
+      border-radius: 20px;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      max-width: 650px;
+      margin: 0 auto 14px;
+      color: #fff;
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+    }
+
+    .final-cta p {
+      max-width: 620px;
+      margin: 0 auto 25px;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .2s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+    }
+
+    @media (min-width: 769px) {
+      .back-to-top { display: none; }
+    }
+
+    /* FOOTER */
+
+    .rg-footer {
+      --rg-navy: #172b4d;
+      --rg-red-soft: #ff8a85;
+      padding: 56px 0 22px;
+      background: var(--rg-navy);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+      text-align: left;
+    }
+
+    .rg-footer *, .rg-footer *::before, .rg-footer *::after {
+      box-sizing: border-box;
+    }
+
+    .rg-footer-inner {
+      width: min(100% - 40px, 1160px);
+      margin-inline: auto;
+    }
+
+    .rg-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .8fr 1.4fr;
+      gap: 40px;
+      padding-bottom: 36px;
+    }
+
+    .rg-footer-brand {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .rg-footer-about {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rg-footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rg-footer ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rg-footer li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rg-footer a {
+      color: rgba(255,255,255,.82);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .rg-footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rg-footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .rg-soon {
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .rg-contact li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.82);
+    }
+
+    .rg-contact i {
+      flex: none;
+      width: 16px;
+      margin-top: 4px;
+      color: var(--rg-red-soft);
+      text-align: center;
+    }
+
+    .rg-contact strong {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .rg-footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+    }
+
+    .rg-footer-bottom a { color: rgba(255,255,255,.75); }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .rg-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px 30px;
+      }
+
+      .hero-grid { gap: 35px; }
+      .common-docs-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .site-menu { gap: 18px; }
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+      .package-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 75px; }
+
+      .site-nav { min-height: 68px; }
+      .site-logo img { height: 43px; }
+      .menu-toggle { display: block; }
+
+      .site-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--border);
+        background: white;
+        box-shadow: 0 12px 18px rgba(23,43,77,.1);
+      }
+
+      .site-menu.is-open { display: flex; }
+      .site-menu li { border-bottom: 1px solid #f0f1f3; }
+      .site-menu li:last-child { border-bottom: 0; }
+
+      .site-menu a {
+        display: block;
+        padding: 13px 4px;
+        font-size: 15px;
+      }
+
+      .site-menu a.nav-cta {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .section { padding: 68px 0; }
+      .seller-hero { padding: 65px 0; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .hero-visual { min-height: 330px; }
+      .hero-copy h1 { letter-spacing: -1.7px; }
+
+      .platform-strip-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .platform-names { justify-content: center; }
+
+      .cost-layout { grid-template-columns: 1fr; gap: 25px; }
+
+      .alibaba-box {
+        grid-template-columns: 1fr;
+        padding: 25px;
+      }
+
+      .alibaba-box .btn { justify-self: start; }
+      .dropship-section { padding: 68px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, var(--content-width)); }
+
+      .rg-footer { padding-top: 44px; }
+
+      .rg-footer-inner {
+        width: min(100% - 32px, 1160px);
+      }
+
+      .rg-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .rg-footer-bottom { flex-direction: column; }
+
+      .packages-grid,
+      .eligibility-grid,
+      .dropship-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .package-card:last-child { grid-column: auto; }
+      .eligibility-card.wide { grid-column: auto; }
+
+      .common-docs { padding: 22px 18px; }
+      .common-docs-grid { grid-template-columns: 1fr 1fr; }
+
+      .hero-copy h1 { font-size: 39px; }
+      .hero-visual { min-height: 300px; }
+      .visual-panel { padding: 20px; }
+
+      .platform-tile { min-height: 72px; }
+      .platform-names { gap: 14px 20px; }
+
+      .hero-actions .btn { width: 100%; }
+      .final-cta-inner { padding: 38px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-logo" href="rigelhome.html" aria-label="Rigel Enterprises home">
+        <img src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises" width="200" height="50" fetchpriority="high">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="site-menu">☰</button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="rigelhome.html">Home</a></li>
+        <li><a href="rigelhome.html#services">Services</a></li>
+        <li><a href="dropshipping.html">Dropshipping</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a class="nav-cta" href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="seller-hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <i class="fa-solid fa-store"></i>
+            E-commerce Seller Registration
+          </span>
+
+          <h1>
+            Get your business ready to <span>sell online.</span>
+          </h1>
+
+          <p>
+            We register seller accounts on leading
+            e-commerce marketplaces. Choose an individual registration
+            or save with a multi-platform package.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#packages" class="btn">
+              Explore Packages
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#requirements" class="btn btn-dark-outline">
+              Check Requirements
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><i class="fa-solid fa-check-circle"></i> Indian sellers only</span>
+            <span><i class="fa-solid fa-check-circle"></i> Clear package pricing</span>
+            <span><i class="fa-solid fa-check-circle"></i> Platform-specific guidance</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Available e-commerce platforms">
+          <div class="visual-panel">
+            <div class="visual-panel-top">
+              <strong>Marketplace registration</strong>
+              <span class="live-dot">Available platforms</span>
+            </div>
+
+            <div class="platform-grid">
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/amazon.svg"
+                  alt="Amazon"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>amazon</span>'">
+                <span>Amazon</span>
+              </div>
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/flipkart.svg"
+                  alt="Flipkart"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>Flipkart</span>'">
+                <span>Flipkart</span>
+              </div>
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/meesho.svg"
+                  alt="Meesho"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>Meesho</span>'">
+                <span>Meesho</span>
+              </div>
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/myntra.svg"
+                  alt="Myntra"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>Myntra</span>'">
+                <span>Myntra</span>
+              </div>
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/walmart.svg"
+                  alt="Walmart"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>Walmart</span>'">
+                <span>Walmart</span>
+              </div>
+
+              <div class="platform-tile">
+                <img class="platform-logo"
+                  src="Images/logos/ebay.svg"
+                  alt="eBay"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>eBay</span>'">
+                <span>eBay</span>
+              </div>
+
+            </div>
+
+            <div class="visual-note">
+		<img class="platform-logo-strip"
+                  src="Images/logos/alibaba.svg"
+                  alt="eBay"
+                  onerror="this.outerHTML='<span class=&quot;platform-logo-fallback&quot;>eBay</span>'">
+              <div>
+                <strong>Alibaba.com</strong>
+                <small>Basic supplier presence included in eligible packages</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PLATFORM STRIP -->
+
+    <section class="platform-strip" aria-label="Supported marketplaces">
+      <div class="container platform-strip-inner">
+        <span class="platform-strip-label">Choose from seven platforms</span>
+
+        <div class="platform-names">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/amazon.svg"
+            alt="Amazon"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Amazon</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/flipkart.svg"
+            alt="Flipkart"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Flipkart</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/meesho.svg"
+            alt="Meesho"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Meesho</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/myntra.svg"
+            alt="Myntra"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Myntra</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/walmart.svg"
+            alt="Walmart"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Walmart</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/ebay.svg"
+            alt="eBay"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>eBay</span>'">
+
+          <img class="platform-logo-strip"
+            src="Images/logos/alibaba.svg"
+            alt="Alibaba.com"
+            onerror="this.outerHTML='<span class=&quot;platform-logo-strip-fallback&quot;>Alibaba.com</span>'">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+
+    <section class="section" id="packages">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Simple and transparent pricing</span>
+          <h2>Choose your seller registration package</h2>
+          <p>
+            Whether you want to start on one marketplace or expand across
+            multiple platforms, choose the registration package that fits
+            your business.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+
+          <article class="package-card">
+            <span class="package-label">Start with one</span>
+            <h3>Individual Account</h3>
+
+            <div class="package-price">₹199 <small>/ account</small></div>
+
+            <p class="package-description">
+              Register one seller account on the marketplace of your choice.
+            </p>
+
+            <div class="package-divider"></div>
+
+            <ul class="package-list">
+              <li><i class="fa-solid fa-check"></i> One marketplace registration</li>
+              <li><i class="fa-solid fa-check"></i> Choose any one supported platform</li>
+              <li><i class="fa-solid fa-check"></i> Platform-specific document review</li>
+              <li><i class="fa-solid fa-check"></i> Registration handled</li>
+            </ul>
+
+            <a href="contactus.html" class="btn btn-dark-outline">
+              Get Started
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="package-card featured">
+            <span class="package-ribbon">Popular package</span>
+            <span class="package-label">Get started on three</span>
+            <h3>3-Account Package</h3>
+
+            <div class="package-price">₹399</div>
+
+            <p class="package-description">
+              Register on three popular Indian marketplaces with one package.
+            </p>
+
+            <div class="package-divider"></div>
+
+            <ul class="package-list">
+              <li><i class="fa-solid fa-check"></i> Amazon seller account</li>
+              <li><i class="fa-solid fa-check"></i> Flipkart seller account</li>
+              <li><i class="fa-solid fa-check"></i> Meesho seller account</li>
+              <li><i class="fa-solid fa-check"></i> Platform-specific document review</li>
+              <li><i class="fa-solid fa-check"></i> Registration handled</li>
+            </ul>
+
+            <a href="contactus.html" class="btn">
+              Choose 3 Accounts
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="package-card">
+            <span class="package-label">Expand your reach</span>
+            <h3>5-Account Package</h3>
+
+            <div class="package-price">₹799</div>
+
+            <p class="package-description">
+              Choose any five platforms from our seven supported marketplaces.
+            </p>
+
+            <div class="package-divider"></div>
+
+            <ul class="package-list">
+              <li><i class="fa-solid fa-check"></i> Choose any five supported platforms</li>
+              <li><i class="fa-solid fa-check"></i> Amazon, Flipkart and Meesho</li>
+              <li><i class="fa-solid fa-check"></i> Myntra, Walmart and eBay</li>
+              <li><i class="fa-solid fa-check"></i> Basic Alibaba.com supplier presence</li>
+              <li><i class="fa-solid fa-check"></i> Platform-specific document review</li>
+            </ul>
+
+            <a href="contactus.html" class="btn btn-dark-outline">
+              Choose 5 Accounts
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+        </div>
+
+        <p class="package-note">
+          Package prices are Rigel Enterprises' service charges for the stated
+          registration work. Marketplace approval, third-party charges,
+          subscriptions, commissions, shipping, advertising and other
+          applicable expenses are separate. Platform eligibility must be
+          checked before registration.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY AND DOCUMENTS -->
+
+    <section class="section section-soft" id="requirements">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Before you register</span>
+          <h2>Know the requirements of each platform</h2>
+          <p>
+            We currently handle seller registrations for Indian businesses
+            and sellers only. Each marketplace has its own eligibility
+            conditions, verification process and documentation requirements.
+          </p>
+        </div>
+
+        <div class="eligibility-grid">
+
+          <!-- AMAZON -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/amazon.svg" alt="Amazon"
+                  onerror="this.outerHTML='<i class=&quot;fa-brands fa-amazon&quot;></i>'">
+              </div>
+              <div>
+                <h3>Amazon India</h3>
+                <small>Domestic marketplace</small>
+              </div>
+            </div>
+
+            <p>Keep the following details ready for your Amazon Seller Central registration:</p>
+
+            <ul>
+              <li>PAN details.</li>
+              <li>GSTIN for taxable products. Sellers dealing exclusively in eligible GST-exempt products may register using PAN under Amazon's applicable process.</li>
+              <li>Active bank account details.</li>
+              <li>Mobile number and email address.</li>
+              <li>Business name, store name and pickup address.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> Your pickup address and GST registration
+              details must meet Amazon's applicable requirements. Additional
+              category-specific documents may be required.
+            </div>
+          </article>
+
+          <!-- FLIPKART -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/flipkart.svg" alt="Flipkart"
+                  onerror="this.outerHTML='<i class=&quot;fa-solid fa-bag-shopping&quot;></i>'">
+              </div>
+              <div>
+                <h3>Flipkart</h3>
+                <small>Domestic marketplace</small>
+              </div>
+            </div>
+
+            <p>Commonly requested information and documents include:</p>
+
+            <ul>
+              <li>Valid GSTIN, where applicable to the products being sold.</li>
+              <li>PAN details.</li>
+              <li>Active bank account details.</li>
+              <li>Cancelled cheque or other bank verification documents, as requested.</li>
+              <li>Business and pickup address details.</li>
+              <li>Mobile number and email address.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> GST and product-category requirements
+              may vary. Additional documents can be requested during verification.
+            </div>
+          </article>
+
+          <!-- MEESHO -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/meesho.svg" alt="Meesho"
+                  onerror="this.outerHTML='<i class=&quot;fa-solid fa-store&quot;></i>'">
+              </div>
+              <div>
+                <h3>Meesho</h3>
+                <small>Domestic marketplace</small>
+              </div>
+            </div>
+
+            <p>Meesho offers different registration routes depending on your GST status.</p>
+
+            <ul>
+              <li>GSTIN for regular GST-registered sellers.</li>
+              <li>Eligible non-GST sellers may use an Enrolment ID/UIN, subject to Meesho's rules.</li>
+              <li>PAN details and seller information.</li>
+              <li>Active bank account details.</li>
+              <li>Mobile number, email and pickup address.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> Non-GST sellers using the Enrolment
+              ID/UIN route are subject to selling restrictions, including
+              applicable state-based limitations.
+            </div>
+          </article>
+
+          <!-- MYNTRA -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/myntra.svg" alt="Myntra"
+                  onerror="this.outerHTML='<i class=&quot;fa-solid fa-shirt&quot;></i>'">
+              </div>
+              <div>
+                <h3>Myntra</h3>
+                <small>Brand and catalogue approval</small>
+              </div>
+            </div>
+
+            <p>Myntra has additional brand and product requirements. Commonly requested documents include:</p>
+
+            <ul>
+              <li>PAN card.</li>
+              <li>GST registration certificate.</li>
+              <li>Cancelled cheque or bank verification details.</li>
+              <li>Authorised signatory's signature.</li>
+              <li>Trademark certificate for the brand owner, or an authorisation letter/NOC from the brand owner.</li>
+              <li>Brand information, product images and catalogue details.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> Myntra evaluates brands and product
+              catalogues before onboarding. Registration does not guarantee
+              brand approval or account activation.
+            </div>
+          </article>
+
+          <!-- WALMART -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/walmart.svg" alt="Walmart"
+                  onerror="this.outerHTML='<i class=&quot;fa-solid fa-globe&quot;></i>'">
+              </div>
+              <div>
+                <h3>Walmart Marketplace</h3>
+                <small>Sell from India to the US</small>
+              </div>
+            </div>
+
+            <p>Walmart has additional cross-border eligibility requirements for Indian sellers.</p>
+
+            <ul>
+              <li>GSTIN and business documents applicable to your business structure.</li>
+              <li>Proof of business name and address, such as a recent bank statement or utility bill.</li>
+              <li>For companies and other eligible entities, incorporation documents may be required.</li>
+              <li>Existing marketplace or e-commerce selling history.</li>
+              <li>A US return shipping address.</li>
+              <li>A supported payout provider such as Payoneer or PingPong.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> Walmart has specific business eligibility
+              rules. HUF businesses are not eligible under its India seller
+              guidance. You must already meet its experience, return-address
+              and payout requirements before proceeding.
+            </div>
+          </article>
+
+          <!-- EBAY -->
+
+          <article class="eligibility-card">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/ebay.svg" alt="eBay"
+                  onerror="this.outerHTML='<i class=&quot;fa-brands fa-ebay&quot;></i>'">
+              </div>
+              <div>
+                <h3>eBay</h3>
+                <small>International selling from India</small>
+              </div>
+            </div>
+
+            <p>For Indian sellers registering through eBay's cross-border trade programme, prepare:</p>
+
+            <ul>
+              <li>PAN card.</li>
+              <li>Proof of identity.</li>
+              <li>Proof of address.</li>
+              <li>GSTIN certificate.</li>
+              <li>Importer Exporter Code (IEC).</li>
+              <li>Business, product and payout information requested during onboarding.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> IEC is required for the stated Indian
+              cross-border seller route. Export documentation, shipping,
+              customs and applicable taxes are separate from Rigel's
+              registration service.
+            </div>
+          </article>
+
+          <!-- ALIBABA -->
+
+          <article class="eligibility-card wide">
+            <div class="eligibility-title">
+              <div class="eligibility-logo">
+                <img src="Images/logos/alibaba.svg" alt="Alibaba.com"
+                  onerror="this.outerHTML='<i class=&quot;fa-solid fa-building&quot;></i>'">
+              </div>
+              <div>
+                <h3>Alibaba.com</h3>
+                <small>Basic supplier presence</small>
+              </div>
+            </div>
+
+            <p>
+              Our package covers creating a basic Alibaba.com supplier presence
+              for an Indian business. Keep your business name, business contact
+              information, address and relevant business details ready.
+            </p>
+
+            <ul>
+              <li>Business name and contact details.</li>
+              <li>Business address and company information.</li>
+              <li>Business email and phone number.</li>
+              <li>Product and supplier profile information.</li>
+              <li>Business registration details if requested during verification.</li>
+            </ul>
+
+            <div class="requirement-warning">
+              <strong>Important:</strong> The package does not include paid
+              Gold Supplier membership, premium subscriptions, paid verification
+              or other Alibaba.com upgrades. These require separate payment
+              directly to Alibaba.com.
+            </div>
+          </article>
+
+        </div>
+
+        <div class="common-docs">
+          <h3>Keep these documents and details handy</h3>
+          <p>
+            Not every platform requires every document. The exact checklist
+            depends on your business structure, products and chosen marketplace.
+          </p>
+
+          <div class="common-docs-grid">
+            <div class="common-doc"><i class="fa-solid fa-id-card"></i> PAN card</div>
+            <div class="common-doc"><i class="fa-solid fa-file-invoice"></i> GSTIN details, if applicable</div>
+            <div class="common-doc"><i class="fa-solid fa-building"></i> Business registration proof, if applicable</div>
+            <div class="common-doc"><i class="fa-solid fa-building-columns"></i> Bank account details</div>
+            <div class="common-doc"><i class="fa-solid fa-location-dot"></i> Business address proof</div>
+            <div class="common-doc"><i class="fa-solid fa-mobile-screen"></i> Active mobile number</div>
+            <div class="common-doc"><i class="fa-solid fa-envelope"></i> Email address</div>
+            <div class="common-doc"><i class="fa-solid fa-box"></i> Product and brand details</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ADDITIONAL COSTS -->
+
+    <section class="section" id="additional-costs">
+      <div class="container cost-layout">
+
+        <div class="cost-intro">
+          <span class="eyebrow">Know what is included</span>
+          <h2>Your registration package is not a marketplace subscription.</h2>
+          <p>
+            The package price covers Rigel Enterprises' stated account
+            registration service. Marketplaces may have their own selling,
+            subscription, fulfilment and other charges.
+          </p>
+          <p>
+            We want you to understand these costs before you begin, so there
+            are no surprises after registration.
+          </p>
+          <a href="contactus.html" class="btn">
+            Ask About Your Requirements
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="cost-list">
+
+          <div class="cost-item">
+            <i class="fa-solid fa-percent"></i>
+            <div>
+              <strong>Marketplace selling fees and commissions</strong>
+              <p>
+                Marketplaces may deduct referral fees, commissions, closing
+                fees or other selling charges from orders. Rates vary by
+                platform, category, product and selling programme.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-item">
+            <i class="fa-solid fa-truck-fast"></i>
+            <div>
+              <strong>Shipping and fulfilment</strong>
+              <p>
+                Shipping, storage, packing, fulfilment, returns and
+                weight-handling charges may apply depending on the platform
+                and fulfilment method you choose.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-item">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>
+              <strong>Advertising and promotions</strong>
+              <p>
+                Sponsored listings, marketplace advertising and promotional
+                campaigns are optional services and are not included in
+                account registration.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <div>
+              <strong>Additional registrations and compliance</strong>
+              <p>
+                IEC, product certificates, licences, trademark-related
+                requirements and other compliance work may involve separate
+                government, professional or third-party charges.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-item">
+            <i class="fa-solid fa-globe"></i>
+            <div>
+              <strong>International selling requirements</strong>
+              <p>
+                Walmart and eBay may involve additional costs for international
+                payouts, return arrangements, export logistics, customs,
+                duties and applicable taxes.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-item">
+            <i class="fa-solid fa-crown"></i>
+            <div>
+              <strong>Paid subscriptions and upgrades</strong>
+              <p>
+                Paid marketplace memberships, premium supplier plans and
+                optional upgrades are not included unless explicitly stated
+                in the selected service.
+              </p>
+            </div>
+          </div>
+
+          <div class="cost-disclaimer">
+            <strong>Please note:</strong> Third-party charges are not included
+            in Rigel's package prices. Any applicable marketplace or external
+            service fees are payable separately. We will clarify relevant
+            requirements before proceeding with your registration.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ALIBABA CLARIFICATION -->
+
+    <section class="alibaba-section">
+      <div class="container">
+        <div class="alibaba-box">
+          <div>
+            <span class="alibaba-label">Included in the 5-account package</span>
+            <h2>Alibaba.com basic supplier presence</h2>
+            <p>
+              Want to showcase your business to international buyers?
+              Our five-account package can include a basic Alibaba.com
+              supplier presence. Paid Gold Supplier membership, premium
+              subscriptions and paid upgrades are not included.
+            </p>
+          </div>
+
+          <a href="contactus.html" class="btn btn-dark-outline">
+            Contact Sales
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DROPSHIPPING CROSS-SELL -->
+
+    <section class="dropship-section" id="dropshipping">
+      <div class="container">
+
+        <div class="dropship-heading">
+          <span class="eyebrow">More ways to grow your business</span>
+          <h2>Want to explore dropshipping too?</h2>
+          <p>
+            Your seller registration is just one way to start selling online.
+            You can also join Rigel's dropshipping platform. Start with the
+            Free plan at no additional plan cost, or explore the Silver plan
+            for more features.
+          </p>
+        </div>
+
+        <div class="dropship-grid">
+
+          <article class="dropship-card">
+            <span class="plan-name">Start without a plan fee</span>
+            <h3>Free Plan</h3>
+            <div class="dropship-price">₹0 <small>/ no plan charge</small></div>
+
+            <p>
+              Explore the dropshipping platform and get started without
+              paying an additional plan fee.
+            </p>
+
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Free account creation</li>
+              <li><i class="fa-solid fa-check"></i> Platform access and exploration</li>
+              <li><i class="fa-solid fa-check"></i> Learn how the platform works</li>
+            </ul>
+
+            <a href="rigelaccount.html" class="btn btn-outline">
+              Start for Free
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="dropship-card silver">
+            <span class="plan-name">For a more complete setup</span>
+            <h3>Silver Plan</h3>
+            <div class="dropship-price">₹1,299 <small>/ plan price</small></div>
+
+            <p>
+              Upgrade to Silver for expanded product and operational
+              features within Rigel's dropshipping platform.
+            </p>
+
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Access to the Silver plan's product inventory</li>
+              <li><i class="fa-solid fa-check"></i> Product listing and promotion features</li>
+              <li><i class="fa-solid fa-check"></i> Packaging-related features</li>
+              <li><i class="fa-solid fa-check"></i> More features than the Free plan</li>
+            </ul>
+
+            <a href="dropshipping.html" class="btn">
+              Explore Silver
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </article>
+
+        </div>
+
+        <p class="dropship-footnote">
+          The Free dropshipping plan has no additional plan charge. The Silver
+          plan is optional and costs ₹1,299. Product costs, order-related
+          expenses and any other applicable operational charges are separate
+          and subject to the relevant plan terms. Customers can review all
+          available plan details before upgrading.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section section-soft">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">A clear registration process</span>
+          <h2>How it works</h2>
+          <p>
+            We first understand your business and the platforms you want
+            to join. Then we check the relevant requirements before
+            beginning registration.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="process-number">01</div>
+            <h3>Choose your package</h3>
+            <p>
+              Select individual registration, the three-account package
+              or the five-account package.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">02</div>
+            <h3>Share your details</h3>
+            <p>
+              Tell us about your business, products and chosen platforms.
+              Share the relevant documents for verification.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">03</div>
+            <h3>Eligibility review</h3>
+            <p>
+              We check the applicable platform requirements and identify
+              any additional documents or third-party costs.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">04</div>
+            <h3>Registration process</h3>
+            <p>
+              Once the requirements are confirmed, we proceed with the
+              registration work on your behalf.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="section" id="faq">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2>Things you should know</h2>
+          <p>
+            A few important details about seller registration, platform
+            eligibility and additional charges.
+          </p>
+        </div>
+
+        <div class="faq-list">
+
+          <details>
+            <summary>Are these packages available for sellers outside India?</summary>
+            <p>
+              No. Rigel Enterprises currently handles seller registration
+              for Indian businesses and sellers only. Individual marketplace
+              eligibility requirements still apply.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I choose any five platforms in the ₹799 package?</summary>
+            <p>
+              Yes. You can select any five from Amazon, Flipkart, Meesho,
+              Myntra, Walmart, eBay and Alibaba.com. Each selected platform
+              has its own eligibility and documentation requirements.
+            </p>
+          </details>
+
+          <details>
+            <summary>Which platforms are included in the ₹399 package?</summary>
+            <p>
+              The ₹399 package includes registration for Amazon, Flipkart
+              and Meesho.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does the package price include marketplace fees?</summary>
+            <p>
+              No. The package price is Rigel's registration service charge.
+              Marketplace commissions, subscriptions, fulfilment, shipping,
+              advertising, export-related expenses and other applicable
+              third-party charges are separate.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I register on Walmart from India?</summary>
+            <p>
+              Walmart has an India seller programme for selling to customers
+              in the United States. Indian applicants must meet its business
+              eligibility requirements, including existing e-commerce selling
+              history, a US return address and a supported payout provider.
+              Registration is subject to Walmart's approval.
+            </p>
+          </details>
+
+          <details>
+            <summary>Do I need IEC to register on eBay?</summary>
+            <p>
+              For Indian sellers using eBay's cross-border trade programme,
+              IEC is among the required documents. Export-related compliance
+              and costs are separate from Rigel's registration package.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does the Alibaba.com registration include Gold Supplier membership?</summary>
+            <p>
+              No. The package covers only a basic Alibaba.com supplier
+              presence. Gold Supplier membership, paid verification and
+              premium subscriptions are not included. For paid upgrades,
+              contact our sales team.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I also use Rigel's dropshipping service?</summary>
+            <p>
+              Yes. You can start with the Free dropshipping plan without
+              an additional plan charge, or choose the Silver plan at
+              ₹1,299. You can explore the dropshipping plans before
+              deciding to upgrade.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does registration guarantee marketplace approval?</summary>
+            <p>
+              No. Rigel handles the registration work, but each marketplace
+              independently reviews applications and decides whether to
+              approve or activate a seller account. Approval is subject
+              to the marketplace's eligibility and verification process.
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="final-cta-inner">
+          <h2>Ready to register your seller accounts?</h2>
+          <p>
+            Tell us about your business and the marketplaces you want to
+            join. We'll help identify the applicable requirements before
+            proceeding.
+          </p>
+
+          <a href="#packages" class="btn">
+            Get Started with Rigel
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BACK TO TOP -->
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- FOOTER -->
+
+  <footer class="rg-footer" aria-label="Site footer">
+    <div class="rg-footer-inner">
+      <div class="rg-footer-grid">
+
+        <div>
+          <a class="rg-footer-brand" href="rigelhome.html">Rigel Enterprises</a>
+          <p class="rg-footer-about">
+            Registrations, e-commerce seller services and dropshipping
+            support for growing businesses.
+          </p>
+        </div>
+
+        <nav aria-label="Services">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="gst.html">GST Registration</a></li>
+            <li><a href="msme.html">MSME Registration</a></li>
+            <li><a href="fssai.html">FSSAI License</a></li>
+            <li><a href="seller.html">E-commerce Seller Registration</a></li>
+            <li><a href="listing.html">Product Listing</a></li>
+            <li><a href="pan.html">PAN Card Updation</a></li>
+            <li><a href="logo.html">Logo Designing</a></li>
+            <li><a href="smm.html">Social Media Marketing</a></li>
+            <li>Company Registration <span class="rg-soon">Coming soon</span></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="dropshipping.html">Dropshipping</a></li>
+            <li><a href="mailto:careers@rigelenterprises.in?subject=Career%20Enquiry">Careers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="rg-contact">
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>B-50, Mundka, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>96/240, Neelwal, Delhi 110041</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919911376325">+91 99113 76325</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>Sales</strong>
+                <a href="mailto:sales@rigelenterprises.in">sales@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>
+                <strong>General enquiries</strong>
+                <a href="mailto:info@rigelenterprises.in">info@rigelenterprises.in</a>
+              </span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>
+                <strong>Support</strong>
+                <a href="mailto:support@rigelenterprises.in">support@rigelenterprises.in</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rg-footer-bottom">
+        <span>&copy;2027 Rigel Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // Back to top: show after 30% scrolling on mobile/tablet only.
+    const backToTop = document.querySelector(".back-to-top");
+
+    function updateBackToTop() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollPercentage = scrollableHeight > 0
+        ? window.scrollY / scrollableHeight
+        : 0;
+
+      const isMobile = window.innerWidth <= 768;
+
+      backToTop.classList.toggle(
+        "show",
+        isMobile && scrollPercentage >= 0.3
+      );
+    }
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    updateBackToTop();
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      siteMenu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    siteMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  </script>
+
+</body>
+</html>
+
