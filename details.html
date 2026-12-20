@@ -1014,9 +1014,36 @@
           animation-duration: .01ms !important;
         }
       }
+
+      /* OTP buttons: clearly clickable vs not clickable */
+      #send-otp, #verify-otp { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(23, 43, 77, .2) }
+      #send-otp:hover:not(:disabled), #verify-otp:hover:not(:disabled) { background: var(--navy2) }
+      #send-otp:disabled, #verify-otp:disabled { background: #e5e7eb; color: #98a2b3; box-shadow: none; opacity: 1; cursor: not-allowed }
+      #send-otp.is-verified:disabled { background: var(--green); color: #fff }
+      .opt { color: var(--muted); font-weight: 500; font-size: .9em }
+      .choice-desc { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 2px; line-height: 1.45 }
+
+      /* Desktop tip: only ever visible on small screens */
+      .desktop-tip { display: none; align-items: center; gap: 10px; background: #fff7e6; border-bottom: 1px solid #f5d9a8; color: #7a4b00; font-size: 13px; line-height: 1.45; padding: 10px 14px }
+      .desktop-tip span { flex: 1 }
+      .desktop-tip button { border: 0; background: transparent; color: #7a4b00; font-size: 18px; cursor: pointer; padding: 4px 8px }
+      @media (max-width: 900px) { .desktop-tip.show { display: flex } }
+
+      /* Floating help button */
+      .help-widget { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px }
+      .help-fab { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(229, 57, 53, .35); transition: .2s }
+      .help-fab:hover { background: var(--red-dark); transform: translateY(-2px) }
+      .help-fab:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px }
+      .help-popup { width: min(260px, calc(100vw - 36px)); background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; animation: helpIn .18s ease-out }
+      .help-popup[hidden] { display: none }
+      .help-popup p { margin: 0 0 12px; font-weight: 700; color: var(--navy); font-size: 14px }
+      .help-popup .btn { width: 100%; min-height: 42px }
+      @keyframes helpIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+      .back-to-top { bottom: 86px }
     </style>
   </head>
   <body class="is-loading">
+    <div class="desktop-tip" id="desktop-tip" role="note"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span><strong>Tip:</strong> for the easiest payment, open this page on a desktop or laptop. You can then scan our payment QR code with your phone.</span><button type="button" id="tip-close" aria-label="Dismiss tip">&times;</button></div>
     <div class="details-splash" id="details-splash" aria-label="Loading Rigel service details">
       <img class="details-splash-logo" src="Images/Rigellogowhite3.jpg" alt="Rigel Enterprises">
       <div class="details-splash-spinner" aria-hidden="true"></div>
@@ -1068,7 +1095,7 @@
               <div class="field"><label for="mobile">Mobile number <span class="required">*</span></label><input
                   id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}"
                   placeholder="10-digit mobile number" autocomplete="tel-national" required><span class="hint">We'll use
-                  this number for calls and service updates. No mobile OTP is required.</span></div>
+                  this number for calls and service updates.</span></div>
               <div class="field full"><label for="email">Email address <span class="required">*</span></label><input
                   id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
               </div>
@@ -1201,6 +1228,13 @@
         <div class="rg-footer-bottom"><span>&copy;2027 Rigel Enterprises. All rights reserved.</span></div>
       </div>
     </footer>
+    <div class="help-widget" id="help-widget">
+      <div class="help-popup" id="help-popup" role="dialog" aria-label="Need help?" hidden>
+        <p>Need help with your request?</p>
+        <a class="btn btn-primary" href="contactus.html">Contact us</a>
+      </div>
+      <button type="button" class="help-fab" id="help-fab" aria-label="Need help?" aria-expanded="false" aria-controls="help-popup"><i class="fa-solid fa-headset" aria-hidden="true"></i></button>
+    </div>
     <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 
     <script>
@@ -1217,9 +1251,39 @@
       const DRAFT_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
       const CONTACT_URL = "contactus.html";
       const PAYMENT_URL = "payments/payment.html";
+      // ---- TESTING BACKDOOR: open details.html?bypass=<key> to skip the email OTP. ----
+      // Set ALLOW_OTP_BYPASS = false before going live (anyone can read this key in the page source).
+      const ALLOW_OTP_BYPASS = true;
+      const OTP_BYPASS_KEY = "rigel-test-2026";
+      const OTP_BYPASS_ACTIVE = ALLOW_OTP_BYPASS && new URLSearchParams(location.search).get("bypass") === OTP_BYPASS_KEY;
+      // FSSAI prices by category and duration. null = price not set yet, so the customer is sent to Contact Sales.
+      const FSSAI_DURATIONS = ["1 year", "5 years"];
+      const FSSAI_PRICES = {
+        "Basic Registration": { "1 year": 299, "5 years": null }, // TODO: add 5-year price
+        "State Licence": { "1 year": 5599, "5 years": null }, // TODO: add 5-year price
+        "Central Licence": { "1 year": 8499, "5 years": null } // TODO: add 5-year price
+      };
+      const LISTING_SERVICE_INFO = {
+        "Standard Product Listing": "We create your product listing on the marketplace using the title, description, images and details you give us.",
+        "Keyword-Optimised Product Listing": "Everything in a standard listing, plus we research the keywords shoppers search for and write the title, bullet points and description around them so your product is easier to find.",
+        "Marketplace Advertising Management": "We set up and run paid ad campaigns for the listings you choose. Your ad budget is paid separately to the marketplace.",
+        "Sales Event Enrolment": "We enrol your eligible listings in marketplace sales events such as festive and deal-day sales.",
+        "Product Review Management": "We help you monitor and respond to customer reviews and report policy-violating reviews through the marketplace's official process. No fake or paid reviews. Quoted separately."
+      };
+      const CHOICE_LABELS = {
+        sellerPlatforms: "Platforms selected",
+        sellerExtra: "Additional platforms (₹199 each)",
+        listingMarketplaces: "Marketplaces",
+        listingServices: "Services needed",
+        fssaiActivities: "Business activities",
+        fssaiOverride: "Chose own FSSAI category",
+        smmPlatforms: "Platforms to promote on",
+        smmExtras: "Additional requirements",
+        logoExtras: "Additional design work"
+      };
       const $ = (id) => document.getElementById(id);
       const form = $("details-form");
-      let emailVerified = false;
+      let emailVerified = OTP_BYPASS_ACTIVE;
       let otpChallengeId = "";
       let currentResult = null;
       let campaigns = [];
@@ -1236,7 +1300,7 @@
       const checked = name => [...document.querySelectorAll(`[name="${name}"]:checked`)].map(x => x.value);
       const radio = name => document.querySelector(`[name="${name}"]:checked`)?.value || "";
       const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
-      const field = (id, label, type = "text", opts = {}) => `<div class="field ${opts.full?"full":""}"><label for="${id}">${label}${opts.required===false?"":" <span class=required>*</span>"}</label>${type==="textarea"?`<textarea id="${id}" name="${id}" ${opts.required===false?"":"required"} placeholder="${opts.placeholder||""}"></textarea>`:type==="select"?`<select id="${id}" name="${id}" ${opts.required===false?"":"required"}><option value="">Select an option</option>${(opts.options||[]).map(x=>`<option>${escapeHtml(x)}</option>`).join("")}</select>`:`<input id="${id}" name="${id}" type="${type}" ${opts.required===false?"":"required"} placeholder="${opts.placeholder||""}" ${opts.min!==undefined?`min="${opts.min}"`:""} ${opts.step?`step="${opts.step}"`:""}>`}</div>`;
+      const field = (id, label, type = "text", opts = {}) => `<div class="field ${opts.full?"full":""}"><label for="${id}">${label}${opts.required===false?(opts.noTag||/optional|if available|if applicable/i.test(label)?"":" <span class=opt>(optional)</span>"):" <span class=required>*</span>"}</label>${type==="textarea"?`<textarea id="${id}" name="${id}" ${opts.required===false?"":"required"} placeholder="${opts.placeholder||""}"></textarea>`:type==="select"?`<select id="${id}" name="${id}" ${opts.required===false?"":"required"}><option value="">Select an option</option>${(opts.options||[]).map(x=>`<option>${escapeHtml(x)}</option>`).join("")}</select>`:`<input id="${id}" name="${id}" type="${type}" ${opts.required===false?"":"required"} placeholder="${opts.placeholder||""}" ${opts.min!==undefined?`min="${opts.min}"`:""} ${opts.step?`step="${opts.step}"`:""}>`}</div>`;
       const choices = (name, label, options, {
         multi = false,
         required = true,
@@ -1334,11 +1398,12 @@
         $("verify-otp").disabled = !emailOk || !/^\d{6}$/.test(val("emailOtp"));
         $("verify-otp").classList.toggle("hidden", !resendAvailableAt || emailVerified);
         $("to-service").disabled = !emailVerified;
+        $("send-otp").classList.toggle("is-verified", emailVerified);
         if (cooldown) {
           const seconds = Math.ceil((resendAvailableAt - Date.now()) / 1000);
           $("send-otp").textContent = `Resend in ${seconds}s`;
         } else {
-          $("send-otp").textContent = emailVerified ? "Email verified" : "Send email OTP";
+          $("send-otp").textContent = emailVerified ? (OTP_BYPASS_ACTIVE ? "Verification skipped (test)" : "Email verified") : "Send email OTP";
         }
       }
 
@@ -1353,11 +1418,11 @@
       }
       ["fullName", "mobile", "email", "emailOtp"].forEach(id => $(id).addEventListener("input", () => {
         if (id === "email") {
-          emailVerified = false;
+          emailVerified = OTP_BYPASS_ACTIVE;
           resendAvailableAt = 0;
           clearInterval(resendTicker);
           $("emailOtp").value = "";
-          $("otp-status").textContent = "Email changed. Request a new verification code.";
+          $("otp-status").textContent = OTP_BYPASS_ACTIVE ? "Test mode: email verification is skipped." : "Email changed. Request a new verification code.";
           $("otp-status").style.color = "";
         }
         if (id === "emailOtp") $("emailOtp").value = $("emailOtp").value.replace(/\D/g, "").slice(0, 6);
@@ -1426,6 +1491,10 @@
           alert("Please enter your full name and a valid 10-digit mobile number.");
           return;
         }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) {
+          alert("Please enter a valid email address.");
+          return;
+        }
         setStep(2);
       });
 
@@ -1469,11 +1538,11 @@
         if (service === "GST Registration") html = `<div class=section-kicker>GST registration requirements</div><h2>Let's get your GST registration underway.</h2><p class=step-intro>Tell us a little about your registration requirements. This helps our team understand your needs and check which documents may be required. No document uploads are needed at this stage.</p><div class=field-grid>${field("gstBusinessName","1. Business name","text",{required:false,full:true,placeholder:"Share your business or proposed company name"})}${field("gstState","2. State of principal place of business","select",{options:indianStates,full:true})}</div>${choices("gstPremises","3. What is the ownership status of your business premises?",["Owned by me / my business","Rented or leased","Owned by a family member"])}<div id="gst-premises-followup"></div>`;
         else if (service === "MSME Registration") html = `<div class=section-kicker>MSME / Udyam registration</div><h2>Let's get your MSME registration started.</h2><p class=step-intro>A few details will help us check your registration requirements. You won't need to upload documents at this stage.</p><div class=field-grid>${field("msmeName","1. Business or organisation name","text",{full:true,placeholder:"Enter the business name"})}${field("msmeType","2. Type of business or organisation","select",{options:["Individual / Proprietorship","Partnership Firm","LLP","Private Limited Company","Public Limited Company","OPC","HUF","Society / Trust / Cooperative","Other"]})}</div>${choices("msmeAadhaar","3. Is the required person's Aadhaar available, and can they access the mobile number linked to it?",["Yes, both are available.","Aadhaar is available, but access to its linked mobile number is not.","Not sure."])}<p class=hint>The required person depends on the business structure. Aadhaar authentication will be needed during registration.</p>${choices("msmePan","4. Is PAN available for the business or the appropriate individual?",["Yes","No","Not sure"])}<p class=hint>For example, a proprietorship may use the proprietor's PAN, while other organisation types have their applicable PAN requirements.</p>${choices("msmeGst","5. Does the business have GST registration?",["Yes, GSTIN is available.","No, the business is not registered under GST.","GST registration is not applicable / exempt.","Not sure."])}<p class=hint>GSTIN requirements depend on the applicable GST provisions.</p>${choices("msmePrevious","6. Has this business previously received any MSME or Udyam registration?",["No, this is the first registration.","Yes, it has an Udyam Registration.","Yes, it has an older Udyog Aadhaar (UAM).","Not sure."])}`;
         else if (service === "Social Media Marketing") html = `<div class=section-kicker>Social media marketing</div><h2>Tell us about your business and marketing goals.</h2><div class=field-grid>${field("smmName","Business or brand name","text",{full:true})}${field("smmProducts","What products does the business sell, or what services does it provide?","textarea",{required:false,full:true})}${field("smmWebsite","Website URL (if available)","url",{required:false})}${field("smmPresence","Existing online presence: social pages, marketplace stores or other links","textarea",{required:false,full:true})}</div><div class=question><p class=question-title>Which platforms would you like Rigel to promote your business on? <span class=required>*</span></p><p class=hint>Select one or more platforms. They are grouped according to the categories on our Social Media Marketing page.</p>${platformGroups()}</div><div id=smm-platform-questions></div><div class=subpanel><h3>Creative materials for your included poster and promotional reel</h3>${choices("smmLogo","Do you already have a logo?",["Yes","No","Not sure"],{required:true})}${choices("smmAssets","Do you have product photographs, videos or other brand materials?",["Yes, all materials are available","Some materials are available","No, I need help"])}${field("smmMessage","Any particular message, offer or important details you want included?","textarea",{required:false,full:true})}</div><div class=subpanel><h3>Additional requirements</h3><p class=hint>Select any additional work you would like us to discuss. Selecting any option routes your request for a custom quotation instead of the standard ₹1,999 package payment.</p>${choices("smmExtras","What else do you need?",["SEO","Additional posters or reels","Ongoing advertising management","Social media account management","Other marketing requirements"],{multi:true,required:false})}${field("smmExtraDetails","Tell us more about your additional requirements","textarea",{required:false,full:true})}</div>`;
-        else if (service === "FSSAI License") html = `<div class=section-kicker>FSSAI registration / licence</div><h2>Tell us about your food business.</h2><p class=step-intro>We'll use your answers to identify the likely category and determine whether your application needs an individual review.</p><div class=field-grid>${field("fssaiState","1. State where your food business is located","select",{options:indianStates})}${field("fssaiDistrict","District","text")}</div>${choices("fssaiMultiState","Does your business operate in more than one state?",["No, only one state.","Yes, two or more states.","Not sure."])}<div id=fssai-states></div><div class=question><p class=question-title>2. What does your business do? Select all that apply. <span class=required>*</span></p><div class=choice-group>${fssaiActivities.map(a=>`<label class=choice><input type=checkbox name=fssaiActivities value="${escapeHtml(a)}"><span>${escapeHtml(a)}</span></label>`).join("")}</div></div><div id=fssai-conditional></div><div id=fssai-turnover></div><div class=warning><strong>Eligibility note:</strong> Turnover thresholds are general criteria and must be considered alongside the applicable Kind of Business and activity-specific rules. Complex activities or multi-state operations may need manual review.</div><div class=subpanel><h3>Optional category selection</h3><p class=hint>If you have a preferred category, you may request it even if the preliminary questionnaire suggests another route. This bypasses the page's preliminary recommendation only; it does not override FSSAI rules or guarantee approval. Team Rigel will verify the application before processing.</p>${choices("fssaiOverride","I want to select a specific FSSAI category and proceed to payment without the questionnaire's preliminary category check.",["I understand and want to choose my preferred category."],{required:false})}<div id=fssai-override-fields></div></div>`;
-        else if (service === "PAN Card Related") html = `<div class=section-kicker>PAN services</div><h2>Select your PAN service.</h2><p class=step-intro>Rigel provides online paperless PAN correction and physical-card reprint services only. We do not offer new PAN registration or physical / postal applications.</p>${choices("panService","1. Select your service",["Online PAN correction with physical card — ₹249","Online PAN correction with e-PAN only — ₹149","Physical PAN card reprint — ₹149"])}${choices("panExists","2. Do you already have a PAN number?",["Yes","No"])}${choices("panOwn","3. Is the PAN yours?",["Yes","No"])}${choices("panOnline","4. Are you comfortable completing an online paperless application?",["Yes","No"])}`;
-        else if (service === "LOGO Making") html = `<div class=section-kicker>Logo design</div><h2>Let's understand your brand.</h2><div class=field-grid>${field("logoName","Business or brand name","text",{full:true})}${field("logoBusiness","What does the business sell or provide?","textarea",{full:true})}${field("logoWebsite","Website or existing online presence (optional)","url",{required:false})}</div>${choices("logoType","Is this a new logo or a redesign of an existing logo?",["A new logo","Redesign of an existing logo"])}<div class=subpanel><h3>Additional requirements</h3><p class=hint>Select any additional design work you need. Any selection will be sent for a custom quotation.</p>${choices("logoExtras","Would you like any of the following?",["Additional logo concepts","Business card design","Letterhead or stationery design","Social media branding kit","Other design work"],{multi:true,required:false})}${field("logoExtraDetails","Please describe any additional design work","textarea",{required:false,full:true})}</div><div class=note>Standard logo package starts at ₹1,799. It includes one original logo concept with unlimited revisions and the agreed final file formats. Additional design work is quoted separately.</div>`;
-        else if (service === "E-commerce Seller Registration") html = `<div class=section-kicker>Seller account registration</div><h2>Choose your registration package.</h2><div class="service-grid"><!-- package cards rendered below --></div><div id=seller-package-area></div><div class=field-grid style="margin-top:20px">${field("sellerBusiness","Business or brand name","text",{full:true})}</div>${choices("sellerIndian","Are you registering as an Indian seller?",["Yes","No"])}${choices("sellerGst","Does the business have GST registration?",["Yes","No","Applied for","Not sure"])}<div id="seller-state"></div><div id=seller-platform-questions></div><div class=note><strong>Pickup address:</strong> The location where your products are stored, packed and made available for collection by the marketplace's delivery partner. It may be your shop, warehouse, office or home-based business location, subject to marketplace requirements. This may differ from your registered business address.</div><div id="seller-no-gst-ack-wrap" class="warning hidden"><label class="inline-check"><input type="checkbox" id="sellerNoGstAck"> I understand that if I register without a regular GSTIN using an eligible enrolment route, I may be restricted to selling within my registered state and must follow the applicable turnover and GST requirements.</label></div>`;
-        else if (service === "Product Listing") html = `<div class=section-kicker>Product listing services</div><h2>Tell us what you need listed or promoted.</h2><div class=field-grid>${field("listingBusiness","Business or brand name","text",{full:true})}${field("listingAccountUrl","Seller account / store URL (optional)","url",{required:false,full:true})}</div><div class=question><p class=question-title>Which marketplace(s) do you want to use? <span class=required>*</span></p><div class=choice-group>${marketplaces.map(x=>`<label class=choice><input type=checkbox name=listingMarketplaces value="${x}"><span>${x}</span></label>`).join("")}</div>${field("listingOther","If Other, please specify","text",{required:false})}</div>${choices("listingActive","Do you already have an active seller account on the selected marketplace(s)?",["Yes, on all selected marketplaces","Yes, on some of them","No","Not sure"])}<div class=question><p class=question-title>Select the services you need. <span class=required>*</span></p><div class=choice-group>${["Standard Product Listing","Keyword-Optimised Product Listing","Marketplace Advertising Management","Sales Event Enrolment","Product Review Management"].map(x=>`<label class=choice><input type=checkbox name=listingServices value="${x}"><span>${x}</span></label>`).join("")}</div></div><div id=listing-service-questions></div><div class=note><strong>Pricing:</strong> Standard listing ₹5 / ₹4 / ₹3 each; keyword-optimised listing ₹10 / ₹9 / ₹8 each; advertising management ₹5 / ₹4 / ₹3 per selected listing in each campaign; sales event enrolment ₹5 / ₹4 / ₹3 per selected listing for each event. Tiers are 1–199, 200–499 and 500+ respectively. Bulk tier rate applies to all listings in that particular service order. Each product variation counts as an individual listing; on Meesho, variations count as separate catalogues. Advertising budget, marketplace fees and promotional costs are separate.</div>`;
+        else if (service === "FSSAI License") html = `<div class=section-kicker>FSSAI registration / licence</div><h2>Tell us about your food business.</h2><p class=step-intro>We'll use your answers to identify the right category and price for your application.</p><div class=field-grid>${field("fssaiState","1. State where your food business is located","select",{options:indianStates,full:true})}</div>${choices("fssaiMultiState","Does your business operate in more than one state?",["No, only one state.","Yes, two or more states.","Not sure."])}<div id=fssai-states></div><div class=question><p class=question-title>2. What does your business do? Select all that apply. <span class=required>*</span></p><div class=choice-group>${fssaiActivities.map(a=>`<label class=choice><input type=checkbox name=fssaiActivities value="${escapeHtml(a)}"><span>${escapeHtml(a)}</span></label>`).join("")}</div></div><div id=fssai-conditional></div><div id=fssai-turnover></div><div class=warning><strong>Eligibility note:</strong> Turnover thresholds are general criteria and must be considered alongside the applicable Kind of Business and activity-specific rules.</div><div class=subpanel><h3>Already know your category? Choose it yourself</h3><p class=hint>If you have a preferred category, you may request it even if the preliminary questionnaire suggests another route. If you choose this, the other questions are skipped and you go straight to payment for the category and duration you pick. Team Rigel will verify the application before processing.</p>${choices("fssaiOverride","I want to select a specific FSSAI category and proceed to payment without the questionnaire's preliminary category check.",["I understand and want to choose my preferred category."],{required:false})}<div id=fssai-override-fields></div></div>`;
+        else if (service === "PAN Card Related") html = `<div class=section-kicker>PAN services</div><h2>Select your PAN service.</h2><p class=step-intro>Rigel provides online paperless PAN correction and physical-card reprint services only. We do not offer new PAN registration or physical / postal applications.</p>${choices("panService","1. Select your service",["Online PAN correction with physical card — ₹249","Online PAN correction with e-PAN only — ₹149","Physical PAN card reprint — ₹149"])}${choices("panExists","2. Do you already have a PAN number?",["Yes","No"])}${choices("panOnline","3. Are you comfortable completing an online paperless application?",["Yes","No"])}`;
+        else if (service === "LOGO Making") html = `<div class=section-kicker>Logo design</div><h2>Let's understand your brand.</h2><div class=field-grid>${field("logoName","Business or brand name","text",{full:true})}${field("logoBusiness","What does the business sell or provide?","textarea",{full:true})}${field("logoWebsite","Website or existing online presence (optional)","url",{required:false})}</div>${choices("logoType","Is this a new logo or a redesign of an existing logo?",["A new logo","Redesign of an existing logo"])}<div class=subpanel><h3>Additional requirements</h3><p class=hint>Select any additional design work you need. Any selection will be sent for a custom quotation.</p>${choices("logoExtras","Would you like any of the following?",["Additional logo concepts","Business card design","Letterhead or stationery design","Social media branding kit","Other design work"],{multi:true,required:false})}${field("logoExtraDetails","Please describe any additional design work","textarea",{required:false,full:true})}</div><div class=note>Standard logo package: ₹1,799. It includes one original logo concept with unlimited revisions and the agreed final file formats. Additional design work is quoted separately.</div>`;
+        else if (service === "E-commerce Seller Registration") html = `<div class=section-kicker>Seller account registration</div><h2>Choose your registration package.</h2><div class="service-grid"><!-- package cards rendered below --></div><div id=seller-package-area></div><div class=field-grid style="margin-top:20px">${field("sellerBusiness","Business or brand name","text",{full:true})}</div>${choices("sellerGst","Does the business have GST registration?",["Yes","No","Applied for","Not sure"])}<div id="seller-state"></div><div id=seller-platform-questions></div><div class=note><strong>Pickup address:</strong> The location where your products are stored, packed and made available for collection by the marketplace's delivery partner. It may be your shop, warehouse, office or home-based business location, subject to marketplace requirements. This may differ from your registered business address.</div><div id="seller-no-gst-ack-wrap" class="warning hidden"><label class="inline-check"><input type="checkbox" id="sellerNoGstAck"> I understand that if I register without a regular GSTIN using an eligible enrolment route, I may be restricted to selling within my registered state and must follow the applicable turnover and GST requirements.</label></div>`;
+        else if (service === "Product Listing") html = `<div class=section-kicker>Product listing services</div><h2>Tell us what you need listed or promoted.</h2><div class=field-grid>${field("listingBusiness","Business or brand name","text",{full:true})}${field("listingAccountUrl","Seller account / store URL (optional)","url",{required:false,full:true})}</div><div class=question><p class=question-title>Which marketplace(s) do you want to use? <span class=required>*</span></p><div class=choice-group>${marketplaces.map(x=>`<label class=choice><input type=checkbox name=listingMarketplaces value="${x}"><span>${x}</span></label>`).join("")}</div>${field("listingOther","If Other, please specify","text",{required:false})}</div>${choices("listingActive","Do you already have an active seller account on the selected marketplace(s)?",["Yes, on all selected marketplaces","Yes, on some of them","No","Not sure"])}<div class=question><p class=question-title>Select the services you need. <span class=required>*</span></p><div class=choice-group>${Object.entries(LISTING_SERVICE_INFO).map(([x,d])=>`<label class=choice><input type=checkbox name=listingServices value="${x}"><span><strong>${x}</strong><span class=choice-desc>${d}</span></span></label>`).join("")}</div></div><div id=listing-service-questions></div><div class=note><strong>Pricing:</strong> Standard listing ₹5 / ₹4 / ₹3 each; keyword-optimised listing ₹10 / ₹9 / ₹8 each; advertising management ₹5 / ₹4 / ₹3 per selected listing in each campaign; sales event enrolment ₹5 / ₹4 / ₹3 per selected listing for each event. Tiers are 1–199, 200–499 and 500+ respectively. For each service, the tier is based on the total quantity you enter for that service and its rate applies to all listings in it; each advertising campaign and each sales event is tiered on its own quantity. You only need to enter quantities for the marketplaces you want; leave the rest blank. Each product variation counts as an individual listing; on Meesho, variations count as separate catalogues. Advertising budget, marketplace fees and promotional costs are separate.</div>`;
         host.innerHTML = html;
         attachConditionalListeners(service);
         updateReviewButton();
@@ -1508,10 +1577,10 @@
         if (service === "E-commerce Seller Registration") {
           renderSellerPackages();
           document.querySelectorAll('[name="sellerGst"]').forEach(x => x.addEventListener("change", renderSellerState));
-          document.querySelectorAll('[name="sellerIndian"]').forEach(x => x.addEventListener("change", renderSellerQuestions));
         }
         if (service === "Product Listing") {
           document.querySelectorAll('[name="listingServices"]').forEach(x => x.addEventListener("change", renderListingQuestions));
+          document.querySelectorAll('[name="listingMarketplaces"]').forEach(x => x.addEventListener("change", refreshListingMarkets));
         }
         $("service-fields").querySelectorAll("input,select,textarea").forEach(el => el.addEventListener("change", () => {
           updateReviewButton();
@@ -1534,7 +1603,7 @@
       function renderSmmPlatformQuestions() {
         const selected = checked("smmPlatforms");
         const host = $("smm-platform-questions");
-        host.innerHTML = selected.length ? `<div class=subpanel><h3>Account setup — selected platforms only</h3><p class=hint>Answer the questions for each platform you selected. Choose Not sure if you need us to check.</p>${selected.map((p,i)=>`<div class=question><p class=question-title>${escapeHtml(p)}</p>${p==="Instagram"||p==="Facebook"?`<div class=field><label>Do you already have the relevant business page or account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div><div class=field><label>Is an advertising account already set up?</label><select name="smmAd_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:p==="Google Ads"?`<div class=field><label>Do you already have a Google Ads account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:p==="Amazon"||p==="Flipkart"||p==="Meesho"||p==="Myntra"||p==="AJIO"||p==="Nykaa"?`<div class=field><label>Do you have an active seller account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:`<div class=field><label>Do you already have the required business, advertising or platform account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`}<label class=inline-check><input type=checkbox name="smmSetup_${i}" value="Yes"> I need Rigel to help set up a missing account, wherever this service is supported.</label></div>`).join("")}</div>` : "";
+        host.innerHTML = selected.length ? `<div class=subpanel><h3>Account setup — selected platforms only</h3><p class=hint>Answer the questions for each platform you selected. Choose Not sure if you need us to check.</p>${selected.map((p,i)=>`<div class="question platform-block" data-platform="${escapeHtml(p)}"><p class=question-title>${escapeHtml(p)}</p>${p==="Instagram"||p==="Facebook"?`<div class=field><label>Do you already have the relevant business page or account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div><div class=field><label>Is an advertising account already set up?</label><select name="smmAd_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:p==="Google Ads"?`<div class=field><label>Do you already have a Google Ads account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:p==="Amazon"||p==="Flipkart"||p==="Meesho"||p==="Myntra"||p==="AJIO"||p==="Nykaa"?`<div class=field><label>Do you have an active seller account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`:`<div class=field><label>Do you already have the required business, advertising or platform account?</label><select name="smmAcc_${i}"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`}<label class=inline-check><input type=checkbox name="smmSetup_${i}" value="Yes"> I need Rigel to help set up a missing account, wherever this service is supported.</label></div>`).join("")}</div>` : "";
         host.querySelectorAll("input,select").forEach(el => el.addEventListener("change", () => {
           updateReviewButton();
           saveDraft();
@@ -1547,7 +1616,8 @@
         const v = radio("fssaiMultiState");
         $("fssai-states").innerHTML = v === "Yes, two or more states." ? field("fssaiOtherStates", "Which other states does your business operate in?", "textarea", {
           placeholder: "List all states",
-          full: true
+          full: true,
+          required: false
         }) : "";
         updateReviewButton();
         saveDraft();
@@ -1574,9 +1644,8 @@
         if (a.includes("Selling food through an online platform")) blocks += `<div class=subpanel><h3>Online food business</h3>${q("fssaiOwnOnline","Do you sell your own food products online?",["Yes","No","Both own and other sellers' products"])}${q("fssaiPlatformOperator","Do you operate an online platform that facilitates food sales by other businesses?",["Yes","No","Not sure"])}${q("fssaiOnlineChannels","Which platforms or channels do you use?")}</div>`;
         if (a.includes("Food vending stall, cart or vending machine")) blocks += `<div class=subpanel><h3>Food vending</h3>${q("fssaiVendingType","Do you operate a fixed stall, mobile cart or vending machine?",["Fixed stall","Mobile cart","Vending machine","More than one type"])}${q("fssaiVendingCount","How many vending machines or stalls do you operate?")}${q("fssaiVendingStates","Are they located in one state or multiple states?",["One state","Multiple states"])}</div>`;
         if (a.includes("Other food business") || a.includes("Not sure")) blocks += `<div class=subpanel><h3>Additional activity details</h3>${q("fssaiOtherActivity","Describe the food business and what you do.")}</div>`;
-        const needsTurnover = a.some(x => ["Restaurant, café, hotel or food service", "Bakery, sweets or confectionery shop", "Retail sale of food products", "Wholesale or distribution of food products", "Food catering"].includes(x));
         $("fssai-conditional").innerHTML = blocks;
-        $("fssai-turnover").innerHTML = needsTurnover ? `<div class=subpanel><h3>Annual turnover and preferred duration</h3>${turnoverField()}${field("fssaiDuration","Preferred registration / licence duration","select",{options:["1 year","2 years","3 years","4 years","5 years"]})}</div>` : "";
+        renderFssaiTurnover();
         $("fssai-conditional").querySelectorAll("input,select,textarea").forEach(el => el.addEventListener("change", () => {
           updateReviewButton();
           saveDraft();
@@ -1593,9 +1662,23 @@
 
       function renderFssaiOverride() {
         const yes = checked("fssaiOverride").length > 0;
-        $("fssai-override-fields").innerHTML = yes ? `<div class=field-grid style="margin-top:12px">${field("fssaiPreferredCategory","Preferred category","select",{options:["Basic Registration","State Licence","Central Licence"]})}${field("fssaiDuration","Preferred duration","select",{options:["1 year","2 years","3 years","4 years","5 years"]})}</div><p class=hint>We'll use the selected category and duration to show the corresponding configured price. Team Rigel will still review the application before proceeding.</p>` : "";
+        $("fssai-override-fields").innerHTML = yes ? `<div class=field-grid style="margin-top:12px">${field("fssaiPreferredCategory","Preferred category","select",{options:["Basic Registration","State Licence","Central Licence"]})}${field("fssaiDuration","Preferred duration","select",{options:FSSAI_DURATIONS})}</div><p class=hint>We'll use the selected category and duration to show the corresponding price.</p>` : "";
+        renderFssaiTurnover();
         updateReviewButton();
         saveDraft();
+      }
+
+      // Turnover + duration are shown for any activity, and hidden when the customer picks their own category.
+      function renderFssaiTurnover() {
+        const host = $("fssai-turnover");
+        if (!host) return;
+        const show = checked("fssaiActivities").length > 0 && checked("fssaiOverride").length === 0;
+        if (!show) {
+          host.innerHTML = "";
+          return;
+        }
+        if (host.firstElementChild) return;
+        host.innerHTML = `<div class=subpanel><h3>Annual turnover and preferred duration</h3>${turnoverField()}${field("fssaiDuration","Preferred registration / licence duration","select",{options:FSSAI_DURATIONS})}</div>`;
       }
 
       // Seller package selection and conditional platform checks
@@ -1683,7 +1766,7 @@
           host.innerHTML = "";
           return;
         }
-        host.innerHTML = `<div class=subpanel><h3>Platform-specific requirements</h3><p class=hint>Only the questions for your selected platforms are shown. If you're unsure, choose Not sure; Team Rigel will review it.</p>${selected.map((p,i)=>{let q="";const mk=(key,label,opts=["Yes","No","Not sure"])=>`<div class=field><label>${label}</label><select name="seller_${i}_${key}"><option value="">Select</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`;if(p==="Amazon")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div><div class=field><label>If no GSTIN, do you sell exclusively GST-exempt products?</label><select name=seller_${i}_exempt><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`;else if(p==="Flipkart")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div>`+mk("enrol","If no GSTIN, do you have or are you willing to obtain a GST Portal enrolment number?",["Already have one","Willing to obtain one","No","Not sure"])+mk("intra","Comfortable with intra-state sales only?")+mk("turnover","Turnover within applicable threshold?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?");else if(p==="Meesho")q=mk("gst","GSTIN available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div>`+mk("enrol","If no GSTIN, do you have an Enrolment ID / UIN?",["Yes","No, but willing to obtain it if eligible","No","Not sure"])+mk("intra","Comfortable with intra-state sales only?")+mk("turnover","Turnover within applicable threshold?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?");else if(p==="Myntra")q=mk("brand","Are you selling your own brand or another brand?",["Own brand","Another brand","Both","Not sure"])+mk("trademark","Do you have trademark ownership or acceptable brand-owner authorisation?",["Yes, brand is registered / approved","Yes, I have acceptable authorisation","No","Not sure"])+mk("gst","GSTIN available?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?")+mk("catalogue","Existing product catalogue available?");else if(p==="Walmart")q=mk("constitution","Business constitution?",["Proprietorship","Partnership","LLP","Private Limited Company","Public Limited Company","Other","Not sure"])+mk("gst","GSTIN available?")+mk("docs","Relevant business / entity registration documents available?")+mk("history","Existing e-commerce selling history?")+mk("usReturn","US return shipping address available?")+mk("payout","Supported payout provider / arrangement?",["Payoneer","PingPong","Another arrangement","No","Not sure"]);else if(p==="eBay")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+mk("iec","IEC available?")+mk("payout","Required international payout arrangement available?");else q=field(`seller_${i}_products`,"What products do you manufacture, supply or trade?","textarea",{required:false,full:true})+mk("contact","Business contact details available?")+mk("address","Business address available?")+mk("basic","Are you looking for a basic supplier presence only?",["Yes","No, I want paid Gold Supplier membership / premium upgrades","Not sure"]);return `<div class=question><p class=question-title>${p}</p><div class=field-grid>${q}</div></div>`;}).join("")}</div>`;
+        host.innerHTML = `<div class=subpanel><h3>Platform-specific requirements</h3><p class=hint>Only the questions for your selected platforms are shown. If you're unsure, choose Not sure; Team Rigel will review it.</p>${selected.map((p,i)=>{let q="";const mk=(key,label,opts=["Yes","No","Not sure"])=>`<div class=field><label>${label}</label><select name="seller_${i}_${key}"><option value="">Select</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`;if(p==="Amazon")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div><div class=field><label>If no GSTIN, do you sell exclusively GST-exempt products?</label><select name=seller_${i}_exempt><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>`;else if(p==="Flipkart")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div>`+mk("enrol","If no GSTIN, do you have or are you willing to obtain a GST Portal enrolment number?",["Already have one","Willing to obtain one","No","Not sure"])+mk("intra","Comfortable with intra-state sales only?")+mk("turnover","Turnover within applicable threshold?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?");else if(p==="Meesho")q=mk("gst","GSTIN available?")+`<div class=field><label>If GSTIN exists, which type?</label><select name=seller_${i}_gstType><option value="">Select</option><option>Regular</option><option>Composition</option><option>Not sure</option></select></div>`+mk("enrol","If no GSTIN, do you have an Enrolment ID / UIN?",["Yes","No, but willing to obtain it if eligible","No","Not sure"])+mk("intra","Comfortable with intra-state sales only?")+mk("turnover","Turnover within applicable threshold?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?");else if(p==="Myntra")q=mk("brand","Are you selling your own brand or another brand?",["Own brand","Another brand","Both","Not sure"])+mk("trademark","Do you have trademark ownership or acceptable brand-owner authorisation?",["Yes, brand is registered / approved","Yes, I have acceptable authorisation","No","Not sure"])+mk("gst","GSTIN available?")+mk("bank","Active bank account?")+mk("pickup","Pickup address available?")+mk("catalogue","Existing product catalogue available?");else if(p==="Walmart")q=mk("constitution","Business constitution?",["Proprietorship","Partnership","LLP","Private Limited Company","Public Limited Company","Other","Not sure"])+mk("gst","GSTIN available?")+mk("docs","Relevant business / entity registration documents available?")+mk("history","Existing e-commerce selling history?")+mk("usReturn","US return shipping address available?")+mk("payout","Supported payout provider / arrangement?",["Payoneer","PingPong","Another arrangement","No","Not sure"]);else if(p==="eBay")q=mk("pan","PAN available?")+mk("gst","GSTIN available?")+mk("iec","IEC available?")+mk("payout","Required international payout arrangement available?");else q=field(`seller_${i}_products`,"What products do you manufacture, supply or trade?","textarea",{required:false,full:true})+mk("contact","Business contact details available?")+mk("address","Business address available?")+mk("basic","Are you looking for a basic supplier presence only?",["Yes","No, I want paid Gold Supplier membership / premium upgrades","Not sure"]);return `<div class="question platform-block" data-platform="${p}"><p class=question-title>${p}</p><div class=field-grid>${q}</div></div>`;}).join("")}</div>`;
         host.querySelectorAll("input,select,textarea").forEach(el => el.addEventListener("change", () => {
           updateReviewButton();
           saveDraft();
@@ -1700,12 +1783,24 @@
           min: 1,
           placeholder: "Enter quantity"
         });
-        if (services.includes("Standard Product Listing")) h += `<div class=subpanel><h3>Standard Product Listing</h3>${markets.map((m,i)=>qtyField(`std_${i}`,`${m}: how many product listings?`)).join("")}${choices("stdReady","Are product titles, descriptions, images and other required product details ready?",["Yes, everything is ready","Some details are ready","No, I need help preparing them"])}</div>`;
-        if (services.includes("Keyword-Optimised Product Listing")) h += `<div class=subpanel><h3>Keyword-Optimised Product Listing</h3>${markets.map((m,i)=>qtyField(`kw_${i}`,`${m}: how many product listings?`)).join("")}${choices("kwImages","Do you have product images available for all listings?",["Yes","For some products","No"])}</div>`;
-        if (services.includes("Marketplace Advertising Management")) h += `<div class=subpanel><h3>Marketplace Advertising Management</h3>${field("adMainName","Campaign name","text")}${markets.map((m,i)=>qtyField(`ad_${i}`,`${m}: how many product listings in this campaign?`)).join("")}${choices("adAccount","Is your marketplace advertising account already set up?",["Yes","No","Not sure"])}${choices("adBudget","Is advertising budget available in your seller advertising account?",["Yes","No","Not sure"])}<label class=inline-check><input type=checkbox id=multiCampaign> I want to advertise in multiple campaigns.</label><div id=campaign-entries></div><button type=button class="btn btn-secondary hidden" id=add-campaign>Add another campaign</button></div>`;
+        if (services.includes("Standard Product Listing")) h += `<div class=subpanel><h3>Standard Product Listing</h3>${qtyGroup("std","number of listings")}${choices("stdReady","Are product titles, descriptions, images and other required product details ready?",["Yes, everything is ready","Some details are ready","No, I need help preparing them"],{required:false})}</div>`;
+        if (services.includes("Keyword-Optimised Product Listing")) h += `<div class=subpanel><h3>Keyword-Optimised Product Listing</h3>${qtyGroup("kw","number of listings")}${choices("kwImages","Do you have product images available for all listings?",["Yes","For some products","No"],{required:false})}</div>`;
+        if (services.includes("Marketplace Advertising Management")) h += `<div class=subpanel><h3>Marketplace Advertising Management</h3>${field("adMainName","Campaign name","text",{required:false})}${qtyGroup("ad","listings in this campaign")}${choices("adAccount","Is your marketplace advertising account already set up?",["Yes","No","Not sure"],{required:false})}${choices("adBudget","Is advertising budget available in your seller advertising account?",["Yes","No","Not sure"],{required:false})}<label class=inline-check><input type=checkbox id=multiCampaign> I want to advertise in multiple campaigns.</label><div id=campaign-entries></div><button type=button class="btn btn-secondary hidden" id=add-campaign>Add another campaign</button></div>`;
         if (services.includes("Sales Event Enrolment")) h += `<div class=subpanel><h3>Sales Event Enrolment</h3><div id=event-entries></div><button type=button class="btn btn-secondary" id=add-event>Add another sales event</button></div>`;
         if (services.includes("Product Review Management")) h += `<div class=subpanel><h3>Product Review Management</h3>${field("reviewMarketplace","Which marketplace do you need review management for?","select",{options:markets.length?markets:marketplaces})}${choices("reviewSupport","What kind of review-related support do you require?",["Monitoring and responding to customer reviews","Managing negative or inappropriate reviews through marketplace procedures","General review management support","Other"])}${field("reviewDetails","Please describe your requirements","textarea",{full:true})}<p class=hint>This service requires a custom quotation. Rigel does not offer fake reviews, paid positive reviews or manipulation of marketplace ratings.</p></div>`;
+        const snap = {};
+        host.querySelectorAll("input,select,textarea").forEach(el => {
+          if (el.type === "checkbox" || el.type === "radio") {
+            if (el.name) snap[el.name + "::" + el.value] = el.checked;
+          } else if (el.id) snap[el.id] = el.value;
+        });
         host.innerHTML = h;
+        host.querySelectorAll("input,select,textarea").forEach(el => {
+          if (el.type === "checkbox" || el.type === "radio") {
+            const k = el.name + "::" + el.value;
+            if (el.name && k in snap) el.checked = snap[k];
+          } else if (el.id && el.id in snap) el.value = snap[el.id];
+        });
         campaigns = [];
         events = [];
         if ($("multiCampaign")) {
@@ -1742,7 +1837,7 @@
         const div = document.createElement("div");
         div.className = "campaign-card";
         div.dataset.id = id;
-        div.innerHTML = `<div class=campaign-head><strong>Additional campaign ${campaigns.length}</strong><button type=button class=remove-btn>Remove</button></div><div class=field-grid style="margin-top:12px">${field(`campaignName_${id}`,"Campaign name","text")}${field(`campaignMarket_${id}`,"Marketplace","select",{options:markets})}${field(`campaignQty_${id}`,"Number of product listings to promote","number",{min:1})}</div>`;
+        div.innerHTML = `<div class=campaign-head><strong>Additional campaign ${campaigns.length}</strong><button type=button class=remove-btn>Remove</button></div><div class=field-grid style="margin-top:12px">${field(`campaignName_${id}`,"Campaign name","text",{required:false})}${field(`campaignMarket_${id}`,"Marketplace","select",{options:markets,required:false})}${field(`campaignQty_${id}`,"Number of product listings to promote","number",{min:1,required:false,noTag:true})}</div>`;
         $("campaign-entries").appendChild(div);
         div.querySelector(".remove-btn").addEventListener("click", () => {
           campaigns = campaigns.filter(x => x !== id);
@@ -1763,7 +1858,7 @@
         const div = document.createElement("div");
         div.className = "campaign-card";
         div.dataset.id = id;
-        div.innerHTML = `<div class=campaign-head><strong>Sales event ${events.length}</strong><button type=button class=remove-btn>Remove</button></div><div class="field-grid" style="margin-top:12px">${field(`eventName_${id}`,"Sales event name","text",{required:true,placeholder:"Enter the event name, or type Not sure"})}${field(`eventMarket_${id}`,"Marketplace","select",{options:markets})}${field(`eventQty_${id}`,"Number of product listings to enrol","number",{min:1})}${field(`eventEligibility_${id}`,"Are the selected products eligible?","select",{options:["Yes","No","Not sure"]})}</div>`;
+        div.innerHTML = `<div class=campaign-head><strong>Sales event ${events.length}</strong><button type=button class=remove-btn>Remove</button></div><div class="field-grid" style="margin-top:12px">${field(`eventName_${id}`,"Sales event name","text",{required:false,placeholder:"Enter the event name, or type Not sure"})}${field(`eventMarket_${id}`,"Marketplace","select",{options:markets,required:false})}${field(`eventQty_${id}`,"Number of product listings to enrol","number",{min:1,required:false,noTag:true})}${field(`eventEligibility_${id}`,"Are the selected products eligible?","select",{options:["Yes","No","Not sure"],required:false})}</div>`;
         $("event-entries").appendChild(div);
         div.querySelector(".remove-btn").addEventListener("click", () => {
           events = events.filter(x => x !== id);
@@ -1777,6 +1872,86 @@
         }));
       }
 
+      // ---- Listing helpers: quantities are keyed by marketplace name, so they survive marketplace changes ----
+      const mkSlug = m => String(m).replace(/[^A-Za-z0-9]/g, "");
+      const qtyFields = (prefix, markets, suffix) => markets.length ? markets.map(m => field(`${prefix}_${mkSlug(m)}`, `${m}: ${suffix}`, "number", {
+        min: 1,
+        required: false,
+        noTag: true,
+        placeholder: "Leave blank if none"
+      })).join("") : `<p class=hint>Select a marketplace above to enter quantities.</p>`;
+      const qtyGroup = (prefix, suffix) => `<div class="qty-group" data-prefix="${prefix}" data-suffix="${suffix}">${qtyFields(prefix, checked("listingMarketplaces"), suffix)}</div>`;
+
+      // Rebuild marketplace-dependent parts when a marketplace is added or removed, keeping what was typed.
+      function refreshListingMarkets() {
+        const host = $("listing-service-questions");
+        if (!host) return;
+        const markets = checked("listingMarketplaces");
+        host.querySelectorAll(".qty-group").forEach(g => {
+          const keep = {};
+          g.querySelectorAll("input").forEach(i => keep[i.id] = i.value);
+          g.innerHTML = qtyFields(g.dataset.prefix, markets, g.dataset.suffix);
+          g.querySelectorAll("input").forEach(i => {
+            if (keep[i.id] !== undefined) i.value = keep[i.id];
+          });
+        });
+        host.querySelectorAll('select[id^="campaignMarket_"],select[id^="eventMarket_"],select#reviewMarketplace').forEach(sel => {
+          const cur = sel.value;
+          const opts = sel.id === "reviewMarketplace" && !markets.length ? marketplaces : markets;
+          sel.innerHTML = `<option value="">Select an option</option>` + opts.map(x => `<option>${escapeHtml(x)}</option>`).join("");
+          if (opts.includes(cur)) sel.value = cur;
+        });
+        updateReviewButton();
+        saveDraft();
+      }
+
+      // ---- Readable answers for the email / contact page: "Amazon — PAN available?: Yes" ----
+      function readableDetails() {
+        const out = {};
+        const host = $("service-fields");
+        if (!host) return out;
+        const isListing = radio("service") === "Product Listing";
+        const clean = t => String(t || "").replace(/\*/g, " ").replace(/\(optional\)/ig, "").replace(/\s+/g, " ").replace(/^\d+\.\s*/, "").trim();
+        const add = (scope, q, a) => {
+          if (a === "" || a == null) return;
+          const base = scope ? `${scope} — ${q}` : q;
+          let k = base,
+            n = 2;
+          while (k in out) k = `${base} (${n++})`;
+          out[k] = a;
+        };
+        const scopeOf = el => {
+          const pb = el.closest(".platform-block");
+          if (pb) return pb.dataset.platform;
+          const cc = el.closest(".campaign-card");
+          if (cc) return clean(cc.querySelector("strong")?.textContent);
+          const h = isListing ? el.closest(".subpanel")?.querySelector(":scope > h3") : null;
+          return h ? clean(h.textContent) : "";
+        };
+        if (radio("service") === "E-commerce Seller Registration" && sellerPackage) add("", "Package", sellerPackage);
+        host.querySelectorAll(".field, .choice-group, .inline-check").forEach(n => {
+          if (n.matches(".field")) {
+            const el = n.querySelector("input,select,textarea");
+            if (!el) return;
+            const v = el.multiple ? [...el.selectedOptions].map(o => o.value).join(", ") : String(el.value).trim();
+            add(scopeOf(n), clean(n.querySelector("label")?.textContent), v);
+          } else if (n.matches(".choice-group")) {
+            const first = n.querySelector("input");
+            if (!first) return;
+            const vals = [...n.querySelectorAll("input:checked")].map(i => i.value);
+            if (!vals.length) return;
+            const label = CHOICE_LABELS[first.name] || clean(n.closest(".question")?.querySelector(".question-title")?.textContent);
+            add(scopeOf(n), label, vals.join(", "));
+          } else {
+            const i = n.querySelector("input");
+            if (!i || !i.checked || i.id === "sellerMore") return;
+            add(scopeOf(n), clean(n.textContent), "Yes");
+          }
+        });
+        return out;
+      }
+      const detailsText = d => Object.entries(d || {}).map(([q, a]) => `• ${q}: ${a}`).join("\n");
+
       // Form validation and order calculation
       function serviceSelected() {
         return radio("service");
@@ -1788,16 +1963,16 @@
         if (s === "GST Registration") ok = ok && !!val("gstState") && !!radio("gstPremises") && !!radio("gstPremisesProof") && !!radio("gstUtility");
         if (s === "MSME Registration") ok = ok && !!val("msmeName") && !!val("msmeType") && !!radio("msmeAadhaar") && !!radio("msmePan") && !!radio("msmeGst") && !!radio("msmePrevious");
         if (s === "Social Media Marketing") ok = ok && !!val("smmName") && checked("smmPlatforms").length > 0 && !!radio("smmLogo") && !!radio("smmAssets");
-        if (s === "FSSAI License") ok = ok && !!val("fssaiState") && !!val("fssaiDistrict") && checked("fssaiActivities").length > 0;
-        if (s === "PAN Card Related") ok = ok && !!radio("panService") && !!radio("panExists") && !!radio("panOwn") && !!radio("panOnline");
+        if (s === "FSSAI License") ok = ok && !!val("fssaiState") && (checked("fssaiOverride").length > 0 ? !!val("fssaiPreferredCategory") && !!val("fssaiDuration") : checked("fssaiActivities").length > 0 && !!radio("fssaiTurnover") && !!val("fssaiDuration"));
+        if (s === "PAN Card Related") ok = ok && !!radio("panService") && !!radio("panExists") && !!radio("panOnline");
         if (s === "LOGO Making") ok = ok && !!val("logoName") && !!val("logoBusiness") && !!radio("logoType");
         if (s === "E-commerce Seller Registration") {
           const pkg = sellerPackage;
           const count = checked("sellerPlatforms").length;
           const ackVisible = !$("seller-no-gst-ack-wrap").classList.contains("hidden");
-          ok = ok && !!val("sellerBusiness") && !!radio("sellerIndian") && !!radio("sellerGst") && count > 0 && (!pkg.startsWith("3-") || count === 3) && (!pkg.startsWith("5-") || count === 5) && (!ackVisible || $("sellerNoGstAck").checked);
+          ok = ok && !!val("sellerBusiness") && !!radio("sellerGst") && count > 0 && (!pkg.startsWith("3-") || count === 3) && (!pkg.startsWith("5-") || count === 5) && (!ackVisible || $("sellerNoGstAck").checked);
         }
-        if (s === "Product Listing") ok = ok && !!val("listingBusiness") && checked("listingMarketplaces").length > 0 && !!radio("listingActive") && checked("listingServices").length > 0 && (!checked("listingServices").includes("Marketplace Advertising Management") || !!val("adMainName")) && (!checked("listingServices").includes("Sales Event Enrolment") || events.length > 0);
+        if (s === "Product Listing") ok = ok && !!val("listingBusiness") && checked("listingMarketplaces").length > 0 && !!radio("listingActive") && checked("listingServices").length > 0 && (checked("listingServices").includes("Product Review Management") || calculate(false).amount > 0);
         $("review-order").disabled = !ok;
       }
       document.addEventListener("change", e => {
@@ -1828,7 +2003,7 @@
 
       function listingPrice(prefix, markets, prices) {
         let totalQty = 0;
-        markets.forEach((m, i) => totalQty += Number(val(`${prefix}_${i}`) || 0));
+        markets.forEach(m => totalQty += Number(val(`${prefix}_${mkSlug(m)}`) || 0));
         return {
           qty: totalQty,
           rate: tierRate(totalQty, prices),
@@ -1836,14 +2011,13 @@
         };
       }
 
-      function calculate() {
+      function calculate(withData = true) {
         const s = serviceSelected();
         let lines = [],
           amount = 0,
           quote = false,
           manual = false,
           summary = "";
-        const data = getFormData();
         if (s === "GST Registration") {
           amount = 999;
           lines.push(["GST Registration", money(amount)]);
@@ -1851,70 +2025,35 @@
         if (s === "MSME Registration") {
           amount = 199;
           lines.push(["MSME / Udyam Registration", money(amount)]);
-          if (["No", "Not sure"].includes(radio("msmeAadhaar")) || radio("msmePan") === "No" || radio("msmePrevious").includes("Udyam Registration") || radio("msmePrevious").includes("Udyog Aadhaar")) manual = true;
+          if (radio("msmePan") === "No" || radio("msmePrevious").includes("Udyam Registration") || radio("msmePrevious").includes("Udyog Aadhaar")) manual = true;
         }
         if (s === "Social Media Marketing") {
           amount = 1999;
           lines.push(["Social Media Marketing Starter Package", money(amount)]);
           if (checked("smmExtras").length) quote = true;
-          if (checked("smmPlatforms").some(p => ["ChatGPT Ads"].includes(p))) manual = true;
         }
         if (s === "FSSAI License") {
           const override = checked("fssaiOverride").length > 0;
-          if (override) {
-            const cat = val("fssaiPreferredCategory"),
-              dur = val("fssaiDuration");
-            const priceMap = {
-              "Basic Registration": {
-                "1 year": 299
-              },
-              "State Licence": {
-                "1 year": 5599
-              },
-              "Central Licence": {
-                "1 year": 8499
-              }
-            };
-            amount = priceMap[cat]?.[dur] || 0;
-            lines.push([`Requested ${cat} · ${dur}`, amount ? money(amount) : "Price requires confirmation"]);
-            if (!amount) manual = true;
-          } else {
-            const activities = checked("fssaiActivities");
-            const multi = radio("fssaiMultiState");
-            const turnover = radio("fssaiTurnover");
-            const simpleActivities = ["Restaurant, café, hotel or food service", "Bakery, sweets or confectionery shop", "Retail sale of food products", "Wholesale or distribution of food products", "Food catering"];
-            const complex = activities.some(a => !simpleActivities.includes(a));
-            if (multi !== "No, only one state." || complex || turnover === "Not sure" || turnover === "" || turnover === "Not yet started / newly established") {
-              manual = true;
-            } else {
-              const cat = turnover === "Up to ₹1.5 crore" ? "Basic Registration" : turnover === "Above ₹1.5 crore up to ₹50 crore" ? "State Licence" : turnover === "Above ₹50 crore" ? "Central Licence" : "";
-              const duration = val("fssaiDuration");
-              const priceMap = {
-                "Basic Registration": {
-                  "1 year": 299
-                },
-                "State Licence": {
-                  "1 year": 5599
-                },
-                "Central Licence": {
-                  "1 year": 8499
-                }
-              };
-              amount = priceMap[cat]?.[duration] || 0;
-              if (!cat || !amount) manual = true;
-              else lines.push([`Recommended category · ${duration}`, `${cat} · ${money(amount)}`]);
-            }
+          const dur = val("fssaiDuration");
+          let cat = "";
+          if (override) cat = val("fssaiPreferredCategory");
+          else {
+            const t = radio("fssaiTurnover");
+            cat = t === "Up to ₹1.5 crore" ? "Basic Registration" : t === "Above ₹1.5 crore up to ₹50 crore" ? "State Licence" : t === "Above ₹50 crore" ? "Central Licence" : "";
           }
+          amount = FSSAI_PRICES[cat]?.[dur] || 0;
+          if (amount) lines.push([`${override ? "Requested" : "Recommended"} ${cat} · ${dur}`, money(amount)]);
+          else manual = true;
         }
         if (s === "PAN Card Related") {
           const p = radio("panService");
           amount = p.includes("₹249") ? 249 : 149;
           lines.push([p, money(amount)]);
-          if (radio("panExists") !== "Yes" || radio("panOwn") !== "Yes" || radio("panOnline") !== "Yes") manual = true;
+          if (radio("panExists") !== "Yes" || radio("panOnline") !== "Yes") manual = true;
         }
         if (s === "LOGO Making") {
           amount = 1799;
-          lines.push(["Standard logo package (starting price)", "From ₹1,799"]);
+          lines.push(["Standard logo package", money(amount)]);
           if (checked("logoExtras").length) quote = true;
         }
         if (s === "E-commerce Seller Registration") {
@@ -1925,7 +2064,6 @@
           amount = base + extra * 199;
           lines.push([p, money(base)]);
           if (extra) lines.push([`Additional platforms (${extra})`, money(extra * 199)]);
-          if (radio("sellerIndian") !== "Yes") manual = true;
           const chosen = [...new Set([...checked("sellerPlatforms"), ...checked("sellerExtra")])];
           if (p.startsWith("3-") && checked("sellerPlatforms").length !== 3 || p.startsWith("5-") && checked("sellerPlatforms").length !== 5) manual = true;
           if (chosen.includes("Alibaba.com") && document.querySelector('[name^="seller_"][name$="_basic"]')?.value !== "Yes") manual = true;
@@ -1963,44 +2101,45 @@
         if (s === "Product Listing") {
           const markets = checked("listingMarketplaces");
           const svcs = checked("listingServices");
+          const sum = prefix => markets.reduce((n, m) => n + Number(val(`${prefix}_${mkSlug(m)}`) || 0), 0);
           let std = 0,
             kw = 0,
             ad = 0,
             event = 0;
           if (svcs.includes("Standard Product Listing")) {
-            const x = listingPrice("std", markets, [5, 4, 3]);
-            std = x.total;
-            lines.push([`Standard listing (${x.qty} listings @ ${money(x.rate)})`, money(std)]);
+            const q = sum("std"),
+              rate = tierRate(q, [5, 4, 3]);
+            std = q * rate;
+            if (q) lines.push([`Standard listing (${q} listings @ ${money(rate)})`, money(std)]);
           }
           if (svcs.includes("Keyword-Optimised Product Listing")) {
-            const x = listingPrice("kw", markets, [10, 9, 8]);
-            kw = x.total;
-            lines.push([`Keyword-Optimised listing (${x.qty} listings @ ${money(x.rate)})`, money(kw)]);
+            const q = sum("kw"),
+              rate = tierRate(q, [10, 9, 8]);
+            kw = q * rate;
+            if (q) lines.push([`Keyword-Optimised listing (${q} listings @ ${money(rate)})`, money(kw)]);
           }
           if (svcs.includes("Marketplace Advertising Management")) {
-            const main = markets.reduce((n, m, i) => n + Number(val(`ad_${i}`) || 0), 0);
-            const mainRate = tierRate(main, [5, 4, 3]);
+            const main = sum("ad"),
+              mainRate = tierRate(main, [5, 4, 3]);
             ad += main * mainRate;
-            lines.push([`Campaign: ${val("adMainName")||"Main campaign"} (${main} listings @ ${money(mainRate)})`, money(main * mainRate)]);
-            campaigns.forEach(id => {
-              const q = Number(val(`campaignQty_${id}`) || 0);
-              const rate = tierRate(q, [5, 4, 3]);
+            if (main) lines.push([`Campaign: ${val("adMainName") || "Main campaign"} (${main} listings @ ${money(mainRate)})`, money(main * mainRate)]);
+            if ($("multiCampaign")?.checked) campaigns.forEach(id => {
+              const q = Number(val(`campaignQty_${id}`) || 0),
+                rate = tierRate(q, [5, 4, 3]);
               ad += q * rate;
-              lines.push([`Campaign: ${val(`campaignName_${id}`)} (${q} listings @ ${money(rate)})`, money(q * rate)]);
+              if (q) lines.push([`Campaign: ${val(`campaignName_${id}`) || "Additional campaign"} (${q} listings @ ${money(rate)})`, money(q * rate)]);
             });
           }
           if (svcs.includes("Sales Event Enrolment")) {
             events.forEach(id => {
-              const q = Number(val(`eventQty_${id}`) || 0);
-              const rate = tierRate(q, [5, 4, 3]);
+              const q = Number(val(`eventQty_${id}`) || 0),
+                rate = tierRate(q, [5, 4, 3]);
               event += q * rate;
-              lines.push([`Event: ${val(`eventName_${id}`)||"Unnamed event"} (${q} listings @ ${money(rate)})`, money(q * rate)]);
+              if (q) lines.push([`Event: ${val(`eventName_${id}`) || "Sales event"} (${q} listings @ ${money(rate)})`, money(q * rate)]);
             });
           }
           amount = std + kw + ad + event;
           if (svcs.includes("Product Review Management")) quote = true;
-          if (radio("listingActive") === "No" || radio("listingActive") === "Not sure" || radio("listingActive") === "Yes, on some of them") manual = true;
-          if (svcs.includes("Product Review Management")) manual = true;
         }
         return {
           service: s,
@@ -2008,7 +2147,7 @@
           lines,
           quote,
           manual,
-          data
+          data: withData ? readableDetails() : null
         };
       }
 
@@ -2021,7 +2160,7 @@
         if (r.amount) html += `<div class="summary-row summary-total"><span>Estimated service amount</span><strong>${money(r.amount)}</strong></div>`;
         html += `</div>`;
         if (r.quote) html += `<div class="result manual"><h3>Custom quotation required</h3><p>Your selected requirements include additional or specialised work. We'll send the details to Team Rigel for a quotation rather than sending you to the standard payment flow.</p><button type=button class="btn btn-primary" id=quote-contact>Get Your Quote Now <i class="fa-solid fa-arrow-right"></i></button></div>`;
-        else if (r.manual) html += `<div class="result manual"><h3>Team Rigel needs to review your requirements</h3><p>${r.service==="Product Listing"?"Your listing total depends on the quantities and selected services. It must be confirmed by Team Rigel before an approved payment amount is added to the payment page.":"Some answers require an individual eligibility or service-scope check. You can contact our team with the details already filled in."} You can contact our team with the details already filled in.</p><button type=button class="btn btn-primary" id=manual-contact>Contact Sales <i class="fa-solid fa-arrow-right"></i></button></div>`;
+        else if (r.manual) html += `<div class="result manual"><h3>Team Rigel needs to review your requirements</h3><p>Some of your answers need an individual eligibility or service-scope check by our team. Use the button below and we'll receive your details with everything already filled in.</p><button type=button class="btn btn-primary" id=manual-contact>Contact Sales <i class="fa-solid fa-arrow-right"></i></button></div>`;
         else html += `<div class="result success"><h3>You're ready for the next step</h3><p>Review the amount above and continue to the payment page. Team Rigel will call you after payment for the initial eligibility and requirement check. If we find you ineligible before any further work begins, the full amount paid will be refunded.</p><button type=button class="btn btn-primary" id=pay-now>Proceed to Payment <i class="fa-solid fa-arrow-right"></i></button></div>`;
         $("review-content").innerHTML = html;
         $("quote-contact")?.addEventListener("click", () => goContact("Quotation request"));
@@ -2038,7 +2177,9 @@
           service: r.service,
           request_type: requestType,
           estimated_amount: String(r.amount || 0),
-          questionnaire_details: JSON.stringify(r.data, null, 2),
+          questionnaire_details: detailsText(r.data),
+          price_breakdown: r.lines.map(x => `${x[0]}: ${x[1]}`).join("\n"),
+          email_verified: OTP_BYPASS_ACTIVE ? "NO - OTP skipped (test mode)" : "Yes - verified by OTP",
           payment_status: "Not confirmed — awaiting customer payment and manual verification"
         };
         const response = await fetch(FORMSPREE_ENDPOINT, {
@@ -2158,6 +2299,7 @@
       });
       // Save form progress as the customer types. The email verification state is deliberately not restored.
       form.addEventListener("input", saveDraft);
+      ["input", "change"].forEach(ev => $("service-fields").addEventListener(ev, () => updateReviewButton()));
       form.addEventListener("change", saveDraft);
       restoreDraft();
       const requestedService = requestedServiceFromUrl();
@@ -2167,6 +2309,10 @@
           requestedRadio.checked = true;
           renderService(requestedService);
         }
+      }
+      if (OTP_BYPASS_ACTIVE) {
+        $("otp-status").textContent = "Test mode: email verification is skipped.";
+        $("otp-status").style.color = "var(--green)";
       }
       updateOtpControls();
       setStep(1);
@@ -2205,6 +2351,39 @@
       });
       addEventListener("resize", backTop);
       backTop();
+
+      // Floating help button: one click opens the popup; a click anywhere except its Contact us button closes it.
+      const helpFab = $("help-fab"),
+        helpPopup = $("help-popup");
+
+      function setHelp(open) {
+        helpPopup.hidden = !open;
+        helpFab.setAttribute("aria-expanded", String(open));
+      }
+      helpFab.addEventListener("click", e => {
+        e.stopPropagation();
+        setHelp(helpPopup.hidden);
+      });
+      document.addEventListener("click", e => {
+        if (!helpPopup.hidden && !e.target.closest("#help-popup a")) setHelp(false);
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") setHelp(false);
+      });
+
+      // Gentle "use a desktop" tip (CSS keeps it hidden on larger screens); dismissed once per visit.
+      const deskTip = $("desktop-tip");
+      let tipSeen = false;
+      try {
+        tipSeen = sessionStorage.getItem("rigel_tip_dismissed") === "1";
+      } catch (e) {}
+      if (!tipSeen) deskTip.classList.add("show");
+      $("tip-close").addEventListener("click", () => {
+        deskTip.classList.remove("show");
+        try {
+          sessionStorage.setItem("rigel_tip_dismissed", "1");
+        } catch (e) {}
+      });
 
       // Match the payment page's two-second loading screen.
       window.addEventListener("load", () => {
