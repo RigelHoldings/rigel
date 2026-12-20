@@ -1040,6 +1040,8 @@
       .help-popup .btn { width: 100%; min-height: 42px }
       @keyframes helpIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
       .back-to-top { bottom: 86px }
+      .step-splash { animation: stepSplashIn .15s ease-out }
+      @keyframes stepSplashIn { from { opacity: 0 } to { opacity: 1 } }
     </style>
   </head>
   <body class="is-loading">
@@ -1239,6 +1241,8 @@
 
     <script>
       const DETAILS_SPLASH_STARTED = Date.now();
+      const FIRST_SPLASH_MS = 3200; // first loading screen
+      const STEP_SPLASH_MS = 700; // short splash between steps
       /* ================================================================
          RIGEL DETAILS PAGE
          Uses the same Cloudflare Worker email OTP endpoints as Rigel Account.
@@ -1259,13 +1263,13 @@
       // FSSAI prices by category and duration. null = price not set yet, so the customer is sent to Contact Sales.
       const FSSAI_DURATIONS = ["1 year", "5 years"];
       const FSSAI_PRICES = {
-        "Basic Registration": { "1 year": 299, "5 years": null }, // TODO: add 5-year price
-        "State Licence": { "1 year": 5599, "5 years": null }, // TODO: add 5-year price
-        "Central Licence": { "1 year": 8499, "5 years": null } // TODO: add 5-year price
+        "Basic Registration": { "1 year": 299, "5 years": 799 }, // TODO: add 5-year price
+        "State Licence": { "1 year": 5599, "5 years": 25999 }, // TODO: add 5-year price
+        "Central Licence": { "1 year": 8499, "5 years": 38999 } // TODO: add 5-year price
       };
       const LISTING_SERVICE_INFO = {
-        "Standard Product Listing": "We create your product listing on the marketplace using the title, description, images and details you give us.",
-        "Keyword-Optimised Product Listing": "Everything in a standard listing, plus we research the keywords shoppers search for and write the title, bullet points and description around them so your product is easier to find.",
+        "Standard Product Listing": "You give us everything for each listing: the title, keywords, description, images and other details. We create the listing on the marketplace exactly with what you provide.",
+        "Keyword-Optimised Product Listing": "You only give us the product images. We research the keywords and write the title, bullet points and description ourselves, then create the listing for you.",
         "Marketplace Advertising Management": "We set up and run paid ad campaigns for the listings you choose. Your ad budget is paid separately to the marketplace.",
         "Sales Event Enrolment": "We enrol your eligible listings in marketplace sales events such as festive and deal-day sales.",
         "Product Review Management": "We help you monitor and respond to customer reviews and report policy-violating reviews through the marketplace's official process. No fake or paid reviews. Quoted separately."
@@ -1321,6 +1325,27 @@
           behavior: "smooth"
         });
         saveDraft();
+      }
+
+      // Short branded splash between steps (1 to 2, 2 to 3 and back).
+      let stepBusy = false;
+      function goStep(step) {
+        if (stepBusy) return;
+        stepBusy = true;
+        const msg = step === 3 ? "Preparing your review..." : step === 2 ? "Loading your questions..." : "Going back...";
+        const o = document.createElement("div");
+        o.className = "details-splash step-splash";
+        o.setAttribute("aria-hidden", "true");
+        o.innerHTML = `<img class="details-splash-logo" src="Images/Rigellogowhite3.jpg" alt=""><div class="details-splash-spinner"></div><p class="details-splash-message">${msg}</p>`;
+        document.body.appendChild(o);
+        setTimeout(() => setStep(step), 200);
+        setTimeout(() => {
+          o.classList.add("hide");
+          setTimeout(() => {
+            o.remove();
+            stepBusy = false;
+          }, 400);
+        }, STEP_SPLASH_MS);
       }
 
       function saveDraft() {
@@ -1495,7 +1520,7 @@
           alert("Please enter a valid email address.");
           return;
         }
-        setStep(2);
+        goStep(2);
       });
 
       // A short service string in the URL can open the matching questionnaire, e.g. details.html?service=gst.
@@ -1783,8 +1808,8 @@
           min: 1,
           placeholder: "Enter quantity"
         });
-        if (services.includes("Standard Product Listing")) h += `<div class=subpanel><h3>Standard Product Listing</h3>${qtyGroup("std","number of listings")}${choices("stdReady","Are product titles, descriptions, images and other required product details ready?",["Yes, everything is ready","Some details are ready","No, I need help preparing them"],{required:false})}</div>`;
-        if (services.includes("Keyword-Optimised Product Listing")) h += `<div class=subpanel><h3>Keyword-Optimised Product Listing</h3>${qtyGroup("kw","number of listings")}${choices("kwImages","Do you have product images available for all listings?",["Yes","For some products","No"],{required:false})}</div>`;
+        if (services.includes("Standard Product Listing")) h += `<div class=subpanel><h3>Standard Product Listing</h3>${qtyGroup("std","number of listings")}${choices("stdReady","Do you have the title, keywords, description and images ready for all listings?",["Yes, everything is ready","Only some of it is ready","No, not yet"],{required:false})}</div>`;
+        if (services.includes("Keyword-Optimised Product Listing")) h += `<div class=subpanel><h3>Keyword-Optimised Product Listing</h3>${qtyGroup("kw","number of listings")}${choices("kwImages","Do you have product images ready for all listings?",["Yes","For some products","No"],{required:false})}</div>`;
         if (services.includes("Marketplace Advertising Management")) h += `<div class=subpanel><h3>Marketplace Advertising Management</h3>${field("adMainName","Campaign name","text",{required:false})}${qtyGroup("ad","listings in this campaign")}${choices("adAccount","Is your marketplace advertising account already set up?",["Yes","No","Not sure"],{required:false})}${choices("adBudget","Is advertising budget available in your seller advertising account?",["Yes","No","Not sure"],{required:false})}<label class=inline-check><input type=checkbox id=multiCampaign> I want to advertise in multiple campaigns.</label><div id=campaign-entries></div><button type=button class="btn btn-secondary hidden" id=add-campaign>Add another campaign</button></div>`;
         if (services.includes("Sales Event Enrolment")) h += `<div class=subpanel><h3>Sales Event Enrolment</h3><div id=event-entries></div><button type=button class="btn btn-secondary" id=add-event>Add another sales event</button></div>`;
         if (services.includes("Product Review Management")) h += `<div class=subpanel><h3>Product Review Management</h3>${field("reviewMarketplace","Which marketplace do you need review management for?","select",{options:markets.length?markets:marketplaces})}${choices("reviewSupport","What kind of review-related support do you require?",["Monitoring and responding to customer reviews","Managing negative or inappropriate reviews through marketplace procedures","General review management support","Other"])}${field("reviewDetails","Please describe your requirements","textarea",{full:true})}<p class=hint>This service requires a custom quotation. Rigel does not offer fake reviews, paid positive reviews or manipulation of marketplace ratings.</p></div>`;
@@ -2268,14 +2293,14 @@
         } catch (e) {}
         const url = new URL(PAYMENT_URL, location.href);
         const paymentService = ({
-          "GST Registration": "gst",
-          "MSME Registration": "msme",
-          "Social Media Marketing": "social-media-marketing",
-          "Product Listing": "product-listing"
+          "GST Registration": "GST",
+          "MSME Registration": "MSME",
+          "Social Media Marketing": "Social-Media-Marketing",
+          "Product Listing": "Product-Listing"
         })[r.service] || r.service;
-        url.searchParams.set("service", paymentService);
+        url.searchParams.set("service", paymentService.toUpperCase());
         url.searchParams.set("amount", String(r.amount));
-        // Product Listing totals are custom amounts, so the payment page needs the var flag
+        // Product Listing totals are custom amounts, so the payment varies
         if (r.service === "Product Listing") url.searchParams.set("var", "1");
         location.href = url.toString();
       }
@@ -2285,10 +2310,10 @@
           return;
         }
         makeReview();
-        setStep(3);
+        goStep(3);
       });
-      $("back-contact").addEventListener("click", () => setStep(1));
-      $("back-service").addEventListener("click", () => setStep(2));
+      $("back-contact").addEventListener("click", () => goStep(1));
+      $("back-service").addEventListener("click", () => goStep(2));
       $("continue-result").addEventListener("click", () => {
         const r = currentResult;
         if (r?.quote || r?.manual) {
@@ -2308,6 +2333,11 @@
         if (requestedRadio) {
           requestedRadio.checked = true;
           renderService(requestedService);
+          // A service in the link means: show only that service, no radio list.
+          $("service-options").classList.add("hidden");
+          $("service-fields").style.marginTop = "0";
+          const label = requestedRadio.closest("label").querySelector("strong").textContent.replace(/\s+/g, " ").trim();
+          document.querySelector("#service-step .section-kicker").textContent = `Step 2 · ${label}`;
         }
       }
       if (OTP_BYPASS_ACTIVE) {
@@ -2385,9 +2415,9 @@
         } catch (e) {}
       });
 
-      // Match the payment page's two-second loading screen.
+      // First loading screen length.
       window.addEventListener("load", () => {
-        const remaining = Math.max(0, 2000 - (Date.now() - DETAILS_SPLASH_STARTED));
+        const remaining = Math.max(0, FIRST_SPLASH_MS - (Date.now() - DETAILS_SPLASH_STARTED));
         setTimeout(() => {
           document.body.classList.remove("is-loading");
           const splash = $("details-splash");

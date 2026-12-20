@@ -1271,7 +1271,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn" href="contactus.html">
+            <a class="btn" href="details.html?service=fssai">
               Get Started <i class="fa-solid fa-arrow-right"></i>
             </a>
 
@@ -1506,9 +1506,6 @@
         </div>
 
         <p class="pricing-intro">
-          The prices below are indicative totals. The exact government
-          fee for your business category is checked on FoSCoS before
-          the final amount is confirmed.
         </p>
 
         <div class="pricing-switch">
@@ -1546,7 +1543,7 @@
               <li><i class="fa-solid fa-check"></i> Application follow-up</li>
             </ul>
 
-            <a class="btn" href="contactus.html">
+            <a class="btn" href="details.html?service=fssai">
               Get Basic Registration
               <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -1561,9 +1558,9 @@
             </p>
 
             <div class="price-amount" data-price="state">₹5,599</div>
-            <div class="price-period" data-period-label="state">Indicative total for 1-year fee payment</div>
+            <div class="price-period" data-period-label="state">For 1-year fee payment</div>
 
-            <span class="price-status verify">Final fee requires verification</span>
+            <span class="price-status">Standard calculated total</span>
 
             <div class="price-divider"></div>
 
@@ -1574,8 +1571,8 @@
               <li><i class="fa-solid fa-check"></i> Application follow-up</li>
             </ul>
 
-            <a class="btn" href="contactus.html">
-              Check State Licence Price
+            <a class="btn" href="details.html?service=fssai">
+              Get State Licence
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </article>
@@ -1589,9 +1586,9 @@
             </p>
 
             <div class="price-amount" data-price="central">₹8,499</div>
-            <div class="price-period" data-period-label="central">Indicative total for 1-year fee payment</div>
+            <div class="price-period" data-period-label="central">For 1-year fee payment</div>
 
-            <span class="price-status verify">Final fee requires verification</span>
+            <span class="price-status">Standard calculated total</span>
 
             <div class="price-divider"></div>
 
@@ -1602,8 +1599,8 @@
               <li><i class="fa-solid fa-check"></i> Application follow-up</li>
             </ul>
 
-            <a class="btn" href="contactus.html">
-              Check Central Licence Price
+            <a class="btn" href="details.html?service=fssai">
+              Get Central Licence
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </article>
@@ -1921,8 +1918,8 @@
           process on your behalf.
         </p>
 
-        <a class="btn" href="contactus.html">
-          Contact Rigel Enterprises
+        <a class="btn" href="details.html?service=fssai">
+          Get Your Licence
           <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
@@ -2134,10 +2131,10 @@
         "For " + selected.label;
 
       document.querySelector('[data-period-label="state"]').textContent =
-        "Indicative total for " + selected.label;
+        "For " + selected.label;
 
       document.querySelector('[data-period-label="central"]').textContent =
-        "Indicative total for " + selected.label;
+        "For " + selected.label;
 
       pricingButtons.forEach(button => {
         const active = button.dataset.period === String(period);
