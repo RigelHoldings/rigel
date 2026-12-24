@@ -30,6 +30,8 @@
 @media(max-width:1000px){.process{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(3,1fr)}.model{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){html{scroll-padding-top:75px}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{text-align:center;margin:auto}.hero-copy>p{margin-inline:auto}.hero .actions,.note{justify-content:center}.visual{min-height:300px}.section{padding:58px 0}.flow{grid-template-columns:1fr;max-width:440px;margin:auto}.node{min-height:105px}.arrow{text-align:center;transform:rotate(90deg)}.benefit{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.container{width:min(100% - 32px,var(--width))}.hero h1{letter-spacing:-1px}.hero-copy>p{font-size:15px}.hero .actions .btn{flex:1 1 145px}.visual{min-height:260px}.big-icon{width:112px;height:112px;font-size:48px}.float{padding:9px 10px;font-size:10px}.f1{top:25px;left:3px}.f2{right:2px;top:110px}.f3{bottom:20px;left:10px}.process{grid-template-columns:repeat(2,1fr);gap:11px}.process article{padding:18px 14px}.model,.benefit{grid-template-columns:1fr}.plans{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}.btn{min-height:46px;padding:11px 17px}.heading{margin-bottom:30px}}
+.process.three,.model.three{grid-template-columns:repeat(3,minmax(0,1fr))}.model.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:auto}.model p.earn{margin-top:14px;color:var(--navy);font-size:15px}
+@media(max-width:700px){.process.three,.model.three,.model.two{grid-template-columns:1fr}}
 @media(max-width:360px){.plans,.process{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
@@ -206,86 +208,111 @@
 <section class="hero"><div class="container hero-grid">
 <div class="hero-copy">
 <span class="tag"><i class="fa-solid fa-boxes-stacked"></i> Rigel Dropshipping</span>
-<h1>Build Your Online Business.<br><span>We Handle the Supply.</span></h1>
-<p>Start selling on online marketplaces without purchasing inventory in bulk. Rigel supports you with product access, wholesale supply and order fulfilment, so you can focus on building your store and reaching customers.</p>
+<h1>You Sell.<br><span>We Pack and Send.</span></h1>
+<p>No need to buy stock in advance. Get an order, pay us the wholesale price, and we pack it and send it to your customer.</p>
 <div class="actions"><a class="btn primary" href="dropshippingplans.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="dropshippingplans.html"><i class="fa-solid fa-tags"></i> View Membership Plans</a></div>
-<div class="note"><i class="fa-solid fa-circle-check"></i> Free membership available. You don't need to choose a paid plan to get started.</div>
+<div class="note"><i class="fa-solid fa-circle-check"></i> Free membership available. You don’t need a paid plan to get started.</div>
 </div>
 <div class="visual" aria-label="Illustration of product supply and fulfilment"><div class="visual-card"><div class="big-icon"><i class="fa-solid fa-box-open"></i></div><div class="float f1"><i class="fa-solid fa-store"></i>Your Online Store</div><div class="float f2"><i class="fa-solid fa-box"></i>Product Supply</div><div class="float f3"><i class="fa-solid fa-truck-fast"></i>Order Fulfilment</div></div></div>
 </div></section>
 
 <section class="section" id="how-it-works"><div class="container">
-<div class="heading"><span class="eyebrow">Simple Selling Process</span><h2>How Rigel Dropshipping Works</h2><p>From a customer's order to dispatch, here's how you and Rigel work together to fulfil an order.</p></div>
-<div class="process">
-<article><div class="number">01</div><h3>Customer Places an Order</h3><p>A customer buys a product from your online marketplace or store.</p></article>
-<article><div class="number">02</div><h3>Share Order Details</h3><p>You submit the order information to Rigel using the applicable process.</p></article>
-<article><div class="number">03</div><h3>Pay the Wholesale Price</h3><p>You pay the applicable product wholesale price and other relevant charges.</p></article>
-<article><div class="number">04</div><h3>Rigel Packs & Dispatches</h3><p>Rigel arranges product supply, packing and dispatch as per the service terms.</p></article>
-<article><div class="number">05</div><h3>Earn Your Selling Margin</h3><p>Your margin depends on your selling price, product cost and applicable expenses.</p></article>
-</div></div></section>
+<div class="heading"><span class="eyebrow">Simple Selling Process</span><h2>Just Three Steps</h2><p>No stockroom and no packing table. We handle that side.</p></div>
+<div class="process three">
+<article><div class="number">01</div><h3>List Products</h3><p>Use the product list we give you. On paid plans, we list them for you.</p></article>
+<article><div class="number">02</div><h3>Share the Order</h3><p>Got an order? Send it to us and pay our wholesale price.</p></article>
+<article><div class="number">03</div><h3>We Pack and Send</h3><p>We pack and dispatch it, usually within 24 hours of payment, except holidays.</p></article>
+</div>
+</div></section>
 
 <section class="section dark"><div class="container">
-<div class="heading"><span class="eyebrow">Order Journey</span><h2>From Your Store to Your Customer</h2><p>You manage the customer-facing store. Rigel supports the product supply and fulfilment side.</p></div>
+<div class="heading"><span class="eyebrow">Order Journey</span><h2>From Order to Doorstep</h2><p>You make the sale. We take care of the parcel.</p></div>
 <div class="flow">
-<div class="node"><i class="fa-solid fa-user"></i><strong>Customer Orders</strong><span>Customer places an order on your store.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
-<div class="node"><i class="fa-solid fa-store"></i><strong>You Receive the Order</strong><span>You manage the listing and customer order.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
-<div class="node"><i class="fa-solid fa-boxes-stacked"></i><strong>Submit to Rigel</strong><span>You share the order and arrange payment.</span></div><div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
-<div class="node"><i class="fa-solid fa-truck-fast"></i><strong>Rigel Dispatches</strong><span>The product is packed and sent to the customer.</span></div>
+<div class="node"><i class="fa-solid fa-user"></i><strong>Customer Orders</strong><span>Someone buys from you.</span></div>
+<div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-store"></i><strong>You Share It</strong><span>Send us the order and pay.</span></div>
+<div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-boxes-stacked"></i><strong>We Pack</strong><span>No packing work for you.</span></div>
+<div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="node"><i class="fa-solid fa-truck-fast"></i><strong>It Ships</strong><span>The parcel carries no Rigel branding.</span></div>
 </div>
-<p class="footnote">Order processing, shipping, returns, payment settlement and other operational terms are subject to the applicable Rigel policies and the selected membership or service arrangement.</p>
+<p class="footnote">Shipping, returns and other terms depend on your sales channel, plan and Rigel’s policies.</p>
 </div></section>
 
 <section class="section muted-bg"><div class="container">
-<div class="heading"><span class="eyebrow">How We Work Together</span><h2>Our Dropshipping Business Model</h2><p>Each participant has a clear role in helping an online order move from purchase to fulfilment.</p></div>
-<div class="model">
-<article><i class="fa-solid fa-warehouse"></i><h3>Rigel Enterprises</h3><p>Supports product access, wholesale supply and fulfilment according to the applicable service terms.</p></article>
-<article><i class="fa-solid fa-laptop"></i><h3>You — The Seller</h3><p>Creates and manages product listings, sets retail prices, receives orders and handles marketplace responsibilities.</p></article>
-<article><i class="fa-solid fa-users"></i><h3>Your Customer</h3><p>Browses your store and purchases products at the retail price you have listed.</p></article>
-<article><i class="fa-solid fa-bullhorn"></i><h3>Marketing & Growth</h3><p>You can promote your listings and build your customer base using the channels that suit your business.</p></article>
-</div></div></section>
-
-<section class="section"><div class="container">
-<div class="heading"><span class="eyebrow">Why Choose Rigel</span><h2>Support for Your Online Selling Journey</h2><p>Get access to product and fulfilment support without having to build a large inventory operation yourself.</p></div>
-<div class="benefit">
-<article><div class="benefit-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div><h3>No Bulk Inventory Purchase</h3><p>Access products without buying large quantities upfront. Product availability and terms apply.</p></div></article>
-<article><div class="benefit-icon"><i class="fa-solid fa-cubes"></i></div><div><h3>1,500+ Products*</h3><p>Explore a broad product catalogue across multiple categories.</p></div></article>
-<article><div class="benefit-icon"><i class="fa-solid fa-tags"></i></div><div><h3>Wholesale Pricing</h3><p>Review product costs and decide your retail selling price and target margin.</p></div></article>
-<article><div class="benefit-icon"><i class="fa-solid fa-layer-group"></i></div><div><h3>Multiple Categories</h3><p>Explore categories such as clothing, home décor, accessories and more.</p></div></article>
-<article><div class="benefit-icon"><i class="fa-solid fa-truck-fast"></i></div><div><h3>Dispatch Support</h3><p>Rigel supports packing and dispatch for eligible orders under the applicable process.</p></div></article>
-<article><div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div><div><h3>Product Support</h3><p>Selected products may include manufacturer warranty or replacement support, as specified for the product.</p></div></article>
-</div><p class="small-note">*Catalogue size, category availability, dispatch schedules, warranty and service features may change. Confirm current details with Rigel before placing orders.</p>
+<div class="heading"><span class="eyebrow">How We Work Together</span><h2>We Do the Heavy Lifting</h2><p>Your part stays light.</p></div>
+<div class="model ">
+<article><i class="fa-solid fa-warehouse"></i><h3>We Handle</h3><p>Product supply, packing and dispatch. Paid plans add listing and promotion.</p></article>
+<article><i class="fa-solid fa-laptop"></i><h3>Your Part</h3><p>Share each order and pay our price. Your seller account and selling prices stay yours.</p></article>
+<article><i class="fa-solid fa-users"></i><h3>Your Customer</h3><p>Buys from you at the price you choose.</p></article>
+<article><i class="fa-solid fa-bullhorn"></i><h3>Paid Plan Promotion</h3><p>We promote your products on Rigel’s own channels.</p></article>
+</div>
 </div></section>
 
-<section class="section muted-bg"><div class="container"><div class="facts">
-<div class="fact"><strong>9+</strong><span>Product Categories*</span></div><div class="fact"><strong>1,500+</strong><span>Products*</span></div><div class="fact"><strong>₹</strong><span>Wholesale Pricing</span></div><div class="fact"><strong>24×7</strong><span>Online Account Access*</span></div><div class="fact"><strong><i class="fa-solid fa-box"></i></strong><span>Supply & Fulfilment Support</span></div>
-</div></div></section>
+<section class="section"><div class="container">
+<div class="heading"><span class="eyebrow">Is This for You?</span><h2>Start From Where You Are</h2><p>New or experienced, you can sell without buying stock in bulk.</p></div>
+<div class="model three">
+<article><i class="fa-solid fa-seedling"></i><h3>New to Selling</h3><p>Start small. The Free plan has no membership fee.</p></article>
+<article><i class="fa-solid fa-chart-line"></i><h3>Already Selling Online</h3><p>Add more products without extra packing work.</p></article>
+<article><i class="fa-solid fa-house"></i><h3>Instagram and Home Sellers</h3><p>We pack and arrange shipping, and email you a tracking link. You pay the shipping charge.</p></article>
+</div>
+</div></section>
+
+<section class="section muted-bg"><div class="container">
+<div class="heading"><span class="eyebrow">See the Numbers</span><h2>What One Sale Can Look Like</h2><p>Example figures for marketplace sales. Actual prices and charges vary.</p></div>
+<div class="model two">
+<article><h3>Phone Cover</h3><p>You sell at <strong>₹199</strong><br>Wholesale ₹45, shipping ₹70, tax ₹20, fee ₹3, packing ₹5 (Free plan)</p><p class="earn">About <strong>₹56</strong> left on Free<br>About <strong>₹61</strong> left on paid plans</p></article>
+<article><h3>USB Data Cable</h3><p>You sell at <strong>₹179</strong><br>Wholesale ₹25, shipping ₹70, tax ₹17, fee ₹3, packing ₹5 (Free plan)</p><p class="earn">About <strong>₹59</strong> left on Free<br>About <strong>₹64</strong> left on paid plans</p></article>
+</div>
+<p class="small-note">Before membership fees, the monthly operational fee and returns. Earnings are not guaranteed.</p>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="heading"><span class="eyebrow">Why Choose Rigel</span><h2>Less Work, Less Stock Risk</h2><p>We keep the products, so you don’t have to.</p></div>
+<div class="benefit">
+<article><div class="benefit-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div><h3>No Bulk Buying</h3><p>Pay for a product when you have an order for it.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-cubes"></i></div><div><h3>50,000+ Products*</h3><p>We select a product list for your account.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-tags"></i></div><div><h3>Wholesale Pricing</h3><p>Prices include applicable taxes. You set your selling price.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-layer-group"></i></div><div><h3>9+ Categories</h3><p>Clothing, home décor, mobile accessories, computers and more.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-truck-fast"></i></div><div><h3>Fast Dispatch</h3><p>Usually within 24 hours of payment, except holidays.</p></div></article>
+<article><div class="benefit-icon"><i class="fa-solid fa-rotate-left"></i></div><div><h3>Return Credit</h3><p>Full wholesale price back once we receive and check a return.</p></div></article>
+</div><p class="small-note">*Our catalogue size. Not every product is available to every seller at all times.</p>
+</div></section>
+
+<section class="section muted-bg"><div class="container">
+<div class="facts">
+<div class="fact"><strong>9+</strong><span>Product Categories</span></div><div class="fact"><strong>50,000+</strong><span>Products*</span></div><div class="fact"><strong>₹</strong><span>Wholesale Pricing</span></div><div class="fact"><strong>24 hr</strong><span>Usual Dispatch</span></div><div class="fact"><strong><i class="fa-solid fa-box"></i></strong><span>Packing and Supply</span></div>
+</div>
+</div></section>
 
 <section class="section muted-bg" id="plans"><div class="container">
-<div class="heading"><span class="eyebrow">Choose Your Starting Point</span><h2>Rigel Membership Plans</h2><p>Start with a free Rigel account or explore paid memberships for additional services. Review the complete features before choosing.</p></div>
+<div class="heading"><span class="eyebrow">Choose Your Starting Point</span><h2>Pick How Much We Do</h2><p>The higher the plan, the more setup we handle.</p></div>
 <div class="plans">
-<article class="plan featured"><span class="plan-label">Start here</span><h3>Free</h3><div class="price">₹0</div><p>Create your Rigel account and get started. Review available access and features on the plans page.</p></article>
-<article class="plan"><h3>Silver</h3><div class="price">₹1,299</div><p>Entry-level paid membership with product and fulfilment-related benefits.</p></article>
-<article class="plan"><h3>Gold</h3><div class="price">₹2,599</div><p>Includes Silver-level benefits plus seller account registration support.</p></article>
-<article class="plan"><h3>Platinum</h3><div class="price">₹3,599</div><p>Includes Gold-level benefits plus GST registration support.</p></article>
-<article class="plan"><h3>Platinum Prime</h3><div class="price">₹9,599</div><p>Includes Platinum-level benefits plus a GST address provided by Rigel, subject to terms.</p></article>
+<article class="plan featured"><span class="plan-label">Start here</span><h3>Free</h3><div class="price">₹0</div><p>A limited range of lower-priced products. You list them; packing is charged per product.</p></article>
+<article class="plan"><h3>Silver</h3><div class="price">₹1,299</div><p>A wider range. We list up to 1,000 products across your accounts, promote them and include packing.</p></article>
+<article class="plan"><h3>Gold</h3><div class="price">₹2,599</div><p>Everything in Silver, plus we register your seller accounts, subject to platform approval.</p></article>
+<article class="plan"><h3>Platinum</h3><div class="price">₹3,599</div><p>Everything in Gold, plus GST registration.</p></article>
+<article class="plan"><h3>Platinum Prime</h3><div class="price">₹9,599</div><p>Everything in Platinum, plus a GST address. First month’s rent included; then paid monthly.</p></article>
 </div>
-<p class="small-note">Review full inclusions, eligibility, terms and conditions on the membership plans page before selecting a plan.</p>
+<p class="small-note">A ₹1,000 monthly operational fee applies only when eligible wholesale orders cross ₹15,000 in a month. Paid plans have a 30-day money-back guarantee; conditions and deductions apply.</p>
 <div class="actions center-actions"><a class="btn primary" href="rigelaccount.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="dropshippingplans.html"><i class="fa-solid fa-list-check"></i> Compare All Plans</a></div>
 </div></section>
 
 <section class="section"><div class="container">
-<div class="heading"><span class="eyebrow">Need More Information?</span><h2>Frequently Asked Questions</h2><p>Some useful details to understand before starting your dropshipping journey.</p></div>
+<div class="heading"><span class="eyebrow">Need More Information?</span><h2>Frequently Asked Questions</h2><p>Good things to know before you start.</p></div>
 <div class="faq">
-<details><summary>What kind of products can I sell?</summary><p>Rigel's catalogue includes products across multiple categories, which may include clothing, home décor, desktop accessories and mobile accessories. Product availability can change, so check the current catalogue before listing an item.</p></details>
-<details><summary>Do I have to purchase products in bulk?</summary><p>The dropshipping model is designed to let you access products without purchasing large quantities in advance. You pay the applicable wholesale price when you submit an eligible customer order, in accordance with Rigel's process.</p></details>
-<details><summary>How long does the initial paperwork take?</summary><p>Where GST registration or seller-account setup is required, the timeline depends on the relevant authorities, marketplace verification and completeness of your documents. The process may take around 15–20 days in some cases, but this is not guaranteed.</p></details>
-<details><summary>What happens if a customer returns a product?</summary><p>Returns and refunds are handled according to the applicable marketplace, courier and Rigel policies. Review the current return and settlement terms before processing orders; settlement timelines can depend on the return and verification process.</p></details>
-<details><summary>Do I need GST registration to start?</summary><p>GST requirements depend on your business model, product category, marketplace and applicable regulations. Some membership options include GST registration support. Contact Rigel to understand which requirements apply to your situation.</p></details>
-<details><summary>Can I start with the free membership?</summary><p>Yes. Create a free Rigel account first. Verify your email and complete the required profile details, then review the available membership options.</p></details>
-</div></div></section>
+<details><summary>What can I sell?</summary><p>Products from the list we select for your account. You can ask for a particular product, and we’ll decide whether we can supply it.</p></details>
+<details><summary>Do I have to buy in bulk?</summary><p>No. You pay the wholesale price when you send us an order, before we ship it.</p></details>
+<details><summary>How soon can I start?</summary><p>It depends on your documents and on approval by the marketplace or authorities.</p></details>
+<details><summary>What if a customer returns a product?</summary><p>Once it reaches us and we check it, we return the full wholesale price within 7 working days, even if it is damaged. You pay return shipping. A lost return needs a claim with the marketplace or, if we arranged shipping, with the courier.</p></details>
+<details><summary>Can an order be cancelled?</summary><p>Yes, before it ships; some charges may apply. After dispatch it is treated as a return to origin (RTO), and RTO charges apply.</p></details>
+<details><summary>Do I need GST registration?</summary><p>It depends on the platform and where you sell. <a href="contactus.html">Ask us</a> before you start.</p></details>
+<details><summary>Can I start with the free membership?</summary><p>Yes. Create a free Rigel account, verify your email and get started.</p></details>
+</div>
+</div></section>
 
 <section class="final-cta"><div class="container">
-<span class="eyebrow">Your Online Selling Journey Starts Here</span><h2>Ready to Take the First Step?</h2>
+<span class="eyebrow">You Sell. We Pack and Send.</span><h2>Ready to Take the First Step?</h2>
 <p>Create your free Rigel account, verify your email and complete your seller profile. You can review the membership options before making a plan selection.</p>
 <div class="actions"><a class="btn primary" href="rigelaccount.html"><i class="fa-solid fa-user-plus"></i> Start for Free</a><a class="btn outline" href="contactus.html"><i class="fa-regular fa-comments"></i> Ask Our Team</a></div>
 </div></section>

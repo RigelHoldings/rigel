@@ -1,0 +1,123 @@
+/* Maya chat widget: add <script src="/maya.js" defer></script> to any page */
+(() => {
+  const API = "https://maya.enterprisesrigel.workers.dev";
+  const MAX = 10; // questions per conversation
+  const OFFLINE = "Sorry, abhi connect nahi ho pa raha. Please dobara try karein ya info@rigelenterprises.in par email karein.";
+  const END = "Aage ki help ke liye please info@rigelenterprises.in par email karein.";
+
+  const load = (k, d) => { try { return JSON.parse(sessionStorage.getItem(k)) ?? d; } catch { return d; } };
+  const save = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let history = load("maya-chat", []);
+  let busy = false;
+
+  // Keep the page's back-to-top button above the chat icon
+  const page = document.createElement("style");
+  page.textContent = ".back-to-top{right:20px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}";
+  document.head.appendChild(page);
+
+  // Shadow DOM: page CSS and chat CSS cannot break each other
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const root = host.attachShadow({ mode: "open" });
+  root.innerHTML = `
+<style>
+  *{box-sizing:border-box;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+  [hidden]{display:none!important}
+  button{cursor:pointer;border:0}
+  .fab,.tip,.box{position:fixed;right:14px;z-index:1100}
+  .fab{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#172b4d;color:#fff;box-shadow:0 6px 18px rgba(23,43,77,.3);display:grid;place-items:center}
+  .tip,.box{bottom:calc(82px + env(safe-area-inset-bottom,0px));background:#fff;color:#263238;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 28px rgba(23,43,77,.18)}
+  .tip{display:flex;align-items:center;gap:4px;padding:6px}
+  .tip button{background:none;color:inherit;padding:6px 8px;font-size:14px}
+  .box{width:min(360px,calc(100vw - 28px));height:min(500px,calc(100vh - 110px));height:min(500px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;z-index:1101}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#172b4d;color:#fff;font-weight:700}
+  header button{background:none;color:#fff;font-size:24px;line-height:1}
+  .log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f7f8fa}
+  .m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .assistant{align-self:flex-start;background:#fff;border:1px solid #e5e7eb}
+  .user{align-self:flex-end;background:#172b4d;color:#fff}
+  form{display:flex;gap:8px;padding:10px}
+  input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d5d9e0;border-radius:10px;font-size:16px}
+  form button{background:#e53935;color:#fff;border-radius:10px;padding:0 16px;font-weight:700}
+  button:disabled,input:disabled{opacity:.6}
+  small{padding:0 12px 8px;color:#566075;font-size:11px;text-align:center}
+</style>
+<div class="tip" hidden><button class="ask">👋 Can I help you?</button><button class="no" aria-label="Dismiss">×</button></div>
+<div class="box" role="dialog" aria-label="Chat with Maya" hidden>
+  <header>Maya<button class="close" aria-label="Close chat">×</button></header>
+  <div class="log" aria-live="polite"></div>
+  <form><input maxlength="500" placeholder="Type your question" aria-label="Your question"><button>Send</button></form>
+  <small>Never share OTPs, passwords or bank details here.</small>
+</div>
+<button class="fab" aria-label="Chat with Maya">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+</button>`;
+
+  const $ = s => root.querySelector(s);
+  const tip = $(".tip"), box = $(".box"), log = $(".log"), form = $("form"), input = $("input"), send = $("form button");
+
+  function show(role, text) {
+    const el = document.createElement("div");
+    el.className = "m " + role;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  function checkLimit() {
+    if (history.filter(m => m.role === "user").length < MAX) return;
+    show("assistant", END);
+    input.disabled = send.disabled = true;
+  }
+  function toggle(open) {
+    box.hidden = !open;
+    tip.hidden = true;
+    save("maya-tip", true);
+    if (open) { log.scrollTop = log.scrollHeight; if (window.innerWidth > 768) input.focus(); }
+  }
+
+  show("assistant", "Hello! Main Maya hoon. Kya main aapki help kar sakti hoon?");
+  history.forEach(m => show(m.role, m.content));
+  checkLimit();
+
+  $(".fab").onclick = () => toggle(box.hidden);
+  $(".ask").onclick = () => toggle(true);
+  $(".close").onclick = () => toggle(false);
+  $(".no").onclick = () => { tip.hidden = true; save("maya-tip", true); };
+  root.addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+  setTimeout(() => { if (box.hidden && !load("maya-tip", false)) tip.hidden = false; }, 4000);
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || busy) return;
+    busy = send.disabled = true;
+    input.value = "";
+    show("user", text);
+    const wait = show("assistant", "…");
+    const asked = { role: "user", content: text };
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 25000);
+    try {
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...history, asked] }),
+        signal: abort.signal
+      });
+      const { reply } = await res.json();
+      wait.textContent = reply || OFFLINE;
+      if (res.ok && reply) {
+        history.push(asked, { role: "assistant", content: reply });
+        save("maya-chat", history);
+      }
+    } catch {
+      wait.textContent = OFFLINE;
+      input.value = text; // let the visitor resend
+    }
+    clearTimeout(timer);
+    busy = send.disabled = false;
+    log.scrollTop = log.scrollHeight;
+    checkLimit();
+  };
+})();
