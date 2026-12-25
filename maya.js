@@ -24,8 +24,8 @@
     const rent = file === "prime.html" ? (en ? "First agree the property rent with our team, then pay.\n\n" : "Pehle property rent team se tay karein, phir pay karein.\n\n") : "";
     const btn = `"I've successfully made the payment"`;
     if (phone) return rent + (en
-      ? `How to pay ${amt}:\n1. Tap Copy to copy the UPI ID${id}.\n2. In GPay, PhonePe, Paytm or BHIM choose "Pay to UPI ID" and paste it.\n3. Type ${amt} yourself and pay.\n4. Come back here. If not redirected automatically, tap ${btn}.\n\nTo scan the QR instead, open this page on another phone or a computer.`
-      : `Payment aise karein (${amt}):\n1. Copy dabakar UPI ID copy karein${id}.\n2. GPay, PhonePe, Paytm ya BHIM mein "Pay to UPI ID" chunkar paste karein.\n3. Amount khud ${amt} likhein aur pay karein.\n4. Yahan wapas aayein. Auto-redirect na ho to ${btn} dabayein.\n\nQR scan karna ho to yeh page doosre phone ya computer par kholein.`);
+      ? `How to pay ${amt}:\n1. Tap Copy to copy the UPI ID${id}.\n2. In GPay, PhonePe, Paytm or BHIM choose "Pay to UPI ID" and paste it.\n3. Type ${amt} yourself, check the name shows Rigel, and pay.\n4. Come back here. If not redirected automatically, tap ${btn}.\n\nTo scan the QR instead, open this page on another phone or a computer.`
+      : `Payment aise karein (${amt}):\n1. Copy dabakar UPI ID copy karein${id}.\n2. GPay, PhonePe, Paytm ya BHIM mein "Pay to UPI ID" chunkar paste karein.\n3. Amount khud ${amt} likhein, naam mein Rigel check karein aur pay karein.\n4. Yahan wapas aayein. Auto-redirect na ho to ${btn} dabayein.\n\nQR scan karna ho to yeh page doosre phone ya computer par kholein.`);
     return rent + (en
       ? `How to pay ${amt}:\n1. Open a UPI app on your phone.\n2. Scan the QR on this page (or pay to the UPI ID${id}).\n3. Check the amount is ${amt} and pay.\n4. If not redirected automatically, click ${btn}.`
       : `Payment aise karein (${amt}):\n1. Phone mein UPI app kholein.\n2. Is page ka QR scan karein (ya UPI ID${id} par bhejein).\n3. Amount ${amt} check karke pay karein.\n4. Auto-redirect na ho to ${btn} dabayein.`);
@@ -49,8 +49,7 @@
 
   // Keep the page's back-to-top button above the chat icon
   const page = document.createElement("style");
-  page.textContent = `.back-to-top{right:20px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-    @media (max-width:768px){@supports (height:100svh){.back-to-top{top:calc(100svh - 128px)!important;bottom:auto!important}}}`;
+  page.textContent = `.back-to-top{right:20px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}`;
   document.head.appendChild(page);
 
   // Shadow DOM: page CSS and chat CSS cannot break each other
@@ -82,11 +81,6 @@
   .quick{margin:8px 10px 0;padding:8px;border-radius:10px;background:#fff0ef;color:#c62828;font-weight:700}
   .m a{color:inherit;text-decoration:underline}
   .tip{right:80px;bottom:calc(19px + env(safe-area-inset-bottom,0px))}
-  /* Mobile: svh does not change when the browser toolbar hides, so the icon does not jump */
-  @media (max-width:768px){@supports (height:100svh){
-    .fab{top:calc(100svh - 70px);bottom:auto}
-    .tip{top:calc(100svh - 65px);bottom:auto}
-  }}
 </style>
 <div class="tip" hidden><button class="ask">👋 Can I help you?</button><button class="no" aria-label="Dismiss">×</button></div>
 <div class="box" role="dialog" aria-label="Chat with Maya" hidden>
